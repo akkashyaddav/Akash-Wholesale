@@ -22,7 +22,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:v
 .panel{padding:21px;margin:24px 0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
 .cartitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.total{font-size:20px;font-weight:800;text-align:right;margin:14px 0;color:var(--green)}
 .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.admin-tab{background:#edf2f6;color:#29475d}.admin-tab.active{background:var(--navy);color:#fff}
-.adminrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.price-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;padding:12px;border-radius:11px;font-size:13px}
+.adminrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}.stat-card{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px}.stat-card strong{display:block;font-size:24px;color:var(--navy)}.customer-table-wrap{overflow-x:auto}.customer-table{width:100%;border-collapse:collapse;font-size:13px}.customer-table th,.customer-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}.customer-table th{background:#f7fafc;color:#38536a}.price-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;padding:12px;border-radius:11px;font-size:13px}
 footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;padding:25px;font-size:12px}
 @media(max-width:650px){main{padding:0 13px}.hero{margin:14px 0 20px;padding:24px 20px;min-height:0;border-radius:17px}.hero-mark{width:76px;height:76px;font-size:19px}.hero h2{font-size:26px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:122px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:51px;padding:7px}.qtyrow button{font-size:11px;padding:9px 5px}.sectiontitle h2{font-size:21px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.head h1{font-size:18px}.store-btn{font-size:13px;padding:12px 7px}.adminrow{grid-template-columns:minmax(0,1fr) auto auto}.price-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -50,9 +50,9 @@ footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;pa
 <section id="orderPanel" class="panel"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><input id="buyerAddress" placeholder="Delivery Address"><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea></div><p class="muted">Review your order in WhatsApp and tap Send to confirm.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
 <section id="adminPanel" class="panel hidden">
 <div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div><p id="adminStatus" class="muted"></p>
-<div class="admin-tabs"><button class="admin-tab active" data-admin-view="wholesale">Wholesale Management</button><button class="admin-tab" data-admin-view="retail">Retail Management</button><button class="admin-tab" data-admin-view="all">All Products</button></div>
+<div class="admin-tabs"><button class="admin-tab active" data-admin-view="wholesale">Wholesale Management</button><button class="admin-tab" data-admin-view="retail">Retail Management</button><button class="admin-tab" data-admin-view="all">All Products</button><button class="admin-tab" data-admin-view="customers">Customers</button></div>
 <div class="hint">Choose where each product should appear. You can publish it in Wholesale, Retail, or both stores and set separate prices for each.</div>
-<h3 id="adminHeading">Wholesale Management</h3>
+<div id="productManagementView"><h3 id="adminHeading">Wholesale Management</h3>
 <h3>Add or Update Product</h3>
 <form id="productForm" class="formgrid">
 <input id="pName" placeholder="Product Name *" required><input id="pCategory" placeholder="Category (e.g. Grocery)">
@@ -61,7 +61,8 @@ footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;pa
 <label class="full" for="pImageFile">Product Image <input id="pImageFile" type="file" accept="image/*" style="margin-top:7px"></label><p class="muted full" id="imageUploadStatus">Choose a photo directly from your phone Gallery. Images are resized before saving.</p>
 <button class="primary" type="submit">Save Product</button><button type="button" id="cancelEdit">Clear Form</button>
 </form>
-<h3>Manage Products</h3><div id="adminProducts"></div>
+<h3>Manage Products</h3><div id="adminProducts"></div></div>
+<div id="customerManagementView" class="hidden"><h3>Customer Accounts & Sign-ins</h3><p class="muted">Registered customer email addresses, account creation dates and recorded sign-in activity. Passwords are never displayed.</p><div class="stats-grid"><div class="stat-card"><span class="muted">Registered Customers</span><strong id="customerTotal">0</strong></div><div class="stat-card"><span class="muted">Recorded Sign-ins</span><strong id="customerSignInTotal">0</strong></div><div class="stat-card"><span class="muted">New Today</span><strong id="customerToday">0</strong></div></div><div class="tools"><input id="customerSearch" type="search" placeholder="Search by customer email..."><button type="button" class="primary" id="refreshCustomers">Refresh Customer List</button></div><p id="customerLoadStatus" class="muted" role="status">Open Customers to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Email</th><th>Registered</th><th>Last Sign-in</th><th>Sign-in Count</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">No customer records loaded.</td></tr></tbody></table></div></div>
 </section>
 <section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
 </main>
@@ -77,7 +78,7 @@ const firebaseConfig = {
   };
   const WHATSAPP_NUMBER = "918765638427";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+  import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, getDoc, getDocs, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
   let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale", currentUser=null;
@@ -131,6 +132,39 @@ const firebaseConfig = {
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
   function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
+  async function recordCustomerSignIn(user, isNewAccount=false){
+    if(!user || user.email==="akkashyaddav@gmail.com") return;
+    const profileRef=doc(db,"customerProfiles",user.uid);
+    const existing=await getDoc(profileRef);
+    const profileData={uid:user.uid,email:user.email||"",lastSignInAt:serverTimestamp(),signInCount:increment(1)};
+    if(isNewAccount || !existing.exists()) profileData.createdAt=serverTimestamp();
+    await setDoc(profileRef,profileData,{merge:true});
+  }
+  let customerRecords=[];
+  const dateLabel=value=>{if(!value)return "—";const d=value.toDate?value.toDate():new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN");};
+  function renderCustomerRecords(){
+    const term=($("customerSearch")?.value||"").trim().toLowerCase();
+    const filtered=customerRecords.filter(c=>(c.email||"").toLowerCase().includes(term));
+    $("customerRows").innerHTML=filtered.length?filtered.map(c=>"<tr><td>"+safe(c.email||"—")+"</td><td>"+safe(dateLabel(c.createdAt))+"</td><td>"+safe(dateLabel(c.lastSignInAt))+"</td><td>"+safe(c.signInCount||0)+"</td></tr>").join(""):"<tr><td colspan='4'>No matching customer records.</td></tr>";
+  }
+  async function loadCustomerRecords(){
+    if(!isAdmin)return;
+    $("customerLoadStatus").textContent="Loading customer records...";
+    try{
+      const snap=await getDocs(query(collection(db,"customerProfiles"),orderBy("createdAt","desc")));
+      customerRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
+      const today=new Date();today.setHours(0,0,0,0);
+      $("customerTotal").textContent=customerRecords.length;
+      $("customerSignInTotal").textContent=customerRecords.reduce((n,c)=>n+Number(c.signInCount||0),0);
+      $("customerToday").textContent=customerRecords.filter(c=>{const d=c.createdAt?.toDate?.();return d&&d>=today}).length;
+      $("customerLoadStatus").textContent="Showing "+customerRecords.length+" registered customer account(s).";
+      renderCustomerRecords();
+    }catch(err){
+      $("customerLoadStatus").textContent="Could not load customer records: "+(err.code||err.message)+". Check the Firestore customerProfiles rules.";
+    }
+  }
+  $("customerSearch").addEventListener("input",renderCustomerRecords);
+  $("refreshCustomers").onclick=loadCustomerRecords;
   function customerCredentials(){
     const email=$("customerEmail").value.trim().toLowerCase();
     const password=$("customerPassword").value;
@@ -142,14 +176,14 @@ const firebaseConfig = {
   $("customerLogin").onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
-    try{await signInWithEmailAndPassword(auth,credentials.email,credentials.password);}
+    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);await recordCustomerSignIn(result.user,false);}
     catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
     finally{$("customerLogin").disabled=false;}
   };
   $("customerRegister").onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
-    try{await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);setCustomerAuthMessage("Account created successfully. You can now place an order.");}
+    try{const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);await recordCustomerSignIn(result.user,true);setCustomerAuthMessage("Account created successfully. You can now place an order.");}
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
     finally{$("customerRegister").disabled=false;}
   };
@@ -182,6 +216,10 @@ const firebaseConfig = {
     }catch(err){$("imageUploadStatus").textContent="Product save failed. Please try again.";alert("Save failed: "+err.message)}
   };
   function renderAdmin(){
+    const customersMode=adminView==="customers";
+    $("productManagementView").classList.toggle("hidden",customersMode);
+    $("customerManagementView").classList.toggle("hidden",!customersMode);
+    if(customersMode){loadCustomerRecords();return;}
     const list=products.filter(p=>adminView==="all"||visibleIn(p,adminView));
     $("adminHeading").textContent=adminView==="all"?"All Products":adminView==="wholesale"?"Wholesale Management":"Retail Management";
     $("adminProducts").innerHTML=list.length?list.map(p=>{const v=p.visibility||"both",wp=p.wholesalePrice??p.price??"—",rp=p.retailPrice??p.price??"—";return `<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">${v==="both"?"Both Stores":v==="wholesale"?"Wholesale Only":"Retail Only"} • W: ₹${money(wp==="—"?0:wp)} • R: ₹${money(rp==="—"?0:rp)}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`}).join(""):"No products in this section yet.";
