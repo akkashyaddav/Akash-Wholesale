@@ -36,6 +36,17 @@ footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;pa
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div><button class="admin-link" id="adminOpen">Admin Login</button></div>
 <div class="tools"><input id="search" placeholder="Search products..." aria-label="Search products"><select id="category"><option value="">All Categories</option></select></div>
 <div id="products" class="grid"><p>Loading products...</p></div>
+<section id="customerAuthPanel" class="panel">
+<h2>Customer Login</h2>
+<p class="muted">Sign in with your Indian mobile number to place an order.</p>
+<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
+<div id="customerSignIn"><div class="formgrid">
+<input id="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number *" maxlength="10">
+<button type="button" class="primary" id="sendOtp">Send OTP</button>
+<input id="customerOtp" class="hidden" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP" maxlength="6">
+<button type="button" class="primary hidden" id="verifyOtp">Verify & Sign In</button>
+</div><div id="recaptcha-container"></div><p id="customerAuthMessage" class="muted" role="status"></p></div>
+</section>
 <section id="orderPanel" class="panel"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><input id="buyerAddress" placeholder="Delivery Address"><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea></div><p class="muted">Review your order in WhatsApp and tap Send to confirm.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
 <section id="adminPanel" class="panel hidden">
 <div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div><p id="adminStatus" class="muted"></p>
@@ -67,9 +78,9 @@ const firebaseConfig = {
   const WHATSAPP_NUMBER = "918765638427";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
-  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale";
+  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale", currentUser=null, recaptchaVerifier=null, confirmationResult=null;
   const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??0):(p.retailPrice??p.price??0));
@@ -105,6 +116,7 @@ const firebaseConfig = {
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
   }
   $("sendOrder").onclick=()=>{
+    if(!currentUser){$("customerAuthPanel").scrollIntoView({behavior:"smooth"});setCustomerAuthMessage("Please sign in with your mobile number before placing an order.");return alert("Customer login is required before ordering.");}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));
     if(!entries.length)return alert("Please add products to your cart first.");
     const name=$("buyerName").value.trim(),shop=$("shopName").value.trim(),phone=$("buyerPhone").value.trim();
@@ -118,7 +130,41 @@ const firebaseConfig = {
   $("adminOpen").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("loginPanel").scrollIntoView({behavior:"smooth"})};
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
-  onAuthStateChanged(auth,user=>{isAdmin=!!user;$("adminPanel").classList.toggle("hidden",!isAdmin);$("loginPanel").classList.add("hidden");if(user){$("adminStatus").textContent="Signed in: "+user.email;renderAdmin()}});
+  function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
+  function resetRecaptcha(){if(recaptchaVerifier){try{recaptchaVerifier.clear()}catch(e){}}recaptchaVerifier=null;$("recaptcha-container").innerHTML="";}
+  $("sendOtp").onclick=async()=>{
+    const digits=$("customerPhone").value.replace(/\D/g,"");
+    if(!/^\d{10}$/.test(digits)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return;}
+    $("sendOtp").disabled=true;setCustomerAuthMessage("Preparing secure verification...");
+    try{
+      resetRecaptcha();
+      recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"invisible"});
+      await recaptchaVerifier.render();
+      confirmationResult=await signInWithPhoneNumber(auth,"+91"+digits,recaptchaVerifier);
+      $("customerOtp").classList.remove("hidden");$("verifyOtp").classList.remove("hidden");
+      setCustomerAuthMessage("OTP sent. Enter the 6-digit code received on your phone.");
+    }catch(err){resetRecaptcha();setCustomerAuthMessage("Could not send OTP: "+(err.code||err.message)+" Please retry.");}
+    finally{$("sendOtp").disabled=false;}
+  };
+  $("verifyOtp").onclick=async()=>{
+    const otp=$("customerOtp").value.trim();
+    if(!confirmationResult||!/^\d{6}$/.test(otp)){setCustomerAuthMessage("Enter the 6-digit OTP first.");return;}
+    $("verifyOtp").disabled=true;
+    try{await confirmationResult.confirm(otp);confirmationResult=null;resetRecaptcha();setCustomerAuthMessage("Mobile number verified. You can now place an order.");}
+    catch(err){setCustomerAuthMessage("OTP verification failed: "+(err.code||err.message));}
+    finally{$("verifyOtp").disabled=false;}
+  };
+  $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
+  onAuthStateChanged(auth,user=>{
+    currentUser=user;
+    isAdmin=!!user&&user.email==="akkashyaddav@gmail.com";
+    $("adminPanel").classList.toggle("hidden",!isAdmin);
+    if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
+    $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
+    $("customerSignIn").classList.toggle("hidden",!!user);
+    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in with "+(user.phoneNumber||"your account")+". You can place an order.";setCustomerAuthMessage("Login successful.");}
+    if(!user){$("customerOtp").classList.add("hidden");$("verifyOtp").classList.add("hidden");confirmationResult=null;resetRecaptcha();}
+  });
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Choose a photo directly from your phone Gallery. Images are resized before saving."}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
   $("cancelEdit").onclick=resetForm;
