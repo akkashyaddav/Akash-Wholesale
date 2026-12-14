@@ -1,156 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c2b">
-  <title>Akash Wholesale</title>
-  <style>
-    :root{--green:#123c2b;--green2:#1f6b49;--cream:#f6f8f5;--line:#e2e8e3;--text:#18231c}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,"Noto Sans Devanagari",sans-serif}
-    header{background:var(--green);color:white;padding:18px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-    .head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-    h1{font-size:20px;margin:0}.tag{font-size:12px;opacity:.85;margin-top:5px}
-    button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}
-    .light{background:white;color:var(--green)}.primary{background:var(--green2);color:white}.danger{background:#fee2e2;color:#991b1b}
-    main{max-width:1100px;margin:20px auto;padding:0 14px}
-    .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-    input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:9px;background:white;font:inherit}
-    .tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:150px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
-    .card,.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
-    .card img{width:100%;height:135px;object-fit:cover;background:#edf2ee}
-    .cardbody{padding:12px}.name{font-weight:700;min-height:38px}.price{color:var(--green2);font-weight:800;margin:7px 0}
-    .muted{color:#647067;font-size:13px}.qtyrow{display:flex;gap:8px;align-items:center;margin-top:10px}
-    .qtyrow input{width:70px;padding:8px}.qtyrow button{flex:1}
-    .sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
-    .panel{padding:16px;margin:16px 0}.hidden{display:none!important}
-    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .formgrid .full{grid-column:1/-1}.cartitem{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-    .total{font-size:20px;font-weight:800;text-align:right;margin:14px 0}
-    .notice{background:#fff8df;border:1px solid #f0dfa2;padding:12px;border-radius:9px;font-size:13px}
-    .adminrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-    footer{text-align:center;color:#6b756e;padding:28px 12px;font-size:12px}
-    @media(max-width:520px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.head h1{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  
-    /* Modern storefront polish */
-    body{font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#172033}
-    header{background:#102a43;padding:16px;box-shadow:0 4px 18px #102a4320}
-    .head{max-width:1180px}
-    h1{font-size:22px;letter-spacing:-.4px}
-    .tag{font-size:12px;letter-spacing:.3px;color:#d9e7f3}
-    main{max-width:1180px;margin:26px auto}
-    .notice{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;border-radius:12px;padding:14px 16px}
-    .card,.panel{border:1px solid #e6ebf2;border-radius:16px;box-shadow:0 5px 20px #17203308}
-    .card{transition:transform .18s ease,box-shadow .18s ease}
-    .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203314}
-    .card img{height:155px}
-    .cardbody{padding:14px}
-    .price{color:#087e5b}
-    button{border-radius:10px;transition:filter .15s ease,transform .15s ease}
-    button:hover{filter:brightness(1.06)}
-    button:active{transform:scale(.98)}
-    .primary{background:#087e5b}
-    .light{font-weight:700}
-    input,select,textarea{border-color:#d8e0e9;border-radius:10px}
-    input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:#087e5b}
-    .panel{padding:20px}
-    .sectiontitle{gap:12px}
-    footer{color:#7b8794}
-    @media(max-width:520px){main{margin:16px auto}.card img{height:125px}.panel{padding:15px}}
-  
-    :root{--navy:#102a43;--navy2:#183b56;--green2:#087e5b;--cream:#f5f7fb;--line:#e6ebf2;--text:#172b3a}
-    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5f7fb;color:var(--text);line-height:1.5}
-    header{background:linear-gradient(110deg,#0b2238,#173d59);padding:15px 18px}
-    .head{max-width:1180px}
-    .hero{max-width:1180px;margin:22px auto 30px;padding:34px 38px;min-height:245px;border-radius:22px;background:linear-gradient(115deg,#102a43,#1d5264);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;box-shadow:0 16px 38px #102a4320}
-    .hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#9fe2c9}.eyebrow.dark{color:#07805e}
-    .hero h2{font-size:clamp(27px,4vw,42px);line-height:1.13;letter-spacing:-1.2px;margin:13px 0}.hero h2 span{color:#9fe2c9}
-    .hero p{color:#d6e2eb;margin:0 0 18px}.hero-points{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#e4f3ed}
-    .hero-mark{width:190px;height:190px;border:1px solid #ffffff30;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#d7eee6;font-size:10px;letter-spacing:2px;text-align:center;flex-shrink:0}
-    .hero-circle{width:92px;height:92px;border-radius:28px;background:#ffffff16;border:1px solid #ffffff50;display:grid;place-items:center;font-size:29px;font-weight:800;letter-spacing:-2px}
-    main{max-width:1180px;margin:0 auto;padding:0 18px}.sectiontitle{margin:26px 0 15px}.sectiontitle h2{margin:3px 0 0;font-size:25px;letter-spacing:-.5px}
-    .admin-link{background:#eaf1f6;color:#24445c;border:1px solid #d9e4ec}
-    .tools{padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
-    .tools input{background:#f9fbfd}.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:17px}
-    .card{border-radius:16px;box-shadow:0 4px 16px #102a4309;overflow:hidden}
-    .card img{height:170px;background:#f0f4f6}.cardbody{padding:15px}.name{font-size:15px;min-height:44px;color:#1a3042}
-    .price{font-size:18px;color:#087e5b}.qtyrow input{width:66px}.qtyrow button{font-size:12px}
-    .panel{border-radius:17px;padding:22px;margin:24px 0;box-shadow:0 5px 22px #102a4309}
-    .panel h2{margin-top:0}.total{color:#087e5b}
-    .notice{background:#edf6ff;border-color:#d5e8fb;color:#234766}
-    footer{background:#102a43;color:#c7d5df;margin-top:35px;padding:25px}
-    button{font-weight:650}.primary{background:#087e5b}.primary:hover{background:#066b4e}
-    input,select,textarea{min-height:44px}
-    @media(max-width:650px){.hero{margin:14px 0 24px;padding:25px 21px;min-height:0;border-radius:17px}.hero-mark{width:90px;height:90px;font-size:7px}.hero-circle{width:48px;height:48px;border-radius:15px;font-size:17px}.hero h2{font-size:27px}.hero-points{gap:8px 13px;font-size:10px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:125px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:53px;padding:7px}.qtyrow button{padding:9px 7px;font-size:11px}.sectiontitle h2{font-size:22px}main{padding:0 13px}.panel{padding:16px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43"><title>Akash Wholesale</title>
+<style>
+:root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(110deg,#0b2238,#173d59);color:#fff;padding:15px 18px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #102a4320}
+.head,main{max-width:1180px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.head h1{font-size:22px;margin:0;letter-spacing:-.4px}.tag{font-size:12px;color:#d9e7f3;margin-top:4px}
+main{padding:0 18px}.hero{margin:22px 0 25px;padding:32px 36px;border-radius:22px;background:linear-gradient(115deg,#102a43,#1d5264);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:220px}
+.hero-copy{max-width:700px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#9fe2c9}.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.13;margin:12px 0}.hero h2 span{color:#9fe2c9}.hero p{color:#d6e2eb;margin:0 0 15px}.hero-mark{width:150px;height:150px;border:1px solid #ffffff40;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:30px;font-weight:800;color:#d7eee6}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.06)}button:active{transform:scale(.98)}
+.primary{background:var(--green);color:#fff}.light{background:#fff;color:var(--navy)}.admin-link{background:#eaf1f6;color:#24445c;border:1px solid #d9e4ec}.danger{background:#fee2e2;color:#991b1b}
+.store-switch{display:flex;gap:10px;margin:18px 0}.store-btn{flex:1;padding:14px;border:1px solid #d6e0e9;background:#fff;color:#284256;font-size:15px}.store-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 15px #102a4320}
+.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px}.sectiontitle h2{margin:3px 0 0;font-size:25px}.eyebrow.dark{color:#07805e}
+.tools{display:flex;gap:10px;flex-wrap:wrap;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+input,select,textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid #d8e0e9;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:var(--green)}.tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:17px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #17203308;overflow:hidden}.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203314}
+.card img{width:100%;height:165px;object-fit:cover;background:#f0f4f6}.cardbody{padding:14px}.name{font-size:15px;font-weight:700;min-height:42px}.price{font-size:18px;color:var(--green);font-weight:800;margin:7px 0}.muted{color:var(--muted);font-size:13px}.qtyrow{display:flex;gap:7px;align-items:center;margin-top:10px}.qtyrow input{width:65px;padding:8px}.qtyrow button{flex:1;font-size:12px;padding:10px 7px}
+.panel{padding:21px;margin:24px 0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
+.cartitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.total{font-size:20px;font-weight:800;text-align:right;margin:14px 0;color:var(--green)}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.admin-tab{background:#edf2f6;color:#29475d}.admin-tab.active{background:var(--navy);color:#fff}
+.adminrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.price-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;padding:12px;border-radius:11px;font-size:13px}
+footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;padding:25px;font-size:12px}
+@media(max-width:650px){main{padding:0 13px}.hero{margin:14px 0 20px;padding:24px 20px;min-height:0;border-radius:17px}.hero-mark{width:76px;height:76px;font-size:19px}.hero h2{font-size:26px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:122px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:51px;padding:7px}.qtyrow button{font-size:11px;padding:9px 5px}.sectiontitle h2{font-size:21px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.head h1{font-size:18px}.store-btn{font-size:13px;padding:12px 7px}.adminrow{grid-template-columns:minmax(0,1fr) auto auto}.price-fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<header>
-  <div class="head">
-    <div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale Prices</div></div>
-    <button class="light" id="cartTop" onclick="document.querySelector('#orderPanel').scrollIntoView({behavior:'smooth'})">Cart (<span id="cartCount">0</span>)</button>
-  </div>
-</header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div><button class="light" id="cartTop">Cart (<span id="cartCount">0</span>)</button></div></header>
 <main>
-  <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2>Everything your business needs.<br><span>At wholesale prices.</span></h2><p>Explore our product range and place your order in just a few steps.</p><div class="hero-points"><span>✓ Wholesale pricing</span><span>✓ Easy ordering</span><span>✓ Cash on Delivery</span></div></div><div class="hero-mark" aria-hidden="true"><div class="hero-circle">AW</div><span>SMART<br>WHOLESALE</span></div></section>
-  <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2>Shop Products</h2></div><button class="admin-link" id="adminOpen">Admin Login</button></div>
-  <div class="tools">
-    <input id="search" placeholder="Search products..." aria-label="Search products">
-    <select id="category"><option value="">All Categories</option></select>
-  </div>
-  <div id="products" class="grid"><p>Loading products...</p></div>
-
-  <section id="orderPanel" class="panel">
-    <h2>Your Cart</h2>
-    <div id="cartItems" class="muted">Your cart is empty.</div>
-    <div class="total">Total: ₹<span id="grandTotal">0.00</span></div>
-    <h3>Customer Details</h3>
-    <div class="formgrid">
-      <input id="buyerName" placeholder="Full Name *">
-      <input id="shopName" placeholder="Business Name *">
-      <input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric">
-      <input id="buyerAddress" placeholder="Delivery Address">
-      <textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea>
-    </div>
-    <p class="muted">Review your order in WhatsApp and tap Send to confirm.</p>
-    <button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button>
-  </section>
-
-  <section id="adminPanel" class="panel hidden">
-    <div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div>
-    <p id="adminStatus" class="muted"></p>
-    <h3>Add or Update Product</h3>
-    <form id="productForm" class="formgrid">
-      <input id="pName" placeholder="Product Name *" required>
-      <input id="pCategory" placeholder="Category (e.g. Grocery)">
-      <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price (₹) *" required>
-      <input id="pUnit" placeholder="Unit (e.g. 1 pack, 1 bag)">
-      <input id="pImage" class="full" type="url" placeholder="Product Image URL (https://...)">
-      <button class="primary" type="submit">Save Product</button>
-      <button type="button" id="cancelEdit">Clear Form</button>
-    </form>
-    <h3>Products</h3>
-    <div id="adminProducts"></div>
-  </section>
-
-  <section id="loginPanel" class="panel hidden">
-    <h2>Admin Login</h2>
-    <p class="muted">Authorized store administrators only.</p>
-    <form id="loginForm" class="formgrid">
-      <input id="adminEmail" type="email" placeholder="Admin Email" required>
-      <input id="adminPassword" type="password" placeholder="Password" required>
-      <button class="primary full" type="submit">Login</button>
-    </form>
-    <p id="loginError" class="muted"></p>
-  </section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
+<div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
+<div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div><button class="admin-link" id="adminOpen">Admin Login</button></div>
+<div class="tools"><input id="search" placeholder="Search products..." aria-label="Search products"><select id="category"><option value="">All Categories</option></select></div>
+<div id="products" class="grid"><p>Loading products...</p></div>
+<section id="orderPanel" class="panel"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><input id="buyerAddress" placeholder="Delivery Address"><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea></div><p class="muted">Review your order in WhatsApp and tap Send to confirm.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
+<section id="adminPanel" class="panel hidden">
+<div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div><p id="adminStatus" class="muted"></p>
+<div class="admin-tabs"><button class="admin-tab active" data-admin-view="wholesale">Wholesale Management</button><button class="admin-tab" data-admin-view="retail">Retail Management</button><button class="admin-tab" data-admin-view="all">All Products</button></div>
+<div class="hint">Choose where each product should appear. You can publish it in Wholesale, Retail, or both stores and set separate prices for each.</div>
+<h3 id="adminHeading">Wholesale Management</h3>
+<h3>Add or Update Product</h3>
+<form id="productForm" class="formgrid">
+<input id="pName" placeholder="Product Name *" required><input id="pCategory" placeholder="Category (e.g. Grocery)">
+<input id="pUnit" placeholder="Unit (e.g. 1 pack, 1 bag)"><select id="pVisibility"><option value="both">Show in Both Stores</option><option value="wholesale">Wholesale Only</option><option value="retail">Retail Only</option></select>
+<div class="price-fields full"><input id="pWholesalePrice" type="number" min="0" step="0.01" placeholder="Wholesale Price (₹)"><input id="pRetailPrice" type="number" min="0" step="0.01" placeholder="Retail Price (₹)"></div>
+<input id="pImage" class="full" type="url" placeholder="Product Image URL (https://...)">
+<button class="primary" type="submit">Save Product</button><button type="button" id="cancelEdit">Clear Form</button>
+</form>
+<h3>Manage Products</h3><div id="adminProducts"></div>
+</section>
+<section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
 </main>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
-
 <script type="module">
-  // STEP 1: Firebase Console से अपना config यहाँ भरें।
-  const firebaseConfig = {
+const firebaseConfig = {
     apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
     authDomain: "akash-wholesale.firebaseapp.com",
     projectId: "akash-wholesale",
@@ -158,99 +64,81 @@
     messagingSenderId: "823228475901",
     appId: "1:823228475901:web:c5df8177e5b14ef5f45194"
   };
-
-  // STEP 2: अपना WhatsApp नंबर country code सहित डालें; + या spaces नहीं।
   const WHATSAPP_NUMBER = "918765638427";
-
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
-  const $ = id => document.getElementById(id);
-  const app = initializeApp(firebaseConfig), db = getFirestore(app), auth = getAuth(app);
-  let products = [], cart = {}, editingId = null, isAdmin = false;
-
-  const money = n => Number(n || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  $("year").textContent = new Date().getFullYear();
-
+  const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
+  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale";
+  const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??0):(p.retailPrice??p.price??0));
+  const visibleIn=(p,store)=>{const v=p.visibility||"both";return v==="both"||v===store};
+  $("year").textContent=new Date().getFullYear();
+  function setStore(store){
+    currentStore=store;
+    $("wholesaleBtn").classList.toggle("active",store==="wholesale");$("retailBtn").classList.toggle("active",store==="retail");
+    $("catalogTitle").textContent=store==="wholesale"?"Wholesale Products":"Retail Products";
+    $("cartStoreName").textContent=store==="wholesale"?"Wholesale":"Retail";
+    $("heroTitle").innerHTML=store==="wholesale"?'Everything your business needs.<br><span>At wholesale prices.</span>':'Everyday essentials, made easy.<br><span>Shop at retail prices.</span>';
+    $("heroText").textContent=store==="wholesale"?"Explore our wholesale range and place your order in just a few steps.":"Explore our retail range and place your order in just a few steps.";
+    $("search").value="";$("category").value="";renderProducts();renderCart();
+  }
+  $("wholesaleBtn").onclick=()=>setStore("wholesale");$("retailBtn").onclick=()=>setStore("retail");
+  $("cartTop").onclick=()=>$("orderPanel").scrollIntoView({behavior:"smooth"});
   function renderProducts(){
-    const term = $("search").value.trim().toLowerCase(), cat = $("category").value;
-    const shown = products.filter(p => (!term || (p.name||"").toLowerCase().includes(term)) && (!cat || p.category===cat));
-    $("products").innerHTML = shown.length ? shown.map(p=>`
-      <article class="card">
-        <img src="${safe(p.image || "https://placehold.co/500x350?text=Grocery+Product")}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350?text=Product'">
-        <div class="cardbody"><div class="name">${safe(p.name)}</div>
-        <div class="price">₹${money(p.price)} <span class="muted">/ ${safe(p.unit||"unit")}</span></div>
-        <div class="muted">${safe(p.category||"Other")}</div>
-        <div class="qtyrow"><input type="number" min="1" value="1" id="qty-${safe(p.id)}"><button class="primary" data-add="${safe(p.id)}">Add to Cart</button></div></div>
-      </article>`).join("") : "<p>No products available right now.</p>";
-    document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
-    const cats = [...new Set(products.map(p=>p.category).filter(Boolean))].sort();
-    const old = $("category").value;
-    $("category").innerHTML = '<option value="">All Categories</option>'+cats.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");
-    $("category").value = cats.includes(old)?old:"";
+    const term=$("search").value.trim().toLowerCase(),cat=$("category").value;
+    const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||p.category===cat));
+    $("products").innerHTML=shown.length?shown.map(p=>`<article class="card"><img src="${safe(p.image||"https://placehold.co/500x350?text=Product")}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350?text=Product'"><div class="cardbody"><div class="name">${safe(p.name)}</div><div class="price">₹${money(priceFor(p,currentStore))} <span class="muted">/ ${safe(p.unit||"unit")}</span></div><div class="muted">${safe(p.category||"Other")}</div><div class="qtyrow"><input type="number" min="1" value="1" id="qty-${safe(p.id)}"><button class="primary" data-add="${safe(p.id)}">Add to Cart</button></div></div></article>`).join(""):"<p>No products available in this store yet.</p>";
+    document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
+    const cats=[...new Set(shown.map(p=>p.category).filter(Boolean))].sort(),old=$("category").value;
+    $("category").innerHTML='<option value="">All Categories</option>'+cats.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");
+    $("category").value=cats.includes(old)?old:"";
   }
-
-  function addToCart(id){
-    const p=products.find(x=>x.id===id), q=Math.max(1,parseInt($("qty-"+id)?.value||"1",10));
-    if(!p)return; cart[id]=(cart[id]||0)+q; renderCart();
-  }
+  function addToCart(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore)),q=Math.max(1,parseInt($("qty-"+id)?.value||"1",10));if(!p)return;carts[currentStore][id]=(carts[currentStore][id]||0)+q;renderCart()}
   function renderCart(){
-    const entries=Object.entries(cart).filter(([id,q])=>q>0 && products.some(p=>p.id===id));
-    let total=0;
-    $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
-      const p=products.find(x=>x.id===id), sub=Number(p.price)*q; total+=sub;
-      return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(p.price)} × ${q} ${safe(p.unit||"")}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`;
-    }).join(""):"Your cart is empty.";
-    $("grandTotal").textContent=money(total);
-    $("cartCount").textContent=entries.reduce((s,[,q])=>s+q,0);
+    const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
+    $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceFor(p,currentStore),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
+    $("grandTotal").textContent=money(total);$("cartCount").textContent=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
   }
-
   $("sendOrder").onclick=()=>{
-    const entries=Object.entries(cart).filter(([id,q])=>q>0 && products.some(p=>p.id===id));
+    const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));
     if(!entries.length)return alert("Please add products to your cart first.");
-    const name=$("buyerName").value.trim(), shop=$("shopName").value.trim(), phone=$("buyerPhone").value.trim();
-    if(!name||!shop||!phone)return alert("Please enter your name, business name, and mobile number.");
+    const name=$("buyerName").value.trim(),shop=$("shopName").value.trim(),phone=$("buyerPhone").value.trim();
+    if(!name||!phone)return alert("Please enter your name and mobile number.");
     if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
-    let total=0;
-    const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),sub=Number(p.price)*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(p.price)} = ₹${money(sub)}`});
-    const msg=`*नया होलसेल ऑर्डर*%0Aग्राहक: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(shop)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent($("buyerAddress").value.trim())}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*Order Total: ₹${money(total)}*%0APayment: Cash on Delivery%0ANotes: ${encodeURIComponent($("buyerNote").value.trim())}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
+    let total=0;const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceFor(p,currentStore),sub=price*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(price)} = ₹${money(sub)}`});
+    const msg=`*New ${currentStore==="wholesale"?"Wholesale":"Retail"} Order*\nName: ${name}\nBusiness: ${shop||"Not provided"}\nMobile: ${phone}\nAddress: ${$("buyerAddress").value.trim()}\n\n${lines.join("\n")}\n\n*Order Total: ₹${money(total)}*\nPayment: Cash on Delivery\nNotes: ${$("buyerNote").value.trim()}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
   };
-
-  $("search").addEventListener("input",renderProducts); $("category").addEventListener("change",renderProducts);
+  $("search").addEventListener("input",renderProducts);$("category").addEventListener("change",renderProducts);
   $("adminOpen").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("loginPanel").scrollIntoView({behavior:"smooth"})};
-  $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent= "Login failed: "+err.message}};
+  $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
-  onAuthStateChanged(auth,user=>{
-    isAdmin=!!user; $("adminPanel").classList.toggle("hidden",!isAdmin); $("loginPanel").classList.add("hidden");
-    if(user)$("adminStatus").textContent="Signed in: "+user.email;
-  });
-
+  onAuthStateChanged(auth,user=>{isAdmin=!!user;$("adminPanel").classList.toggle("hidden",!isAdmin);$("loginPanel").classList.add("hidden");if(user){$("adminStatus").textContent="Signed in: "+user.email;renderAdmin()}});
   function resetForm(){editingId=null;$("productForm").reset()}
   $("cancelEdit").onclick=resetForm;
   $("productForm").onsubmit=async e=>{
     e.preventDefault();if(!isAdmin)return alert("Admin login required.");
-    const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),price:Number($("pPrice").value),unit:$("pUnit").value.trim(),image:$("pImage").value.trim(),updatedAt:serverTimestamp()};
-    try{if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});resetForm();alert("Product saved successfully.")}
-    catch(err){alert( "Save failed: "+err.message)}
+    const visibility=$("pVisibility").value,wp=$("pWholesalePrice").value,rp=$("pRetailPrice").value;
+    if((visibility==="wholesale"||visibility==="both")&&wp==="")return alert("Enter the wholesale price.");
+    if((visibility==="retail"||visibility==="both")&&rp==="")return alert("Enter the retail price.");
+    const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),unit:$("pUnit").value.trim(),image:$("pImage").value.trim(),visibility,wholesalePrice:wp===""?null:Number(wp),retailPrice:rp===""?null:Number(rp),updatedAt:serverTimestamp()};
+    try{if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});resetForm();alert("Product saved successfully.");renderAdmin()}
+    catch(err){alert("Save failed: "+err.message)}
   };
   function renderAdmin(){
-    $("adminProducts").innerHTML=products.length?products.map(p=>`<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">₹${money(p.price)} • ${safe(p.category||"")}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`).join(""):"No products added yet.";
-    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";$("pPrice").value=p.price;$("pUnit").value=p.unit||"";$("pImage").value=p.image||"";$("productForm").scrollIntoView({behavior:"smooth"})});
-    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this product?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(e){alert(e.message)}});
+    const list=products.filter(p=>adminView==="all"||visibleIn(p,adminView));
+    $("adminHeading").textContent=adminView==="all"?"All Products":adminView==="wholesale"?"Wholesale Management":"Retail Management";
+    $("adminProducts").innerHTML=list.length?list.map(p=>{const v=p.visibility||"both",wp=p.wholesalePrice??p.price??"—",rp=p.retailPrice??p.price??"—";return `<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">${v==="both"?"Both Stores":v==="wholesale"?"Wholesale Only":"Retail Only"} • W: ₹${money(wp==="—"?0:wp)} • R: ₹${money(rp==="—"?0:rp)}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`}).join(""):"No products in this section yet.";
+    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";$("pUnit").value=p.unit||"";$("pImage").value=p.image||"";$("pVisibility").value=p.visibility||"both";$("pWholesalePrice").value=p.wholesalePrice??p.price??"";$("pRetailPrice").value=p.retailPrice??p.price??"";$("productForm").scrollIntoView({behavior:"smooth"})});
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this product?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(err){alert(err.message)}});
   }
-
-  onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{
-    products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCart();if(isAdmin)renderAdmin();
-  },err=>{$("products").innerHTML="<p>Unable to load products. Please try again later.</p>";console.error(err)});
-  // Admin list refresh after login
-  const originalAuthListener = onAuthStateChanged;
-  onAuthStateChanged(auth,user=>{if(user){setTimeout(renderAdmin,300)}});
+  document.querySelectorAll("[data-admin-view]").forEach(b=>b.onclick=()=>{adminView=b.dataset.adminView;document.querySelectorAll("[data-admin-view]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
+  onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCart();if(isAdmin)renderAdmin()},err=>{$("products").innerHTML="<p>Unable to load products. Please try again later.</p>";console.error(err)});
 </script>
 </body>
 </html>
