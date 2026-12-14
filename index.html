@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102a43"><title>Akash Wholesale</title>
+<meta name="theme-color" content="#05070b"><title>Akash Wholesale</title>
 <style>
 :root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
@@ -26,6 +26,44 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:v
 footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;padding:25px;font-size:12px}
 @media(max-width:650px){header{padding:12px 13px}.top-search{margin-top:11px}.top-search button{padding:10px 13px}.top-search input{font-size:14px}main{padding:0 13px}.hero{margin:14px 0 20px;padding:24px 20px;min-height:0;border-radius:17px}.hero-mark{width:76px;height:76px;font-size:19px}.hero h2{font-size:26px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:122px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:51px;padding:7px}.qtyrow button{font-size:11px;padding:9px 5px}.sectiontitle h2{font-size:21px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.head h1{font-size:18px}.store-btn{font-size:13px;padding:12px 7px}.adminrow{grid-template-columns:minmax(0,1fr) auto auto}.price-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Black + Blue theme */
+:root{--navy:#05080f;--green:#087cff;--ink:#f3f7ff;--muted:#a8b5c7;--line:#263448;--bg:#05070b}
+body{background:#05070b;color:#f3f7ff}
+header{background:#020409;color:#fff;box-shadow:0 4px 22px #000b;border-bottom:1px solid #1d2c43}
+.top-search{background:#171e2b;border:1px solid #33445f;box-shadow:0 4px 14px #0008}
+.top-search .search-icon{color:#7fb8ff}
+.top-search input{color:#fff;background:transparent}
+.top-search input::placeholder{color:#aab6c8}
+.top-search button,.primary{background:#087cff;color:#fff}
+.hero{background:linear-gradient(115deg,#030711 0%,#071a36 58%,#063d87 100%);border:1px solid #163c70;box-shadow:0 12px 30px #0007}
+.eyebrow{color:#70b5ff}.eyebrow.dark{color:#62aaff}
+.hero h2 span{color:#1687ff}.hero p{color:#c5d4e8}
+.hero-mark{border-color:#1687ff80;color:#58aaff;background:#087cff12}
+.light{background:#151d2b;color:#eaf3ff;border:1px solid #33445f}
+.admin-link{background:#111b2b;color:#8fc4ff;border:1px solid #24446d}
+.danger{background:#451b25;color:#ffc4cc;border:1px solid #76303d}
+.store-btn{border:1px solid #2a3a52;background:#111722;color:#dce8f8}
+.store-btn.active,.admin-tab.active{background:#087cff;color:#fff;border-color:#087cff;box-shadow:0 5px 18px #087cff35}
+.tools,.card,.panel{background:#10151f;border:1px solid #263448;box-shadow:0 6px 22px #0006}
+.card:hover{box-shadow:0 12px 28px #0009;border-color:#1768c4}
+.card img{background:#171f2c}
+.price,.total{color:#55a5ff}
+input,select,textarea{background:#0b111b;border:1px solid #33445a;color:#f3f7ff}
+input::placeholder,textarea::placeholder{color:#8d9bb0}
+input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#087cff}
+.admin-tab{background:#1a2433;color:#dce8f8}
+.adminrow{border-bottom:1px solid #263448}
+.stat-card{background:#151e2b;border:1px solid #2b3c55}
+.stat-card strong{color:#69afff}
+.customer-table th{background:#172233;color:#b8d8ff}
+.customer-table th,.customer-table td{border-bottom:1px solid #2b3b50}
+.address-choice button{border:1px solid #33445a;background:#111a27;color:#dce8f8}
+.address-choice button.active{border-color:#087cff;background:#102b4c;color:#a9d2ff}
+.hint{background:#10223a;border:1px solid #234a78;color:#c5ddff}
+footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
+@media(max-width:650px){.top-search{background:#171e2b}}
+
 </style>
 </head>
 <body>
