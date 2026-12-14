@@ -64,6 +64,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#
 footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 @media(max-width:650px){.top-search{background:#171e2b}}
 
+
+/* App-style bottom navigation */
+.mobile-bottom-nav{display:none}
+@media(max-width:650px){
+  body{padding-bottom:78px}
+  .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
+  .mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
+  .mobile-bottom-nav button:active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff;outline:1px solid #087cff}
+  .mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
+  .mobile-bottom-nav .nav-cart{color:#72b8ff}
+}
 </style>
 </head>
 <body>
@@ -110,6 +121,13 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 </section>
 <section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
 </main>
+
+<nav class="mobile-bottom-nav" aria-label="Main navigation">
+  <button type="button" id="bottomHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>My Orders</span></button>
+  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart</span></button>
+  <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">☏</span><span>Support</span></button>
+</nav>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 <script type="module">
 const firebaseConfig = {
@@ -146,6 +164,10 @@ const firebaseConfig = {
   $("myOrdersTop").onclick=()=>{$("myOrdersPanel").classList.remove("hidden");$("myOrdersPanel").scrollIntoView({behavior:"smooth"});loadMyOrders();};
   $("refreshMyOrders").onclick=loadMyOrders;
   $("supportTop").onclick=()=>window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
+  $("bottomHome").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+  $("bottomOrders").onclick=()=>$("myOrdersTop").click();
+  $("bottomCart").onclick=()=>$("cartTop").click();
+  $("bottomSupport").onclick=()=>$("supportTop").click();
   function renderProducts(){
     const term=$("topSearch").value.trim().toLowerCase(),cat=$("category").value;
     const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||p.category===cat));
