@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123c2b">
-  <title>Akash Wholesale </title>
+  <title>Akash Wholesale</title>
   <style>
     :root{--green:#123c2b;--green2:#1f6b49;--cream:#f6f8f5;--line:#e2e8e3;--text:#18231c}
     *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,"Noto Sans Devanagari",sans-serif}
@@ -32,60 +32,86 @@
     .adminrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
     footer{text-align:center;color:#6b756e;padding:28px 12px;font-size:12px}
     @media(max-width:520px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.head h1{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  
+    /* Modern storefront polish */
+    body{font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#172033}
+    header{background:#102a43;padding:16px;box-shadow:0 4px 18px #102a4320}
+    .head{max-width:1180px}
+    h1{font-size:22px;letter-spacing:-.4px}
+    .tag{font-size:12px;letter-spacing:.3px;color:#d9e7f3}
+    main{max-width:1180px;margin:26px auto}
+    .notice{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;border-radius:12px;padding:14px 16px}
+    .card,.panel{border:1px solid #e6ebf2;border-radius:16px;box-shadow:0 5px 20px #17203308}
+    .card{transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203314}
+    .card img{height:155px}
+    .cardbody{padding:14px}
+    .price{color:#087e5b}
+    button{border-radius:10px;transition:filter .15s ease,transform .15s ease}
+    button:hover{filter:brightness(1.06)}
+    button:active{transform:scale(.98)}
+    .primary{background:#087e5b}
+    .light{font-weight:700}
+    input,select,textarea{border-color:#d8e0e9;border-radius:10px}
+    input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:#087e5b}
+    .panel{padding:20px}
+    .sectiontitle{gap:12px}
+    footer{color:#7b8794}
+    @media(max-width:520px){main{margin:16px auto}.card img{height:125px}.panel{padding:15px}}
   </style>
 </head>
 <body>
 <header>
   <div class="head">
-    <div><h1>Akash Wholesale & Retaile</h1><div class="tag">किराना होलसेल • दुकानदारों के लिए ऑनलाइन ऑर्डर</div></div>
-    <button class="light" id="cartTop" onclick="document.querySelector('#orderPanel').scrollIntoView({behavior:'smooth'})">कार्ट (<span id="cartCount">0</span>)</button>
+    <div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale Prices</div></div>
+    <button class="light" id="cartTop" onclick="document.querySelector('#orderPanel').scrollIntoView({behavior:'smooth'})">Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 <main>
-  <div class="notice">रेट सभी दुकानदारों के लिए समान हैं। उपलब्ध सामान चुनें और WhatsApp पर अपना ऑर्डर भेजें।</div>
-  <div class="sectiontitle"><h2>सामान की सूची</h2><button class="primary" id="adminOpen">Admin Login</button></div>
+  <div class="notice">Browse available products, add items to your cart, and place your order on WhatsApp.</div>
+  <div class="sectiontitle"><h2>Shop Products</h2><button class="primary" id="adminOpen">Admin Login</button></div>
   <div class="tools">
-    <input id="search" placeholder="सामान खोजें..." aria-label="सामान खोजें">
-    <select id="category"><option value="">सभी कैटेगरी</option></select>
+    <input id="search" placeholder="Search products..." aria-label="Search products">
+    <select id="category"><option value="">All Categories</option></select>
   </div>
-  <div id="products" class="grid"><p>प्रोडक्ट लोड हो रहे हैं...</p></div>
+  <div id="products" class="grid"><p>Loading products...</p></div>
 
   <section id="orderPanel" class="panel">
-    <h2>आपका ऑर्डर</h2>
-    <div id="cartItems" class="muted">अभी कार्ट खाली है।</div>
-    <div class="total">कुल: ₹<span id="grandTotal">0.00</span></div>
-    <h3>दुकान की जानकारी</h3>
+    <h2>Your Cart</h2>
+    <div id="cartItems" class="muted">Your cart is empty.</div>
+    <div class="total">Total: ₹<span id="grandTotal">0.00</span></div>
+    <h3>Customer Details</h3>
     <div class="formgrid">
-      <input id="buyerName" placeholder="आपका नाम *">
-      <input id="shopName" placeholder="दुकान का नाम *">
-      <input id="buyerPhone" placeholder="मोबाइल नंबर *" inputmode="numeric">
-      <input id="buyerAddress" placeholder="डिलीवरी का पता / क्षेत्र">
-      <textarea id="buyerNote" class="full" rows="2" placeholder="कोई विशेष निर्देश (वैकल्पिक)"></textarea>
+      <input id="buyerName" placeholder="Full Name *">
+      <input id="shopName" placeholder="Business Name *">
+      <input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric">
+      <input id="buyerAddress" placeholder="Delivery Address">
+      <textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea>
     </div>
-    <p class="muted">WhatsApp खुलने पर ऑर्डर मैसेज जाँचकर Send दबाएँ।</p>
-    <button class="primary" style="width:100%" id="sendOrder">WhatsApp पर ऑर्डर भेजें</button>
+    <p class="muted">Review your order in WhatsApp and tap Send to confirm.</p>
+    <button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button>
   </section>
 
   <section id="adminPanel" class="panel hidden">
-    <div class="sectiontitle"><h2>Admin Panel</h2><button class="danger" id="logout">Logout</button></div>
+    <div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div>
     <p id="adminStatus" class="muted"></p>
-    <h3>नया सामान जोड़ें / बदलें</h3>
+    <h3>Add or Update Product</h3>
     <form id="productForm" class="formgrid">
-      <input id="pName" placeholder="सामान का नाम *" required>
-      <input id="pCategory" placeholder="कैटेगरी (जैसे दाल, चावल)">
-      <input id="pPrice" type="number" min="0" step="0.01" placeholder="कीमत ₹ *" required>
-      <input id="pUnit" placeholder="यूनिट (जैसे 1 बोरी, 1 पैकेट)">
-      <input id="pImage" class="full" type="url" placeholder="फोटो URL (https://...)">
-      <button class="primary" type="submit">सामान सेव करें</button>
-      <button type="button" id="cancelEdit">नया प्रोडक्ट</button>
+      <input id="pName" placeholder="Product Name *" required>
+      <input id="pCategory" placeholder="Category (e.g. Grocery)">
+      <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price (₹) *" required>
+      <input id="pUnit" placeholder="Unit (e.g. 1 pack, 1 bag)">
+      <input id="pImage" class="full" type="url" placeholder="Product Image URL (https://...)">
+      <button class="primary" type="submit">Save Product</button>
+      <button type="button" id="cancelEdit">Clear Form</button>
     </form>
-    <h3>मौजूदा सामान</h3>
+    <h3>Products</h3>
     <div id="adminProducts"></div>
   </section>
 
   <section id="loginPanel" class="panel hidden">
     <h2>Admin Login</h2>
-    <p class="muted">यह लॉगिन केवल दुकान के मालिक / अधिकृत एडमिन के लिए है।</p>
+    <p class="muted">Authorized store administrators only.</p>
     <form id="loginForm" class="formgrid">
       <input id="adminEmail" type="email" placeholder="Admin Email" required>
       <input id="adminPassword" type="password" placeholder="Password" required>
@@ -94,7 +120,7 @@
     <p id="loginError" class="muted"></p>
   </section>
 </main>
-<footer>© <span id="year"></span> Akash Wholesale & Retaile</footer>
+<footer>© <span id="year"></span> Akash Wholesale</footer>
 
 <script type="module">
   // STEP 1: Firebase Console से अपना config यहाँ भरें।
@@ -129,14 +155,14 @@
       <article class="card">
         <img src="${safe(p.image || "https://placehold.co/500x350?text=Grocery+Product")}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350?text=Product'">
         <div class="cardbody"><div class="name">${safe(p.name)}</div>
-        <div class="price">₹${money(p.price)} <span class="muted">/ ${safe(p.unit||"यूनिट")}</span></div>
-        <div class="muted">${safe(p.category||"अन्य")}</div>
+        <div class="price">₹${money(p.price)} <span class="muted">/ ${safe(p.unit||"unit")}</span></div>
+        <div class="muted">${safe(p.category||"Other")}</div>
         <div class="qtyrow"><input type="number" min="1" value="1" id="qty-${safe(p.id)}"><button class="primary" data-add="${safe(p.id)}">जोड़ें</button></div></div>
-      </article>`).join("") : "<p>अभी कोई सामान उपलब्ध नहीं है।</p>";
+      </article>`).join("") : "<p>No products available right now.</p>";
     document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
     const cats = [...new Set(products.map(p=>p.category).filter(Boolean))].sort();
     const old = $("category").value;
-    $("category").innerHTML = '<option value="">सभी कैटेगरी</option>'+cats.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");
+    $("category").innerHTML = '<option value="">All Categories</option>'+cats.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");
     $("category").value = cats.includes(old)?old:"";
   }
 
@@ -150,7 +176,7 @@
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
       const p=products.find(x=>x.id===id), sub=Number(p.price)*q; total+=sub;
       return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(p.price)} × ${q} ${safe(p.unit||"")}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`;
-    }).join(""):"अभी कार्ट खाली है।";
+    }).join(""):"Your cart is empty.";
     $("grandTotal").textContent=money(total);
     $("cartCount").textContent=entries.reduce((s,[,q])=>s+q,0);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
@@ -160,19 +186,19 @@
 
   $("sendOrder").onclick=()=>{
     const entries=Object.entries(cart).filter(([id,q])=>q>0 && products.some(p=>p.id===id));
-    if(!entries.length)return alert("पहले कार्ट में सामान जोड़ें।");
+    if(!entries.length)return alert("Please add products to your cart first.");
     const name=$("buyerName").value.trim(), shop=$("shopName").value.trim(), phone=$("buyerPhone").value.trim();
-    if(!name||!shop||!phone)return alert("नाम, दुकान का नाम और मोबाइल नंबर भरें।");
-    if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("वेबसाइट के कोड में सही WhatsApp नंबर सेट करें: 91 के बाद 10 अंक।");
+    if(!name||!shop||!phone)return alert("Please enter your name, business name, and mobile number.");
+    if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
     let total=0;
     const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),sub=Number(p.price)*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"यूनिट"} × ₹${money(p.price)} = ₹${money(sub)}`});
-    const msg=`*नया होलसेल ऑर्डर*%0Aग्राहक: ${encodeURIComponent(name)}%0Aदुकान: ${encodeURIComponent(shop)}%0Aमोबाइल: ${encodeURIComponent(phone)}%0Aपता: ${encodeURIComponent($("buyerAddress").value.trim())}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*कुल: ₹${money(total)}*%0Aनोट: ${encodeURIComponent($("buyerNote").value.trim())}`;
+    const msg=`*नया होलसेल ऑर्डर*%0Aग्राहक: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(shop)}%0Aमोबाइल: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent($("buyerAddress").value.trim())}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*कुल: ₹${money(total)}*%0ANotes: ${encodeURIComponent($("buyerNote").value.trim())}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
   };
 
   $("search").addEventListener("input",renderProducts); $("category").addEventListener("change",renderProducts);
   $("adminOpen").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("loginPanel").scrollIntoView({behavior:"smooth"})};
-  $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login नहीं हुआ: "+err.message}};
+  $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent= "Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
   onAuthStateChanged(auth,user=>{
     isAdmin=!!user; $("adminPanel").classList.toggle("hidden",!isAdmin); $("loginPanel").classList.add("hidden");
@@ -182,15 +208,15 @@
   function resetForm(){editingId=null;$("productForm").reset()}
   $("cancelEdit").onclick=resetForm;
   $("productForm").onsubmit=async e=>{
-    e.preventDefault();if(!isAdmin)return alert("Admin login जरूरी है");
+    e.preventDefault();if(!isAdmin)return alert("Admin login required.");
     const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),price:Number($("pPrice").value),unit:$("pUnit").value.trim(),image:$("pImage").value.trim(),updatedAt:serverTimestamp()};
-    try{if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});resetForm();alert("प्रोडक्ट सेव हो गया।")}
-    catch(err){alert("सेव नहीं हुआ: "+err.message)}
+    try{if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});resetForm();alert("Product saved successfully.")}
+    catch(err){alert( "Save failed: "+err.message)}
   };
   function renderAdmin(){
-    $("adminProducts").innerHTML=products.length?products.map(p=>`<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">₹${money(p.price)} • ${safe(p.category||"")}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`).join(""):"अभी कोई प्रोडक्ट नहीं है।";
+    $("adminProducts").innerHTML=products.length?products.map(p=>`<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">₹${money(p.price)} • ${safe(p.category||"")}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`).join(""):"No products added yet.";
     document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";$("pPrice").value=p.price;$("pUnit").value=p.unit||"";$("pImage").value=p.image||"";$("productForm").scrollIntoView({behavior:"smooth"})});
-    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("क्या यह सामान हटाना है?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(e){alert(e.message)}});
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this product?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(e){alert(e.message)}});
   }
 
   onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{
