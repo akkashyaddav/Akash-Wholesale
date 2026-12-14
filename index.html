@@ -138,7 +138,8 @@ const firebaseConfig = {
     const existing=await getDoc(profileRef);
     const profileData={uid:user.uid,email:user.email||"",lastSignInAt:serverTimestamp(),signInCount:increment(1)};
     if(isNewAccount || !existing.exists()) profileData.createdAt=serverTimestamp();
-    await setDoc(profileRef,profileData,{merge:true});
+    try{await setDoc(profileRef,profileData,{merge:true});return true;}
+    catch(err){console.error("Customer activity tracking failed:",err);return false;}
   }
   let customerRecords=[];
   const dateLabel=value=>{if(!value)return "—";const d=value.toDate?value.toDate():new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN");};
@@ -176,14 +177,14 @@ const firebaseConfig = {
   $("customerLogin").onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
-    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);await recordCustomerSignIn(result.user,false);}
+    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);const tracked=await recordCustomerSignIn(result.user,false);if(!tracked)setCustomerAuthMessage("Signed in successfully, but activity tracking is waiting for Firestore Rules setup.");}
     catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
     finally{$("customerLogin").disabled=false;}
   };
   $("customerRegister").onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
-    try{const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);await recordCustomerSignIn(result.user,true);setCustomerAuthMessage("Account created successfully. You can now place an order.");}
+    try{const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);const tracked=await recordCustomerSignIn(result.user,true);setCustomerAuthMessage(tracked?"Account created successfully. You can now place an order.":"Account created successfully. Activity tracking is waiting for Firestore Rules setup.");}
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
     finally{$("customerRegister").disabled=false;}
   };
