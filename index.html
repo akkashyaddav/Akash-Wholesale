@@ -78,7 +78,7 @@ body{padding-bottom:82px}
 
 .checkout-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 18px}.checkout-progress span{text-align:center;padding:8px 3px;border-radius:9px;background:#172233;color:#a8b5c7;font-size:12px}.checkout-progress span.active{background:#087cff;color:#fff}.checkout-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.checkout-nav span{font-size:13px;color:var(--muted);font-weight:700}.checkout-step{padding:8px 0}.checkout-step h3{margin:5px 0 14px}.product-actions button{flex:1}.product-actions{flex-wrap:wrap}.checkout-step .total{margin-top:16px}
 @media(max-width:650px){.checkout-progress span{font-size:10px;padding:7px 1px}.checkout-nav button{padding:10px 12px}}
-</style>
+.profile-photo-editor{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}.profile-photo-editor img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#151d2b;border:2px solid #087cff}.profile-photo-editor label{display:inline-block;background:#151d2b;border:1px solid #33445f;color:#eaf3ff;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.profile-photo-editor input{max-width:100%;color:#a8b5c7}.profile-photo-editor input::file-selector-button{background:#151d2b;color:#eaf3ff;border:1px solid #33445f;border-radius:7px;padding:7px 10px;margin-right:8px}</style>
 </head>
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
@@ -92,7 +92,7 @@ body{padding-bottom:82px}
 <div id="products" class="grid"><p>Loading products...</p></div>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
-<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div></div><div class="profile-group"><h3>Customer Account</h3>
+<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group" id="customerProfileEditor"><h3>My Details</h3><div class="profile-photo-editor"><img id="customerProfilePhotoPreview" alt="Profile photo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><label for="customerProfilePhoto">Choose Profile Photo</label><input id="customerProfilePhoto" type="file" accept="image/*"></div><div class="formgrid"><input id="savedCustomerName" placeholder="Full Name *" autocomplete="name"><input id="savedCustomerPhone" placeholder="Mobile Number *" inputmode="tel" autocomplete="tel"><input id="savedCustomerShop" placeholder="Business / Shop Name (optional)"><input id="savedCustomerHouse" placeholder="House / Shop / Building No. *"><input id="savedCustomerArea" placeholder="Street / Area / Landmark *"><input id="savedCustomerCity" placeholder="City *"><input id="savedCustomerState" placeholder="State *"><input id="savedCustomerPin" placeholder="6-digit PIN Code *" inputmode="numeric" maxlength="6"><textarea id="savedCustomerExtra" class="full" rows="2" placeholder="Nearby landmark / delivery instructions (optional)"></textarea><button type="button" class="primary full" id="saveCustomerProfile">Save My Details</button></div><p id="customerProfileStatus" class="muted" role="status">Login to save your details to your account.</p></div><div class="profile-group"><h3>Quick Access</h3><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div></div><div class="profile-group"><h3>Customer Account</h3>
 <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
@@ -364,11 +364,59 @@ const firebaseConfig = {
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
+    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");loadCustomerProfile(user);if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
     if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
   });
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Choose a photo directly from your phone Gallery. Images are resized before saving."}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
+  let customerProfilePhotoData="";
+  async function compressCustomerPhoto(file){
+    if(!file||!file.type.startsWith("image/"))throw new Error("Please choose a valid image.");
+    const bitmap=await createImageBitmap(file),scale=Math.min(1,320/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    return canvas.toDataURL("image/jpeg",0.55);
+  }
+  function applyCustomerProfileToCheckout(data){
+    $("buyerName").value=data.name||"";$("shopName").value=data.shopName||"";$("buyerPhone").value=data.phone||"";
+    const a=data.address||{};
+    $("addressHouse").value=a.house||"";$("addressArea").value=a.area||"";$("addressCity").value=a.city||"";$("addressState").value=a.state||"";$("addressPin").value=a.pin||"";$("addressExtra").value=a.extra||"";
+    if(a.house||a.area||a.city||a.state||a.pin){chooseAddressMode("manual");$("locationStatus").textContent="Saved profile address loaded. You can edit it at checkout if needed.";}
+  }
+  async function loadCustomerProfile(user){
+    if(!user||user.email==="akkashyaddav@gmail.com")return;
+    $("customerProfileStatus").textContent="Loading your saved details...";
+    try{
+      const snap=await getDoc(doc(db,"customerProfiles",user.uid));
+      if(!snap.exists()){$("customerProfileStatus").textContent="Add your details and save them to your account.";return;}
+      const d=snap.data(),a=d.address||{};
+      $("savedCustomerName").value=d.name||"";$("savedCustomerPhone").value=d.phone||"";$("savedCustomerShop").value=d.shopName||"";
+      $("savedCustomerHouse").value=a.house||"";$("savedCustomerArea").value=a.area||"";$("savedCustomerCity").value=a.city||"";$("savedCustomerState").value=a.state||"";$("savedCustomerPin").value=a.pin||"";$("savedCustomerExtra").value=a.extra||"";
+      customerProfilePhotoData=d.photo||"";
+      if(customerProfilePhotoData)$("customerProfilePhotoPreview").src=customerProfilePhotoData;
+      applyCustomerProfileToCheckout(d);
+      $("customerProfileStatus").textContent="Your saved details are ready. You can update them anytime.";
+    }catch(err){$("customerProfileStatus").textContent="Could not load saved details. Check Firestore permissions and try again.";console.error("Customer profile load failed:",err);}
+  }
+  $("customerProfilePhoto").addEventListener("change",async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{customerProfilePhotoData=await compressCustomerPhoto(file);$("customerProfilePhotoPreview").src=customerProfilePhotoData;$("customerProfileStatus").textContent="Photo selected. Tap Save My Details to save it.";}
+    catch(err){$("customerProfileStatus").textContent=err.message;}
+  });
+  $("saveCustomerProfile").onclick=async()=>{
+    if(!currentUser||currentUser.email==="akkashyaddav@gmail.com"){ $("customerProfileStatus").textContent="Please sign in with your customer account first.";return;}
+    const name=$("savedCustomerName").value.trim(),phone=$("savedCustomerPhone").value.trim(),shopName=$("savedCustomerShop").value.trim();
+    const address={house:$("savedCustomerHouse").value.trim(),area:$("savedCustomerArea").value.trim(),city:$("savedCustomerCity").value.trim(),state:$("savedCustomerState").value.trim(),pin:$("savedCustomerPin").value.trim(),extra:$("savedCustomerExtra").value.trim()};
+    if(!name||!phone||!address.house||!address.area||!address.city||!address.state||!/^[0-9]{6}$/.test(address.pin)){ $("customerProfileStatus").textContent="Please complete name, mobile number and full address with a 6-digit PIN code.";return;}
+    const button=$("saveCustomerProfile");button.disabled=true;$("customerProfileStatus").textContent="Saving your details...";
+    try{
+      const data={uid:currentUser.uid,email:currentUser.email||"",name,phone,shopName,address,photo:customerProfilePhotoData,profileUpdatedAt:serverTimestamp()};
+      await setDoc(doc(db,"customerProfiles",currentUser.uid),data,{merge:true});
+      applyCustomerProfileToCheckout(data);$("profileIdentity").textContent=name+" · "+(currentUser.email||"");
+      $("customerProfileStatus").textContent="Your details and photo have been saved to your account.";
+    }catch(err){console.error("Customer profile save failed:",err);$("customerProfileStatus").textContent="Could not save. Please check Firestore Rules/permissions and try again.";}
+    finally{button.disabled=false;}
+  };
   $("cancelEdit").onclick=resetForm;
   $("productForm").onsubmit=async e=>{
     e.preventDefault();if(!isAdmin)return alert("Admin login required.");
