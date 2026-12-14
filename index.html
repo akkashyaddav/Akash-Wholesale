@@ -26,7 +26,45 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:v
 footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;padding:25px;font-size:12px}
 @media(max-width:650px){main{padding:0 13px}.hero{margin:14px 0 20px;padding:24px 20px;min-height:0;border-radius:17px}.hero-mark{width:76px;height:76px;font-size:19px}.hero h2{font-size:26px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:122px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:51px;padding:7px}.qtyrow button{font-size:11px;padding:9px 5px}.sectiontitle h2{font-size:21px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.head h1{font-size:18px}.store-btn{font-size:13px;padding:12px 7px}.adminrow{grid-template-columns:minmax(0,1fr) auto auto}.price-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.searchbar{display:flex;gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:16px 0}.searchbar input{border:0;flex:1}.quicklinks{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}.quicklinks button{white-space:nowrap;background:#fff;color:var(--navy);border:1px solid var(--line)}.promo{padding:17px 20px;margin:14px 0;border-radius:15px;background:linear-gradient(110deg,#fff2d9,#ffe6b7);color:#5a3a08}.shelf{margin:22px 0}.shelf h3{margin:0 0 12px}.shelf .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}.card-actions{display:flex;gap:5px;margin-top:8px}.card-actions button{flex:1;padding:8px 4px;font-size:11px}.iconbtn{background:#f1f5f8;color:var(--navy)}.heart.active{background:#fee2e2;color:#b91c1c}.detail-overlay{position:fixed;inset:0;background:#071827aa;z-index:20;display:grid;place-items:center;padding:15px}.detail-box{background:white;border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:20px}.detail-box img{width:100%;max-height:300px;object-fit:contain}.oldprice{text-decoration:line-through;color:#8794a0;font-size:12px}.stock{font-size:12px;color:#087e5b}.cart-summary{background:#f7fafc;border-radius:12px;padding:12px;margin-top:12px}.cart-summary div{display:flex;justify-content:space-between;padding:4px 0}.cart-summary .final{font-size:19px;font-weight:800;color:var(--green);border-top:1px solid var(--line);margin-top:6px;padding-top:9px}</style>
+.searchbar{display:flex;gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:16px 0}.searchbar input{border:0;flex:1}.quicklinks{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}.quicklinks button{white-space:nowrap;background:#fff;color:var(--navy);border:1px solid var(--line)}.promo{padding:17px 20px;margin:14px 0;border-radius:15px;background:linear-gradient(110deg,#fff2d9,#ffe6b7);color:#5a3a08}.shelf{margin:22px 0}.shelf h3{margin:0 0 12px}.shelf .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}.card-actions{display:flex;gap:5px;margin-top:8px}.card-actions button{flex:1;padding:8px 4px;font-size:11px}.iconbtn{background:#f1f5f8;color:var(--navy)}.heart.active{background:#fee2e2;color:#b91c1c}.detail-overlay{position:fixed;inset:0;background:#071827aa;z-index:20;display:grid;place-items:center;padding:15px}.detail-box{background:white;border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:20px}.detail-box img{width:100%;max-height:300px;object-fit:contain}.oldprice{text-decoration:line-through;color:#8794a0;font-size:12px}.stock{font-size:12px;color:#087e5b}.cart-summary{background:#f7fafc;border-radius:12px;padding:12px;margin-top:12px}.cart-summary div{display:flex;justify-content:space-between;padding:4px 0}.cart-summary .final{font-size:19px;font-weight:800;color:var(--green);border-top:1px solid var(--line);margin-top:6px;padding-top:9px}
+:root{--navy:#172337;--green:#2874f0;--ink:#212121;--muted:#707b87;--line:#e8edf3;--bg:#f1f3f6;--accent:#ffdf00}
+body{background:#f1f3f6;color:#212121;font-family:Inter,Arial,sans-serif}
+header{background:#2874f0;padding:12px 18px;box-shadow:0 2px 10px #122b4a22}
+.head h1{font-size:23px;letter-spacing:-.6px}.tag{color:#e7f0ff}
+.head .light{background:#fff;color:#2874f0;border-radius:8px}
+main{max-width:1240px;padding:0 16px}
+.searchbar{max-width:850px;margin:16px auto 10px;border:0;border-radius:9px;box-shadow:0 2px 8px #152b4512;padding:6px 8px}
+.searchbar input{min-height:42px;font-size:15px}.searchbar button{background:#ffdf00;color:#172337;border-radius:7px}
+.quicklinks{justify-content:center;gap:10px;padding:8px 0 12px}.quicklinks button{border:0;background:transparent;color:#334155;font-size:13px}
+.promo{background:linear-gradient(100deg,#fff7d6,#ffe9a6);border:1px solid #f4dfa0;border-radius:12px;color:#4b3a08;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero{margin:12px 0 16px;border-radius:12px;background:linear-gradient(110deg,#172f52,#2874f0);min-height:190px;padding:28px 30px}
+.hero-mark{background:#ffffff14;border-color:#ffffff55}
+.store-switch{gap:0;background:#fff;padding:5px;border-radius:10px;box-shadow:0 2px 8px #14243a0b}
+.store-btn{border:0;border-radius:8px;background:#fff}.store-btn.active{background:#2874f0;box-shadow:none}
+.sectiontitle{margin:20px 0 12px}.sectiontitle h2{font-size:22px}.eyebrow.dark{color:#2874f0}
+.tools{border:0;border-radius:10px;box-shadow:0 2px 8px #14243a0a;padding:10px;margin-bottom:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card,.panel{border:0;border-radius:10px;box-shadow:0 2px 8px #14243a0c}
+.card:hover{transform:translateY(-2px);box-shadow:0 7px 18px #14243a18}
+.card img{height:175px;object-fit:contain;padding:12px;background:#fff}
+.cardbody{padding:12px}.name{font-size:14px;min-height:38px}.price{color:#212121;font-size:18px}
+.primary{background:#2874f0;color:#fff}.light{background:#eef4ff;color:#2459a8}
+.stock{font-weight:650}.card-actions button{border-radius:7px}
+.shelf{margin:18px 0}.shelf h3{font-size:18px;color:#26364a}
+.cart-summary{background:#f7f9fc;border:1px solid #e8edf3}
+.detail-box{border-radius:14px}.detail-box img{object-fit:contain;background:#f7f9fc}
+input,select,textarea{border-radius:8px}
+button{border-radius:8px}
+.admin-link{background:#fff;color:#2874f0;border-color:#d8e5fb}
+footer{background:#172337}
+@media(max-width:650px){
+ main{padding:0 10px}.head h1{font-size:19px}.hero{padding:21px 17px;min-height:155px}.hero-mark{width:62px;height:62px;font-size:17px}.hero h2{font-size:23px}
+ .grid,.shelf .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card img{height:125px;padding:8px}.cardbody{padding:9px}.name{font-size:12px;min-height:34px}.price{font-size:15px}
+ .card-actions{flex-wrap:wrap}.card-actions button{font-size:10px;padding:7px 3px}
+ .quicklinks{justify-content:flex-start}.promo{font-size:13px}.tools input{min-width:120px}
+}
+</style>
 </head>
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div><button class="light" id="cartTop">Cart (<span id="cartCount">0</span>)</button></div></header>
@@ -281,7 +319,7 @@ const firebaseConfig = {
   let wishlist=JSON.parse(localStorage.getItem("awWishlist")||"[]");
   function cardFor(p){
     const price=priceFor(p,currentStore),mrp=Number(p.mrp||0),stock=Number(p.stock??999999),saved=wishlist.includes(p.id);
-    return '<article class="card"><img data-detail="'+safe(p.id)+'" src="'+safe(p.image||"https://placehold.co/500x350?text=Product")+'" alt="'+safe(p.name)+'"><div class="cardbody"><div class="name" data-detail="'+safe(p.id)+'">'+safe(p.name)+'</div><div class="price">₹'+money(price)+(mrp>price?' <span class="oldprice">MRP ₹'+money(mrp)+'</span>':'')+'</div><div class="muted">'+safe(p.brand||'')+' '+safe(p.category||'')+'</div><div class="stock">'+(stock>0?'In Stock':'Out of Stock')+'</div><div class="qtyrow"><input id="qty-'+safe(p.id)+'" type="number" min="1" value="1"><button class="primary" data-add="'+safe(p.id)+'" '+(stock<=0?'disabled':'')+'>Add to Cart</button></div><div class="card-actions"><button class="iconbtn heart '+(saved?'active':'')+'" data-wish="'+safe(p.id)+'">'+(saved?'♥':'♡')+' Wishlist</button><button class="iconbtn" data-detail="'+safe(p.id)+'">Details</button><button class="iconbtn" data-share="'+safe(p.id)+'">Share</button></div></div></article>';
+    return '<article class="card"><img data-detail="'+safe(p.id)+'" src="'+safe(p.image||"https://placehold.co/500x350?text=Product")+'" alt="'+safe(p.name)+'" onerror="this.src=\'https://placehold.co/500x350?text=Product\'"><div class="cardbody"><div class="name" data-detail="'+safe(p.id)+'">'+safe(p.name)+'</div><div class="price">₹'+money(price)+(mrp>price?' <span class="oldprice">MRP ₹'+money(mrp)+'</span>':'')+'</div><div class="muted">'+safe(p.brand||'')+' '+safe(p.category||'')+'</div><div class="stock">'+(stock>0?'In Stock':'Out of Stock')+'</div><div class="qtyrow"><input id="qty-'+safe(p.id)+'" type="number" min="1" value="1"><button class="primary" data-add="'+safe(p.id)+'" '+(stock<=0?'disabled':'')+'>Add to Cart</button></div><div class="card-actions"><button class="iconbtn heart '+(saved?'active':'')+'" data-wish="'+safe(p.id)+'">'+(saved?'♥':'♡')+' Wishlist</button><button class="iconbtn" data-detail="'+safe(p.id)+'">Details</button><button class="iconbtn" data-share="'+safe(p.id)+'">Share</button></div></div></article>';
   }
   function renderShelf(id,list){$(id).innerHTML=list.length?list.slice(0,8).map(cardFor).join(''):'<p class="muted">Mark products in Admin to show them here.</p>';}
   function renderWishlist(){const list=wishlist.map(id=>products.find(p=>p.id===id&&visibleIn(p,currentStore))).filter(Boolean);$('wishCount').textContent=wishlist.length;$('wishlistProducts').innerHTML=list.length?list.map(cardFor).join(''):'<p>Your wishlist is empty.</p>';}
@@ -294,7 +332,7 @@ const firebaseConfig = {
     const pool=products.filter(p=>visibleIn(p,currentStore));let shown=pool.filter(p=>(!term||[p.name,p.brand,p.category,p.description].some(v=>String(v||'').toLowerCase().includes(term)))&&(!cat||p.category===cat)&&(!brand||p.brand===brand)&&priceFor(p,currentStore)>=min&&priceFor(p,currentStore)<=max&&(!avail||Number(p.stock??999999)>0));
     if(sort==='low')shown.sort((a,b)=>priceFor(a,currentStore)-priceFor(b,currentStore));if(sort==='high')shown.sort((a,b)=>priceFor(b,currentStore)-priceFor(a,currentStore));
     $('products').innerHTML=shown.length?shown.map(cardFor).join(''):'<p>No products match these filters.</p>';
-    const cats=[...new Set(pool.map(p=>p.category).filter(Boolean))].sort(),brands=[...new Set(pool.map(p=>p.brand).filter(Boolean))].sort(),c=cat,b=brand;
+    const cats=[...new Set(pool.map(p=>p.category).filter(Boolean))].sort(),brands=[...new Set(pool.map(p=>p.brand).filter(Boolean))].sort(),c=cat,b= $("brandFilter").value;
     $('category').innerHTML='<option value="">All Categories</option>'+cats.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');$('category').value=c;
     $('brandFilter').innerHTML='<option value="">All Brands</option>'+brands.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');$('brandFilter').value=b;
     renderShelf('trendingProducts',pool.filter(p=>p.trending));renderShelf('bestProducts',pool.filter(p=>p.bestSeller));renderShelf('newProducts',pool.filter(p=>p.newArrival));renderShelf('offerProducts',pool.filter(p=>p.specialOffer));renderWishlist();
