@@ -78,7 +78,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 </style>
 </head>
 <body>
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button class="light" id="myOrdersTop" type="button">My Orders</button><button class="light" id="supportTop" type="button">Support</button><button class="light" id="cartTop">Cart (<span id="cartCount">0</span>)</button></div></div><div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="topSearchBtn">Search</button></div></header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div><div class="head-account"><span class="tag">Wholesale • Retail</span></div></div><div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="topSearchBtn">Search</button></div></header>
 <main>
 <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
@@ -124,7 +124,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>My Orders</span></button>
+  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
   <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart</span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
@@ -160,14 +160,33 @@ const firebaseConfig = {
     $("topSearch").value="";$("category").value="";renderProducts();renderCart();
   }
   $("wholesaleBtn").onclick=()=>setStore("wholesale");$("retailBtn").onclick=()=>setStore("retail");
-  $("cartTop").onclick=()=>$("orderPanel").scrollIntoView({behavior:"smooth"});
-  $("myOrdersTop").onclick=()=>{$("myOrdersPanel").classList.remove("hidden");$("myOrdersPanel").scrollIntoView({behavior:"smooth"});loadMyOrders();};
+  function openOrders(){
+    $("profilePanel").classList.add("hidden");
+    $("myOrdersPanel").classList.remove("hidden");
+    $("myOrdersPanel").scrollIntoView({behavior:"smooth",block:"start"});
+    loadMyOrders();
+  }
+  function openProfile(){
+    $("myOrdersPanel").classList.add("hidden");
+    $("profilePanel").classList.remove("hidden");
+    $("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function openCart(){
+    $("profilePanel").classList.add("hidden");
+    $("myOrdersPanel").classList.add("hidden");
+    $("orderPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function openSupport(){
+    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
+  }
   $("refreshMyOrders").onclick=loadMyOrders;
-  $("supportTop").onclick=()=>window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
-  $("bottomHome").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-  $("bottomOrders").onclick=()=>$("myOrdersTop").click();
-  $("bottomCart").onclick=()=>$("cartTop").click();
-  $("bottomSupport").onclick=()=>{ $("profilePanel").classList.remove("hidden"); $("profilePanel").scrollIntoView({behavior:"smooth"}); };\n  $("closeProfile").onclick=()=>{$("profilePanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};\n  $("profileOrders").onclick=()=>{$("myOrdersTop").click();};\n  $("profileSupport").onclick=()=>{$("supportTop").click();};
+  $("bottomHome").onclick=()=>{$("profilePanel").classList.add("hidden");$("myOrdersPanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+  $("bottomOrders").onclick=openOrders;
+  $("bottomCart").onclick=openCart;
+  $("bottomSupport").onclick=openProfile;
+  $("closeProfile").onclick=()=>{$("profilePanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+  $("profileOrders").onclick=openOrders;
+  $("profileSupport").onclick=openSupport;
   function renderProducts(){
     const term=$("topSearch").value.trim().toLowerCase(),cat=$("category").value;
     const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||p.category===cat));
