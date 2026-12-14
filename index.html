@@ -134,7 +134,7 @@ const firebaseConfig = {
   function customerCredentials(){
     const email=$("customerEmail").value.trim().toLowerCase();
     const password=$("customerPassword").value;
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
     if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
     if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
     return {email,password};
