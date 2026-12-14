@@ -66,18 +66,14 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 
 
 /* App-style bottom navigation */
-.mobile-bottom-nav{display:none}
-.floating-cart{display:none;position:fixed;right:16px;bottom:18px;z-index:40;background:#087cff;color:#fff;border:1px solid #55a5ff;border-radius:999px;padding:13px 19px;box-shadow:0 8px 26px #087cff55;font-size:14px}
-.floating-cart.visible{display:block}
+.tab-screen{display:none!important}.tab-screen.active{display:block!important}
+.mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
+body{padding-bottom:82px}
+.mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
+.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff;outline:1px solid #087cff}
+.mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
+.mobile-bottom-nav .nav-cart{color:#72b8ff}
 #orderPanel.hidden{display:none!important}
-@media(max-width:650px){
-  body{padding-bottom:78px}
-  .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
-  .mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
-  .mobile-bottom-nav button:active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff;outline:1px solid #087cff}
-  .mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
-  .mobile-bottom-nav .nav-cart{color:#72b8ff}
-}
 
 .checkout-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 18px}.checkout-progress span{text-align:center;padding:8px 3px;border-radius:9px;background:#172233;color:#a8b5c7;font-size:12px}.checkout-progress span.active{background:#087cff;color:#fff}.checkout-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.checkout-nav span{font-size:13px;color:var(--muted);font-weight:700}.checkout-step{padding:8px 0}.checkout-step h3{margin:5px 0 14px}.product-actions button{flex:1}.product-actions{flex-wrap:wrap}.checkout-step .total{margin-top:16px}
 @media(max-width:650px){.checkout-progress span{font-size:10px;padding:7px 1px}.checkout-nav button{padding:10px 12px}}
@@ -86,12 +82,14 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div><div class="head-account"><span class="tag">Wholesale • Retail</span></div></div><div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="topSearchBtn">Search</button></div></header>
 <main>
+<section id="homePanel" class="tab-screen active">
 <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
 <div class="tools"><select id="category" aria-label="Filter by category"><option value="">All Categories</option></select></div>
 <div id="products" class="grid"><p>Loading products...</p></div>
-<section id="profilePanel" class="panel hidden"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="hint" style="margin-bottom:14px"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div>\n<section id="customerAuthPanel" class="panel">
+</section>
+<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="hint" style="margin-bottom:14px"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div>\n<section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
@@ -123,8 +121,8 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 <div id="ordersManagementView" class="hidden"><h3>Customer Orders & Delivery Locations</h3><p class="muted">Orders saved from checkout, including delivery address and available map coordinates.</p><button type="button" class="primary" id="refreshOrders">Refresh Orders</button><p id="ordersLoadStatus" class="muted">Open Orders to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Order</th><th>Customer</th><th>Mobile</th><th>Delivery Address</th><th>Location</th><th>Total</th><th>Date</th></tr></thead><tbody id="orderRows"><tr><td colspan="7">No order records loaded.</td></tr></tbody></table></div></div><div id="customerManagementView" class="hidden"><h3>Customer Accounts & Sign-ins</h3><p class="muted">Registered customer email addresses, account creation dates and recorded sign-in activity. Passwords are never displayed.</p><div class="stats-grid"><div class="stat-card"><span class="muted">Registered Customers</span><strong id="customerTotal">0</strong></div><div class="stat-card"><span class="muted">Recorded Sign-ins</span><strong id="customerSignInTotal">0</strong></div><div class="stat-card"><span class="muted">New Today</span><strong id="customerToday">0</strong></div></div><div class="tools"><input id="customerSearch" type="search" placeholder="Search by customer email..."><button type="button" class="primary" id="refreshCustomers">Refresh Customer List</button></div><p id="customerLoadStatus" class="muted" role="status">Open Customers to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Email</th><th>Registered</th><th>Last Sign-in</th><th>Sign-in Count</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">No customer records loaded.</td></tr></tbody></table></div></div>
 </section>
 
-</section>\n<section id="myOrdersPanel" class="panel hidden"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
-<section id="orderPanel" class="panel hidden"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Choose Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD"><span><b>1. Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="UPI"><span><b>2. UPI Payment</b><small>Pay online using Google Pay, PhonePe or Paytm.</small></span></label></div><p class="muted">Select either option, then tap Place Order on WhatsApp.</p></div></div><section class="panel hidden" id="upiPaymentPanel" style="margin:18px 0;background:#0b1422;border-color:#245184">
+</section>\n<section id="myOrdersPanel" class="panel tab-screen"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
+<section id="orderPanel" class="panel tab-screen"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Choose Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD"><span><b>1. Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="UPI"><span><b>2. UPI Payment</b><small>Pay online using Google Pay, PhonePe or Paytm.</small></span></label></div><p class="muted">Select either option, then tap Place Order on WhatsApp.</p></div></div><section class="panel hidden" id="upiPaymentPanel" style="margin:18px 0;background:#0b1422;border-color:#245184">
 <h3 style="margin-top:0">Pay Online with UPI</h3><p class="muted">Pay the order total using Google Pay, PhonePe or Paytm.</p>
 <div class="hint"><b>UPI ID:</b> <span>Q457509831@ybl</span> <button type="button" class="light" id="copyUpiId">Copy UPI ID</button></div>
 <button type="button" class="primary" id="payWithUpi" style="width:100%;margin-top:12px">Pay ₹<span id="upiPayAmount">0.00</span> using UPI App</button>
@@ -133,11 +131,10 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 
 </main>
 
-<button type="button" id="floatingCartButton" class="floating-cart" aria-label="Open saved cart">🛒 View Cart (<span id="floatingCartCount">0</span>)</button>
-<nav class="mobile-bottom-nav" aria-label="Main navigation" hidden>
+<nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart</span></button>
+  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
@@ -172,34 +169,26 @@ const firebaseConfig = {
     $("topSearch").value="";$("category").value="";renderProducts();renderCart();
   }
   $("wholesaleBtn").onclick=()=>setStore("wholesale");$("retailBtn").onclick=()=>setStore("retail");
-  function openOrders(){
-    $("profilePanel").classList.add("hidden");
-    $("myOrdersPanel").classList.remove("hidden");
-    $("myOrdersPanel").scrollIntoView({behavior:"smooth",block:"start"});
-    loadMyOrders();
+  function switchTab(tab){
+    const ids={home:"homePanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel"};
+    Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
+    ["bottomHome","bottomCart","bottomOrders","bottomSupport"].forEach(id=>$(id).classList.remove("active"));
+    const activeId={home:"bottomHome",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];$(activeId).classList.add("active");
+    window.scrollTo({top:0,behavior:"instant"});
+    if(tab==="orders")loadMyOrders();
   }
-  function openProfile(){
-    $("myOrdersPanel").classList.add("hidden");
-    $("profilePanel").classList.remove("hidden");
-    $("profilePanel").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  function openCart(){
-    $("profilePanel").classList.add("hidden");
-    $("myOrdersPanel").classList.add("hidden");
-    $("orderPanel").classList.remove("hidden");
-    showCheckoutStep(1);
-    $("orderPanel").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  $("floatingCartButton").onclick=openCart;
+  function openOrders(){switchTab("orders");}
+  function openProfile(){switchTab("profile");}
+  function openCart(){switchTab("cart");showCheckoutStep(1);}
   function openSupport(){
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
   }
   $("refreshMyOrders").onclick=loadMyOrders;
-  $("bottomHome").onclick=()=>{$("profilePanel").classList.add("hidden");$("myOrdersPanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+  $("bottomHome").onclick=()=>switchTab("home");
   $("bottomOrders").onclick=openOrders;
   $("bottomCart").onclick=openCart;
   $("bottomSupport").onclick=openProfile;
-  $("closeProfile").onclick=()=>{$("profilePanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+  $("closeProfile").onclick=()=>switchTab("home");
   $("profileOrders").onclick=openOrders;
   $("profileSupport").onclick=openSupport;
   function renderProducts(){
@@ -212,7 +201,7 @@ const firebaseConfig = {
     $("category").value=cats.includes(old)?old:"";
   }
   function addToCart(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore)),q=Math.max(1,parseInt($("qty-"+id)?.value||"1",10));if(!p)return;carts[currentStore][id]=(carts[currentStore][id]||0)+q;renderCart();}
-  function buyNow(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;carts[currentStore][id]=Math.max(1,carts[currentStore][id]||0);renderCart();$("orderPanel").classList.remove("hidden");showCheckoutStep(1);$("orderPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+  function buyNow(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;carts[currentStore][id]=Math.max(1,carts[currentStore][id]||0);renderCart();openCart();}
   let checkoutStep=1;
   function showCheckoutStep(step){checkoutStep=Math.max(1,Math.min(4,step));document.querySelectorAll(".checkout-step").forEach((el,i)=>el.classList.toggle("hidden",i!==checkoutStep-1));document.querySelectorAll("[data-checkout-step]").forEach((el,i)=>el.classList.toggle("active",i===checkoutStep-1));$("checkoutStepLabel").textContent="Step "+checkoutStep+" of 4";}
   function setupCheckoutWizard(){const panel=$("orderPanel"),form=panel.querySelector(".formgrid");if(!form)return;const customer=["buyerName","shopName","buyerPhone"].map(id=>$(id));const address=$("manualAddressFields").parentElement;const note=$("buyerNote");const payment=$("paymentMethod")||document.querySelector('input[name="paymentMethod"]');const paymentBlock=payment.closest(".full");const cartItems=$("cartItems"),total=panel.querySelector(".total"),upi=$("upiPaymentPanel"),send=$("sendOrder");const makeStep=(title)=>{const box=document.createElement("section");box.className="checkout-step";const h=document.createElement("h3");h.textContent=title;box.appendChild(h);return box;};const steps=[makeStep("1. Review Cart & Quantity"),makeStep("2. Customer Information"),makeStep("3. Delivery Address"),makeStep("4. Payment & Order Confirmation")];steps[0].append(cartItems,total);customer.forEach(n=>steps[1].appendChild(n));steps[2].append(address,note);steps[3].append(paymentBlock,upi,send);form.replaceWith(...steps);const nav=document.createElement("div");nav.className="checkout-nav";nav.innerHTML='<button type="button" class="light" id="checkoutBack">Back</button><span id="checkoutStepLabel">Step 1 of 4</span><button type="button" class="primary" id="checkoutNext">Continue</button>';panel.insertBefore(nav,steps[0]);const progress=document.createElement("div");progress.className="checkout-progress";progress.innerHTML='<span data-checkout-step>Cart</span><span data-checkout-step>Customer</span><span data-checkout-step>Address</span><span data-checkout-step>Payment</span>';panel.insertBefore(progress,nav);$("checkoutBack").onclick=()=>showCheckoutStep(checkoutStep-1);$("checkoutNext").onclick=()=>{if(checkoutStep===1){const entries=Object.entries(carts[currentStore]).filter(([,q])=>q>0);if(!entries.length)return alert("Please add a product to your cart.");}if(checkoutStep===2){if(!$("buyerName").value.trim()||!$("buyerPhone").value.trim())return alert("Please enter your name and mobile number.");}if(checkoutStep===3&&!collectDeliveryAddress())return alert("Please complete your delivery address, including the 6-digit PIN code.");showCheckoutStep(checkoutStep+1);};showCheckoutStep(1);}
@@ -221,7 +210,7 @@ const firebaseConfig = {
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceFor(p,currentStore),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    $("grandTotal").textContent=money(total);$("upiPayAmount").textContent=money(total);const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;$("floatingCartButton").classList.toggle("visible",cartCount>0);
+    $("grandTotal").textContent=money(total);$("upiPayAmount").textContent=money(total);const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
