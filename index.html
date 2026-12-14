@@ -38,14 +38,14 @@ footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;pa
 <div id="products" class="grid"><p>Loading products...</p></div>
 <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
-<p class="muted">Sign in with your Indian mobile number to place an order.</p>
+<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
 <div id="customerSignIn"><div class="formgrid">
-<input id="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number *" maxlength="10">
-<button type="button" class="primary" id="sendOtp">Send OTP</button>
-<input id="customerOtp" class="hidden" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit OTP" maxlength="6">
-<button type="button" class="primary hidden" id="verifyOtp">Verify & Sign In</button>
-</div><div id="recaptcha-container"></div><p id="customerAuthMessage" class="muted" role="status"></p></div>
+<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
+<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters) *">
+<button type="button" class="primary" id="customerLogin">Sign In</button>
+<button type="button" class="light" id="customerRegister">Create Account</button>
+</div><p id="customerAuthMessage" class="muted" role="status"></p></div>
 </section>
 <section id="orderPanel" class="panel"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><input id="buyerAddress" placeholder="Delivery Address"><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea></div><p class="muted">Review your order in WhatsApp and tap Send to confirm.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
 <section id="adminPanel" class="panel hidden">
@@ -78,9 +78,9 @@ const firebaseConfig = {
   const WHATSAPP_NUMBER = "918765638427";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
-  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale", currentUser=null, recaptchaVerifier=null, confirmationResult=null;
+  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale", currentUser=null;
   const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??0):(p.retailPrice??p.price??0));
@@ -131,28 +131,27 @@ const firebaseConfig = {
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
   function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
-  function resetRecaptcha(){if(recaptchaVerifier){try{recaptchaVerifier.clear()}catch(e){}}recaptchaVerifier=null;$("recaptcha-container").innerHTML="";}
-  $("sendOtp").onclick=async()=>{
-    const digits=$("customerPhone").value.replace(/\D/g,"");
-    if(!/^\d{10}$/.test(digits)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return;}
-    $("sendOtp").disabled=true;setCustomerAuthMessage("Preparing secure verification...");
-    try{
-      resetRecaptcha();
-      recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"invisible"});
-      await recaptchaVerifier.render();
-      confirmationResult=await signInWithPhoneNumber(auth,"+91"+digits,recaptchaVerifier);
-      $("customerOtp").classList.remove("hidden");$("verifyOtp").classList.remove("hidden");
-      setCustomerAuthMessage("OTP sent. Enter the 6-digit code received on your phone.");
-    }catch(err){resetRecaptcha();setCustomerAuthMessage("Could not send OTP: "+(err.code||err.message)+" Please retry.");}
-    finally{$("sendOtp").disabled=false;}
+  function customerCredentials(){
+    const email=$("customerEmail").value.trim().toLowerCase();
+    const password=$("customerPassword").value;
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
+    if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
+    if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
+    return {email,password};
+  }
+  $("customerLogin").onclick=async()=>{
+    const credentials=customerCredentials();if(!credentials)return;
+    $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
+    try{await signInWithEmailAndPassword(auth,credentials.email,credentials.password);}
+    catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
+    finally{$("customerLogin").disabled=false;}
   };
-  $("verifyOtp").onclick=async()=>{
-    const otp=$("customerOtp").value.trim();
-    if(!confirmationResult||!/^\d{6}$/.test(otp)){setCustomerAuthMessage("Enter the 6-digit OTP first.");return;}
-    $("verifyOtp").disabled=true;
-    try{await confirmationResult.confirm(otp);confirmationResult=null;resetRecaptcha();setCustomerAuthMessage("Mobile number verified. You can now place an order.");}
-    catch(err){setCustomerAuthMessage("OTP verification failed: "+(err.code||err.message));}
-    finally{$("verifyOtp").disabled=false;}
+  $("customerRegister").onclick=async()=>{
+    const credentials=customerCredentials();if(!credentials)return;
+    $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
+    try{await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);setCustomerAuthMessage("Account created successfully. You can now place an order.");}
+    catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
+    finally{$("customerRegister").disabled=false;}
   };
   $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
   onAuthStateChanged(auth,user=>{
@@ -162,8 +161,7 @@ const firebaseConfig = {
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in with "+(user.phoneNumber||"your account")+". You can place an order.";setCustomerAuthMessage("Login successful.");}
-    if(!user){$("customerOtp").classList.add("hidden");$("verifyOtp").classList.add("hidden");confirmationResult=null;resetRecaptcha();}
+    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";setCustomerAuthMessage("Login successful.");}
   });
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Choose a photo directly from your phone Gallery. Images are resized before saving."}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
