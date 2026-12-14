@@ -119,7 +119,7 @@ const firebaseConfig = {
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
   onAuthStateChanged(auth,user=>{isAdmin=!!user;$("adminPanel").classList.toggle("hidden",!isAdmin);$("loginPanel").classList.add("hidden");if(user){$("adminStatus").textContent="Signed in: "+user.email;renderAdmin()}});
-  function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Choose an image from your phone. JPG, PNG or WEBP, up to 5 MB."}
+  function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Add your product image to the GitHub repository, then paste its image URL here."}
   $("cancelEdit").onclick=resetForm;
   $("productForm").onsubmit=async e=>{
     e.preventDefault();if(!isAdmin)return alert("Admin login required.");
@@ -133,7 +133,7 @@ const firebaseConfig = {
     try{
       if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});
       resetForm();alert("Product saved successfully.");renderAdmin()
-    }catch(err){$("imageUploadStatus").textContent="Image upload or save failed. Please try again.";alert("Save failed: "+err.message)}
+    }catch(err){$("imageUploadStatus").textContent="Product save failed. Please try again.";alert("Save failed: "+err.message)}
   };
   function renderAdmin(){
     const list=products.filter(p=>adminView==="all"||visibleIn(p,adminView));
