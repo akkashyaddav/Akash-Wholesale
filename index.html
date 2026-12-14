@@ -88,6 +88,7 @@ body{padding-bottom:82px}
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
 <div class="tools"><select id="category" aria-label="Filter by category"><option value="">All Categories</option></select></div>
 <div id="products" class="grid"><p>Loading products...</p></div>
+<footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
 <section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="hint" style="margin-bottom:14px"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div>\n<section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
@@ -132,12 +133,12 @@ body{padding-bottom:82px}
 </main>
 
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
-  <button type="button" id="bottomHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+  <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
   <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
-<footer>© <span id="year"></span> Akash Wholesale</footer>
+
 <script type="module">
 const firebaseConfig = {
     apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
@@ -174,7 +175,7 @@ const firebaseConfig = {
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
     ["bottomHome","bottomCart","bottomOrders","bottomSupport"].forEach(id=>$(id).classList.remove("active"));
     const activeId={home:"bottomHome",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];$(activeId).classList.add("active");
-    window.scrollTo({top:0,behavior:"instant"});
+    window.scrollTo(0,0);
     if(tab==="orders")loadMyOrders();
   }
   function openOrders(){switchTab("orders");}
