@@ -47,7 +47,7 @@ footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;pa
 <input id="pName" placeholder="Product Name *" required><input id="pCategory" placeholder="Category (e.g. Grocery)">
 <input id="pUnit" placeholder="Unit (e.g. 1 pack, 1 bag)"><select id="pVisibility"><option value="both">Show in Both Stores</option><option value="wholesale">Wholesale Only</option><option value="retail">Retail Only</option></select>
 <div class="price-fields full"><input id="pWholesalePrice" type="number" min="0" step="0.01" placeholder="Wholesale Price (₹)"><input id="pRetailPrice" type="number" min="0" step="0.01" placeholder="Retail Price (₹)"></div>
-<label class="full" for="pImageFile">Product Image <input id="pImageFile" type="file" accept="image/*" style="margin-top:7px"></label><p class="muted full" id="imageUploadStatus">Choose an image from your phone. JPG, PNG or WEBP, up to 5 MB.</p>
+<label class="full" for="pImageUrl">Product Image URL <input id="pImageUrl" type="url" placeholder="Paste image link here" style="margin-top:7px"></label><p class="muted full" id="imageUploadStatus">Add your product image to the GitHub repository, then paste its image URL here.</p>
 <button class="primary" type="submit">Save Product</button><button type="button" id="cancelEdit">Clear Form</button>
 </form>
 <h3>Manage Products</h3><div id="adminProducts"></div>
@@ -66,10 +66,9 @@ const firebaseConfig = {
   };
   const WHATSAPP_NUMBER = "918765638427";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-  const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app), storage=getStorage(app);
+  const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
   let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="wholesale";
   const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -127,18 +126,11 @@ const firebaseConfig = {
     const visibility=$("pVisibility").value,wp=$("pWholesalePrice").value,rp=$("pRetailPrice").value;
     if((visibility==="wholesale"||visibility==="both")&&wp==="")return alert("Enter the wholesale price.");
     if((visibility==="retail"||visibility==="both")&&rp==="")return alert("Enter the retail price.");
-    const imageFile=$("pImageFile").files[0];
-    if(imageFile&&(!imageFile.type.startsWith("image/")||imageFile.size>5*1024*1024))return alert("Please choose an image file smaller than 5 MB.");
+    const imageUrl=$("pImageUrl").value.trim();
+    if(imageUrl&&!/^https:\/\//i.test(imageUrl))return alert("Please enter a valid HTTPS image URL.");
     const existing=editingId?products.find(p=>p.id===editingId):null;
-    const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),unit:$("pUnit").value.trim(),image:existing?.image||"",visibility,wholesalePrice:wp===""?null:Number(wp),retailPrice:rp===""?null:Number(rp),updatedAt:serverTimestamp()};
+    const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),unit:$("pUnit").value.trim(),image:imageUrl||existing?.image||"",visibility,wholesalePrice:wp===""?null:Number(wp),retailPrice:rp===""?null:Number(rp),updatedAt:serverTimestamp()};
     try{
-      if(imageFile){
-        $("imageUploadStatus").textContent="Uploading image...";
-        const cleanName=imageFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-        const imageRef=storageRef(storage,"product-images/"+Date.now()+"_"+cleanName);
-        await uploadBytes(imageRef,imageFile,{contentType:imageFile.type});
-        item.image=await getDownloadURL(imageRef);
-      }
       if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});
       resetForm();alert("Product saved successfully.");renderAdmin()
     }catch(err){$("imageUploadStatus").textContent="Image upload or save failed. Please try again.";alert("Save failed: "+err.message)}
@@ -147,7 +139,7 @@ const firebaseConfig = {
     const list=products.filter(p=>adminView==="all"||visibleIn(p,adminView));
     $("adminHeading").textContent=adminView==="all"?"All Products":adminView==="wholesale"?"Wholesale Management":"Retail Management";
     $("adminProducts").innerHTML=list.length?list.map(p=>{const v=p.visibility||"both",wp=p.wholesalePrice??p.price??"—",rp=p.retailPrice??p.price??"—";return `<div class="adminrow"><div><b>${safe(p.name)}</b><div class="muted">${v==="both"?"Both Stores":v==="wholesale"?"Wholesale Only":"Retail Only"} • W: ₹${money(wp==="—"?0:wp)} • R: ₹${money(rp==="—"?0:rp)}</div></div><button data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div>`}).join(""):"No products in this section yet.";
-    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";$("pUnit").value=p.unit||"";$("pImageFile").value="";$("imageUploadStatus").textContent=p.image?"Current product image will be kept unless you choose a new one.":"Choose an image from your phone. JPG, PNG or WEBP, up to 5 MB.";$("pVisibility").value=p.visibility||"both";$("pWholesalePrice").value=p.wholesalePrice??p.price??"";$("pRetailPrice").value=p.retailPrice??p.price??"";$("productForm").scrollIntoView({behavior:"smooth"})});
+    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";$("pUnit").value=p.unit||"";$("pImageUrl").value=p.image||"";$("imageUploadStatus").textContent=p.image?"Current image URL loaded. Replace it only if you want to change the image.":"Paste an HTTPS image URL.";$("pVisibility").value=p.visibility||"both";$("pWholesalePrice").value=p.wholesalePrice??p.price??"";$("pRetailPrice").value=p.retailPrice??p.price??"";$("productForm").scrollIntoView({behavior:"smooth"})});
     document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this product?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(err){alert(err.message)}});
   }
   document.querySelectorAll("[data-admin-view]").forEach(b=>b.onclick=()=>{adminView=b.dataset.adminView;document.querySelectorAll("[data-admin-view]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
