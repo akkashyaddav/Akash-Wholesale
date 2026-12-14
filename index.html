@@ -85,7 +85,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div><button class="admin-link" id="adminOpen">Admin Login</button></div>
 <div class="tools"><select id="category" aria-label="Filter by category"><option value="">All Categories</option></select></div>
 <div id="products" class="grid"><p>Loading products...</p></div>
-<section id="customerAuthPanel" class="panel">
+<section id="profilePanel" class="panel hidden"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="hint" style="margin-bottom:14px"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div>\n<section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
@@ -96,7 +96,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 <button type="button" class="light" id="customerRegister">Create Account</button>
 </div><p id="customerAuthMessage" class="muted" role="status"></p></div>
 </section>
-<section id="myOrdersPanel" class="panel hidden"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
+</section>\n<section id="myOrdersPanel" class="panel hidden"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
 <section id="orderPanel" class="panel"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Choose Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD"><span><b>1. Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="UPI"><span><b>2. UPI Payment</b><small>Pay online using Google Pay, PhonePe or Paytm.</small></span></label></div><p class="muted">Select either option, then tap Place Order on WhatsApp.</p></div></div><section class="panel hidden" id="upiPaymentPanel" style="margin:18px 0;background:#0b1422;border-color:#245184">
 <h3 style="margin-top:0">Pay Online with UPI</h3><p class="muted">Pay the order total using Google Pay, PhonePe or Paytm.</p>
 <div class="hint"><b>UPI ID:</b> <span>Q457509831@ybl</span> <button type="button" class="light" id="copyUpiId">Copy UPI ID</button></div>
@@ -126,7 +126,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
   <button type="button" id="bottomHome"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>My Orders</span></button>
   <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart</span></button>
-  <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">☏</span><span>Support</span></button>
+  <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 <script type="module">
@@ -167,7 +167,7 @@ const firebaseConfig = {
   $("bottomHome").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
   $("bottomOrders").onclick=()=>$("myOrdersTop").click();
   $("bottomCart").onclick=()=>$("cartTop").click();
-  $("bottomSupport").onclick=()=>$("supportTop").click();
+  $("bottomSupport").onclick=()=>{ $("profilePanel").classList.remove("hidden"); $("profilePanel").scrollIntoView({behavior:"smooth"}); };\n  $("closeProfile").onclick=()=>{$("profilePanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};\n  $("profileOrders").onclick=()=>{$("myOrdersTop").click();};\n  $("profileSupport").onclick=()=>{$("supportTop").click();};
   function renderProducts(){
     const term=$("topSearch").value.trim().toLowerCase(),cat=$("category").value;
     const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||p.category===cat));
@@ -331,8 +331,8 @@ const firebaseConfig = {
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
-    if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");}
+    if(user&&!isAdmin){$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
+    if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
   });
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="Choose a photo directly from your phone Gallery. Images are resized before saving."}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
