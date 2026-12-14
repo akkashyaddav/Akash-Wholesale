@@ -58,6 +58,32 @@
     .sectiontitle{gap:12px}
     footer{color:#7b8794}
     @media(max-width:520px){main{margin:16px auto}.card img{height:125px}.panel{padding:15px}}
+  
+    :root{--navy:#102a43;--navy2:#183b56;--green2:#087e5b;--cream:#f5f7fb;--line:#e6ebf2;--text:#172b3a}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5f7fb;color:var(--text);line-height:1.5}
+    header{background:linear-gradient(110deg,#0b2238,#173d59);padding:15px 18px}
+    .head{max-width:1180px}
+    .hero{max-width:1180px;margin:22px auto 30px;padding:34px 38px;min-height:245px;border-radius:22px;background:linear-gradient(115deg,#102a43,#1d5264);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;box-shadow:0 16px 38px #102a4320}
+    .hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#9fe2c9}.eyebrow.dark{color:#07805e}
+    .hero h2{font-size:clamp(27px,4vw,42px);line-height:1.13;letter-spacing:-1.2px;margin:13px 0}.hero h2 span{color:#9fe2c9}
+    .hero p{color:#d6e2eb;margin:0 0 18px}.hero-points{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#e4f3ed}
+    .hero-mark{width:190px;height:190px;border:1px solid #ffffff30;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#d7eee6;font-size:10px;letter-spacing:2px;text-align:center;flex-shrink:0}
+    .hero-circle{width:92px;height:92px;border-radius:28px;background:#ffffff16;border:1px solid #ffffff50;display:grid;place-items:center;font-size:29px;font-weight:800;letter-spacing:-2px}
+    main{max-width:1180px;margin:0 auto;padding:0 18px}.sectiontitle{margin:26px 0 15px}.sectiontitle h2{margin:3px 0 0;font-size:25px;letter-spacing:-.5px}
+    .admin-link{background:#eaf1f6;color:#24445c;border:1px solid #d9e4ec}
+    .tools{padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+    .tools input{background:#f9fbfd}.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:17px}
+    .card{border-radius:16px;box-shadow:0 4px 16px #102a4309;overflow:hidden}
+    .card img{height:170px;background:#f0f4f6}.cardbody{padding:15px}.name{font-size:15px;min-height:44px;color:#1a3042}
+    .price{font-size:18px;color:#087e5b}.qtyrow input{width:66px}.qtyrow button{font-size:12px}
+    .panel{border-radius:17px;padding:22px;margin:24px 0;box-shadow:0 5px 22px #102a4309}
+    .panel h2{margin-top:0}.total{color:#087e5b}
+    .notice{background:#edf6ff;border-color:#d5e8fb;color:#234766}
+    footer{background:#102a43;color:#c7d5df;margin-top:35px;padding:25px}
+    button{font-weight:650}.primary{background:#087e5b}.primary:hover{background:#066b4e}
+    input,select,textarea{min-height:44px}
+    @media(max-width:650px){.hero{margin:14px 0 24px;padding:25px 21px;min-height:0;border-radius:17px}.hero-mark{width:90px;height:90px;font-size:7px}.hero-circle{width:48px;height:48px;border-radius:15px;font-size:17px}.hero h2{font-size:27px}.hero-points{gap:8px 13px;font-size:10px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:125px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:53px;padding:7px}.qtyrow button{padding:9px 7px;font-size:11px}.sectiontitle h2{font-size:22px}main{padding:0 13px}.panel{padding:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -68,8 +94,8 @@
   </div>
 </header>
 <main>
-  <div class="notice">Browse available products, add items to your cart, and place your order on WhatsApp.</div>
-  <div class="sectiontitle"><h2>Shop Products</h2><button class="primary" id="adminOpen">Admin Login</button></div>
+  <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2>Everything your business needs.<br><span>At wholesale prices.</span></h2><p>Explore our product range and place your order in just a few steps.</p><div class="hero-points"><span>✓ Wholesale pricing</span><span>✓ Easy ordering</span><span>✓ Cash on Delivery</span></div></div><div class="hero-mark" aria-hidden="true"><div class="hero-circle">AW</div><span>SMART<br>WHOLESALE</span></div></section>
+  <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2>Shop Products</h2></div><button class="admin-link" id="adminOpen">Admin Login</button></div>
   <div class="tools">
     <input id="search" placeholder="Search products..." aria-label="Search products">
     <select id="category"><option value="">All Categories</option></select>
@@ -157,7 +183,7 @@
         <div class="cardbody"><div class="name">${safe(p.name)}</div>
         <div class="price">₹${money(p.price)} <span class="muted">/ ${safe(p.unit||"unit")}</span></div>
         <div class="muted">${safe(p.category||"Other")}</div>
-        <div class="qtyrow"><input type="number" min="1" value="1" id="qty-${safe(p.id)}"><button class="primary" data-add="${safe(p.id)}">जोड़ें</button></div></div>
+        <div class="qtyrow"><input type="number" min="1" value="1" id="qty-${safe(p.id)}"><button class="primary" data-add="${safe(p.id)}">Add to Cart</button></div></div>
       </article>`).join("") : "<p>No products available right now.</p>";
     document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
     const cats = [...new Set(products.map(p=>p.category).filter(Boolean))].sort();
@@ -191,8 +217,8 @@
     if(!name||!shop||!phone)return alert("Please enter your name, business name, and mobile number.");
     if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
     let total=0;
-    const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),sub=Number(p.price)*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"यूनिट"} × ₹${money(p.price)} = ₹${money(sub)}`});
-    const msg=`*नया होलसेल ऑर्डर*%0Aग्राहक: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(shop)}%0Aमोबाइल: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent($("buyerAddress").value.trim())}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*कुल: ₹${money(total)}*%0ANotes: ${encodeURIComponent($("buyerNote").value.trim())}`;
+    const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),sub=Number(p.price)*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(p.price)} = ₹${money(sub)}`});
+    const msg=`*नया होलसेल ऑर्डर*%0Aग्राहक: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(shop)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent($("buyerAddress").value.trim())}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0A*Order Total: ₹${money(total)}*%0APayment: Cash on Delivery%0ANotes: ${encodeURIComponent($("buyerNote").value.trim())}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
   };
 
@@ -202,7 +228,7 @@
   $("logout").onclick=()=>signOut(auth);
   onAuthStateChanged(auth,user=>{
     isAdmin=!!user; $("adminPanel").classList.toggle("hidden",!isAdmin); $("loginPanel").classList.add("hidden");
-    if(user)$("adminStatus").textContent="लॉगिन: "+user.email;
+    if(user)$("adminStatus").textContent="Signed in: "+user.email;
   });
 
   function resetForm(){editingId=null;$("productForm").reset()}
@@ -221,7 +247,7 @@
 
   onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{
     products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCart();if(isAdmin)renderAdmin();
-  },err=>{$("products").innerHTML="<p>डेटाबेस से कनेक्शन नहीं हुआ। Firebase config और Firestore rules जाँचें।</p>";console.error(err)});
+  },err=>{$("products").innerHTML="<p>Unable to load products. Please try again later.</p>";console.error(err)});
   // Admin list refresh after login
   const originalAuthListener = onAuthStateChanged;
   onAuthStateChanged(auth,user=>{if(user){setTimeout(renderAdmin,300)}});
