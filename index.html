@@ -85,7 +85,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 .category-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin:16px 0 28px}
 .category-tile{min-height:132px;padding:14px 9px;background:#111c2b;border:1px solid #2b405d;border-radius:15px;color:#edf5ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
 .category-tile:active{background:#15365a}.category-tile-icon{font-size:28px;line-height:1.2}.category-tile b{font-size:13px}.category-tile small{font-size:11px;color:#9fb2ca;font-weight:500}
-@media(max-width:420px){.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-tile{min-height:118px;padding:10px 5px}.category-tile b{font-size:12px}}
+@media(max-width:420px){.category-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.category-tile{min-height:104px;padding:8px 3px}.category-tile b{font-size:10px}}
 .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
 body{padding-bottom:82px}.compare-pick{font-size:11px!important;padding:8px!important;background:#182a42!important;color:#a9d2ff!important}.feature-actions{display:flex;gap:6px;margin-top:7px}.feature-actions button{flex:1}.status-track{display:flex;gap:4px;margin:12px 0}.status-track span{flex:1;text-align:center;padding:7px 3px;border-radius:7px;background:#1a2433;color:#8798ad;font-size:10px}.status-track span.done{background:#103a63;color:#b9dcff}.wishlist-row{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid #263448}.wishlist-row img{width:48px;height:48px;object-fit:contain;border-radius:7px}.compare-table{width:100%;border-collapse:collapse}.compare-table th,.compare-table td{padding:9px;border-bottom:1px solid #263448;text-align:left;font-size:12px}.detail-section{overflow-wrap:anywhere}
 .mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
@@ -271,6 +271,9 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
   .category-tile small{font-size:9px}
 }
 
+
+.account-details-content{margin-top:12px;padding:14px;background:#0b1422;border:1px solid #2b405d;border-radius:12px}.account-detail-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #263448}.account-detail-row span{color:#9fb2ca;font-size:13px}.account-detail-row b{overflow-wrap:anywhere;font-size:13px}.account-details-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.account-details-actions button{flex:1;min-width:130px}.quick-access-grid #profileSupport .whatsapp-mark{width:25px;height:25px;display:block;flex:0 0 auto}
+@media(max-width:380px){.account-detail-row{grid-template-columns:105px minmax(0,1fr);gap:7px}}
 </style>
 </head>
 <body>
@@ -295,11 +298,11 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 </div></div>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
-<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><span class="quick-access-heart" aria-hidden="true">♥</span><span>Wishlist</span></button><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileSupport" aria-label="WhatsApp Support"><svg class="quick-access-icon whatsapp-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.3-.5-.4Z"/></svg><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Customer Account</h3>
+<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><button type="button" class="light" id="profileDetailsToggle" aria-expanded="false">Account Details</button><div id="profileDetailsContent" class="account-details-content hidden"><div class="account-detail-row"><span>Full name</span><b id="accountDetailName">—</b></div><div class="account-detail-row"><span>Mobile number</span><b id="accountDetailMobile">—</b></div><div class="account-detail-row"><span>Email address</span><b id="accountDetailEmail">—</b></div><div class="account-detail-row"><span>Complete address</span><b id="accountDetailAddress">—</b></div><div class="account-details-actions"><button type="button" class="light" id="customerLogout">Sign Out</button><button type="button" class="danger" id="deleteCustomerAccount">Delete Account</button></div><p id="accountDetailsStatus" class="muted" role="status"></p></div><p id="profileIdentity" class="muted" style="margin:8px 0 0">Sign in to view your account details.</p></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><span class="quick-access-heart" aria-hidden="true">♥</span><span>Wishlist</span></button><button type="button" class="light" id="profileSupport" aria-label="WhatsApp Support"><svg class="quick-access-icon whatsapp-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.3-.5-.4Z"/></svg><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Customer Account</h3>
 <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
-<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
+<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p></div>
 <div id="customerSignIn">
 <div class="tools" style="margin-bottom:12px">
 <button type="button" class="primary" id="customerModeSignIn">Sign In</button>
@@ -376,7 +379,7 @@ const firebaseConfig = {
   const WHATSAPP_NUMBER = "918765638427";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, getDocs, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
   let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="products", productStoreView="wholesale", currentUser=null, deliveryLatitude=null, deliveryLongitude=null, activeCategoryFilter="";
   const STORE_CATEGORIES=["FMCG","मसाले","दालें","चावल","आटा, मैदा और बेसन","सूजी और दलिया","अनाज और मोटे अनाज","तेल और घी","नमक, चीनी और गुड़","बिस्कुट","नमकीन और स्नैक्स","चॉकलेट और मिठाइयाँ","चाय और कॉफी","दूध और डेयरी","पेय पदार्थ (नॉन-अल्कोहलिक)","नूडल्स और पास्ता","ड्राई फ्रूट्स","अचार और सॉस","किराना अन्य","साबुन और डिटर्जेंट","पर्सनल केयर","होम केयर और क्लीनिंग","पूजा सामग्री","बेबी केयर","बेकरी प्रोडक्ट","किचन और घरेलू सामान","स्टेशनरी","मौसमी सामान","अन्य"];
@@ -419,6 +422,7 @@ const firebaseConfig = {
   $("bottomCart").onclick=openCart;
   $("bottomSupport").onclick=openProfile;
   $("closeProfile").onclick=()=>switchTab("home");
+  $("profileDetailsToggle").onclick=()=>{const box=$("profileDetailsContent"),opening=box.classList.contains("hidden");box.classList.toggle("hidden",!opening);$("profileDetailsToggle").setAttribute("aria-expanded",String(opening));if(opening&&currentUser&&!isAdmin)loadAndApplyCustomerProfile(currentUser);};
   $("profileOrders").onclick=openOrders;
   $("profileSupport").onclick=openSupport;$("profileCart").onclick=openCart;$("profileWishlist").onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};
   function populateProductCategories(selected=""){
@@ -772,7 +776,8 @@ Notes: ${$("buyerNote").value.trim()}`;
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
     finally{$("customerRegister").disabled=false;}
   };
-  $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
+  $("customerLogout").onclick=async()=>{try{await signOut(auth);$("accountDetailsStatus").textContent="You have been signed out.";}catch(err){$("accountDetailsStatus").textContent="Sign out failed: "+(err.code||err.message);}};
+  $("deleteCustomerAccount").onclick=async()=>{if(!currentUser||isAdmin)return;if(!confirm("क्या आप अपना Customer Account स्थायी रूप से डिलीट करना चाहते हैं? अकाउंट और सेव की गई प्रोफाइल डिटेल्स हट जाएँगी। पुराने ऑर्डर स्टोर रिकॉर्ड के लिए बने रहेंगे।"))return;const password=prompt("अकाउंट डिलीट करने की पुष्टि के लिए अपना लॉगिन पासवर्ड डालें:");if(password===null)return;if(!password){$("accountDetailsStatus").textContent="पासवर्ड डालना ज़रूरी है।";return;}const btn=$("deleteCustomerAccount");btn.disabled=true;$("accountDetailsStatus").textContent="Deleting account...";try{const credential=EmailAuthProvider.credential(currentUser.email,password);await reauthenticateWithCredential(currentUser,credential);await deleteDoc(doc(db,"customerProfiles",currentUser.uid));await deleteUser(currentUser);savedCustomerProfile=null;}catch(err){const message=err.code==="auth/wrong-password"||err.code==="auth/invalid-credential"?"पासवर्ड गलत है।":err.code==="auth/requires-recent-login"?"कृपया दोबारा साइन इन करके फिर कोशिश करें।":(err.code||err.message);$("accountDetailsStatus").textContent="Account deletion failed: "+message;}finally{btn.disabled=false;}};
   onAuthStateChanged(auth,user=>{
     currentUser=user;
     isAdmin=!!user&&user.email==="akkashyaddav@gmail.com";
@@ -783,7 +788,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
     if(user&&!isAdmin){loadAndApplyCustomerProfile(user);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
-    if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
+    if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details.";["accountDetailName","accountDetailMobile","accountDetailEmail","accountDetailAddress"].forEach(id=>$(id).textContent="—");$("profileDetailsContent").classList.add("hidden");$("profileDetailsToggle").setAttribute("aria-expanded","false"); }
   });
   let savedCustomerProfile=null;
   async function loadAndApplyCustomerProfile(user){
@@ -793,6 +798,7 @@ Notes: ${$("buyerNote").value.trim()}`;
       savedCustomerProfile=snap.exists()?snap.data():null;
       if(!savedCustomerProfile)return;
       const p=savedCustomerProfile;
+      $("accountDetailName").textContent=p.name||"Not provided";$("accountDetailMobile").textContent=p.mobile||"Not provided";$("accountDetailEmail").textContent=p.email||user.email||"Not available";$("accountDetailAddress").textContent=p.address||"Not provided";$("profileIdentity").textContent=user.email||"Customer account";
       if(p.name){$("buyerName").value=p.name;if($("customerName"))$("customerName").value=p.name;}
       if(p.mobile){$("buyerPhone").value=p.mobile;if($("customerMobile"))$("customerMobile").value=p.mobile;}
       if(p.address){
