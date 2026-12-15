@@ -149,8 +149,7 @@ body{padding-bottom:82px}.compare-pick{font-size:11px!important;padding:8px!impo
 </div><p id="customerAuthMessage" class="muted" role="status"></p></div>
 </section>
 
-</div><div class="profile-group"><div class="sectiontitle"><div><span class="eyebrow dark">STORE MANAGEMENT</span><h2>Admin Access</h2></div></div>
-<button type="button" class="admin-link" id="adminOpen">Admin Login</button>
+</div>
 <section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
 <section id="adminPanel" class="panel hidden">
 <div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div><p id="adminStatus" class="muted"></p>
@@ -438,7 +437,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     recognition.onend=()=> $("voiceSearchBtn").classList.remove("listening");
     try{recognition.start();}catch(err){$("voiceSearchBtn").classList.remove("listening");$("voiceSearchStatus").textContent="Voice Search शुरू नहीं हो पाई। दोबारा कोशिश करें।";}
   };
-  $("adminOpen").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("loginPanel").scrollIntoView({behavior:"smooth"})};
+  function openAdminLoginFromSecretRoute(){const allowed=location.hash==="#admin-login";$("loginPanel").classList.toggle("hidden",!allowed);if(allowed){$("loginPanel").scrollIntoView({behavior:"smooth"});}}window.addEventListener("hashchange",openAdminLoginFromSecretRoute);openAdminLoginFromSecretRoute();
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
   function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
