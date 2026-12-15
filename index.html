@@ -361,10 +361,10 @@ Address: ${delivery.address}
 Location type: ${delivery.mode==="gps"?"Current GPS Location":"Manual Address"}
 Map: ${delivery.mapUrl||"Not provided"}
 
-${lines.join("\\n")}
+${lines.join("\n")}
 
 *Order Total: ₹${money(total)}*
-Payment Method: ${chosenPayment==="COD"?"Cash on Delivery":"UPI Payment"}${chosenPayment==="UPI"?"\\nPayment screenshot uploaded on the website. Please verify payment in your account.":"\\nPay cash when the order is delivered."}
+Payment Method: ${chosenPayment==="COD"?"Cash on Delivery":"UPI Payment"}${chosenPayment==="UPI"?"\nPayment screenshot uploaded on the website. Please verify payment in your account.":"\nPay cash when the order is delivered."}
 Notes: ${$("buyerNote").value.trim()}`;
     const button=$("sendOrder");button.disabled=true;
     const originalLabel=button.textContent;button.textContent="Saving your order...";
@@ -381,7 +381,7 @@ Notes: ${$("buyerNote").value.trim()}`;
         createdAt:serverTimestamp()
       };
       const savedOrder=await addDoc(collection(db,"orders"),orderData);
-      const msg=msgBase+`\\nOrder ID: ${savedOrder.id}`;
+      const msg=msgBase+`\nOrder ID: ${savedOrder.id}`;
       Object.keys(cart).forEach(id=>delete cart[id]);
       renderCart();
       upiPaymentScreenshotData="";
