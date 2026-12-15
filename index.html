@@ -82,12 +82,16 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 
 /* App-style bottom navigation */
 .tab-screen{display:none!important}.tab-screen.active{display:block!important}
-.mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
+.mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
 body{padding-bottom:82px}
 .mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
 .mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff;outline:1px solid #087cff}
 .mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
 .mobile-bottom-nav .nav-cart{color:#72b8ff}
+.voice-search{background:#102b4c!important;color:#8fc4ff!important;padding:9px 11px!important;border:1px solid #24446d!important;font-size:17px;min-width:42px}
+.voice-search.listening{background:#087cff!important;color:#fff!important;box-shadow:0 0 0 3px #087cff44}
+.voice-search-status{max-width:760px;margin:3px auto 0;text-align:center;font-size:12px;color:#8fc4ff;min-height:0}
+.voice-search-status:empty{display:none}
 #orderPanel.hidden{display:none!important}
 
 .checkout-progress{display:flex;justify-content:center;align-items:center;gap:9px;margin:12px 0 18px}.checkout-progress span{display:block;width:9px;height:9px;padding:0;border-radius:50%;background:#526176;font-size:0;line-height:0;transition:all .2s}.checkout-progress span.active{width:23px;border-radius:99px;background:#087cff}.checkout-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:22px 0 8px}.checkout-nav #checkoutBack{justify-self:start}.checkout-nav #checkoutNext{justify-self:center;min-width:150px}.checkout-step{padding:8px 0}.checkout-step h3{display:none}.product-actions button{flex:1}.product-actions{flex-wrap:wrap}.checkout-step .total{margin-top:16px}
@@ -110,7 +114,7 @@ body{padding-bottom:82px}
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
 <main>
 <section id="homePanel" class="tab-screen active">
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="topSearchBtn">Search</button></div>
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name">🎙️</button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
@@ -179,6 +183,7 @@ body{padding-bottom:82px}
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
+  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
   <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
@@ -218,7 +223,7 @@ const firebaseConfig = {
   function switchTab(tab){
     const ids={home:"homePanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel"};
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomCart","bottomOrders","bottomSupport"].forEach(id=>$(id).classList.remove("active"));
+    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomCategory"].forEach(id=>$(id).classList.remove("active"));
     const activeId={home:"bottomHome",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];$(activeId).classList.add("active");
     window.scrollTo(0,0);
     if(tab==="orders")loadMyOrders();
@@ -231,6 +236,7 @@ const firebaseConfig = {
   }
   $("refreshMyOrders").onclick=loadMyOrders;
   $("bottomHome").onclick=()=>switchTab("home");
+  $("bottomCategory").onclick=()=>{switchTab("home");$("bottomCategory").classList.add("active");$("category").scrollIntoView({behavior:"smooth",block:"center"});$("category").focus({preventScroll:true});};
   $("bottomOrders").onclick=openOrders;
   $("bottomCart").onclick=openCart;
   $("bottomSupport").onclick=openProfile;
@@ -396,6 +402,16 @@ Notes: ${$("buyerNote").value.trim()}`;
     }finally{button.disabled=false;button.textContent=originalLabel;}
   };
   $("topSearch").addEventListener("input",renderProducts);$("topSearchBtn").addEventListener("click",()=>{renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});$("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});}});$("category").addEventListener("change",renderProducts);
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  $("voiceSearchBtn").onclick=()=>{
+    if(!SpeechRecognition){$("voiceSearchStatus").textContent="आपके ब्राउज़र में Voice Search उपलब्ध नहीं है। Chrome में खोलकर कोशिश करें।";return;}
+    const recognition=new SpeechRecognition();recognition.lang="hi-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
+    $("voiceSearchBtn").classList.add("listening");$("voiceSearchStatus").textContent="बोलिए, प्रोडक्ट का नाम सुन रहा हूँ...";
+    recognition.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript||"";$("topSearch").value=spoken;renderProducts();$("voiceSearchStatus").textContent=spoken?`आपने कहा: ${spoken}`:"कुछ सुनाई नहीं दिया। फिर से बोलें।";$("products").scrollIntoView({behavior:"smooth",block:"start"});};
+    recognition.onerror=e=>{$("voiceSearchStatus").textContent=e.error==="not-allowed"?"माइक की अनुमति दें, फिर दोबारा कोशिश करें।":"आवाज़ समझ नहीं आई। फिर से टैप करके बोलें।";};
+    recognition.onend=()=> $("voiceSearchBtn").classList.remove("listening");
+    try{recognition.start();}catch(err){$("voiceSearchBtn").classList.remove("listening");$("voiceSearchStatus").textContent="Voice Search शुरू नहीं हो पाई। दोबारा कोशिश करें।";}
+  };
   $("adminOpen").onclick=()=>{$("loginPanel").classList.toggle("hidden");$("loginPanel").scrollIntoView({behavior:"smooth"})};
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
   $("logout").onclick=()=>signOut(auth);
