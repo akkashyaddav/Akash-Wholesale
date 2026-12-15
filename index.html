@@ -183,6 +183,62 @@ button:focus-visible,a:focus-visible{outline:2px solid #1687ff;outline-offset:2p
 .quick-wishlist-button:hover{border-color:#ff4965!important;background:#351622!important}
 .quick-wishlist-content{margin-top:12px;padding-top:10px;border-top:1px solid #2b405d}
 @media(max-width:380px){.quick-access-grid{gap:6px}.quick-access-grid button{font-size:10px;min-height:74px;padding:7px 2px}}
+
+
+/* Professional role-based accent colors */
+:root{
+  --accent-cart:#0f9f8f;
+  --accent-orders:#3986e8;
+  --accent-category:#9a72e8;
+  --accent-wishlist:#f05270;
+  --accent-profile:#4f9bd8;
+  --accent-admin:#3986e8;
+}
+/* Bottom navigation: each destination has its own restrained accent */
+.mobile-bottom-nav button{border:1px solid transparent;color:#9eacc0;background:transparent}
+.mobile-bottom-nav #bottomHome{color:#dce8f8}
+.mobile-bottom-nav #bottomOrders{color:#75aef4}
+.mobile-bottom-nav #bottomCategory{color:#b99aef}
+.mobile-bottom-nav #bottomCart{color:#55c9b8}
+.mobile-bottom-nav #bottomSupport{color:#82bce8}
+.mobile-bottom-nav #bottomOrders.active{background:#142640;color:#8fc0ff;border-color:#294f7b}
+.mobile-bottom-nav #bottomCategory.active{background:#241d38;color:#c9adff;border-color:#59427f}
+.mobile-bottom-nav #bottomCart.active{background:#12332f;color:#76e0d0;border-color:#236d62}
+.mobile-bottom-nav #bottomSupport.active{background:#152b3b;color:#9bd2f5;border-color:#315c7c}
+.mobile-bottom-nav #bottomHome.active{background:#172436;color:#fff;border-color:#344b68}
+.mobile-bottom-nav #floatingCartCount{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#0f9f8f;color:#fff;font-size:10px;font-weight:800}
+/* Quick-access shortcuts */
+.quick-access-grid #profileOrders{background:#14243a;border-color:#294f7b;color:#a9ceff}
+.quick-access-grid #profileWishlist{background:#2a1720!important;border-color:#713044!important;color:#ff9bad}
+.quick-access-grid #profileCart{background:#12302d;border-color:#236d62;color:#8be0d4}
+.quick-access-grid #profileSupport{background:#172b3b;border-color:#315c7c;color:#a4d4f3}
+.quick-access-grid button{box-shadow:0 3px 12px #0004}
+.quick-access-grid button:active{filter:brightness(1.15)}
+/* Category tiles get a subtle violet identity */
+.category-tile{background:linear-gradient(145deg,#1b1a2d,#141b2a);border-color:#41365f}
+.category-tile:hover{background:#25213b;border-color:#8063bb}
+.category-tile-icon{color:#b99aef}
+/* Admin navigation: clear, consistent selected state */
+.admin-tab{background:#182538;color:#b9c9dd;border:1px solid #2c405b}
+.admin-tab[data-admin-view="orders"]{color:#8fc0ff}
+.admin-tab[data-admin-view="customers"]{color:#8ed6c8}
+.admin-tab[data-admin-view="dashboard"]{color:#c2a9ff}
+.admin-tab[data-admin-view="stock"]{color:#f0c77d}
+.admin-tab[data-admin-view="coupons"]{color:#f39ab0}
+.admin-tab.active{background:#17365b;color:#fff;border-color:#3986e8;box-shadow:0 4px 14px #3986e833}
+.admin-tab[data-admin-view="orders"].active{background:#17365b;border-color:#3986e8}
+.admin-tab[data-admin-view="customers"].active{background:#12332f;border-color:#269d87}
+.admin-tab[data-admin-view="dashboard"].active{background:#28203f;border-color:#8967c7}
+.admin-tab[data-admin-view="stock"].active{background:#382d1c;border-color:#a77a36}
+.admin-tab[data-admin-view="coupons"].active{background:#3a202b;border-color:#a84d68}
+/* Semantic action colors */
+button.primary{background:linear-gradient(135deg,#1678df,#2866c4);border-color:#347fd5;color:#fff}
+button.danger{background:#3a1c27;border-color:#793348;color:#ffb3c0}
+button.light{background:#182436;border-color:#34475f;color:#dce8f8}
+button.admin-link{background:#172b42;border-color:#315779;color:#a9d2ff}
+button.primary:hover{background:linear-gradient(135deg,#2789ef,#3477d8);border-color:#69a9f0}
+button.danger:hover{background:#4a2230;border-color:#a84d68}
+
 </style>
 </head>
 <body>
