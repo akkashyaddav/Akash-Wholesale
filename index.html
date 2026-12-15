@@ -348,7 +348,7 @@ const firebaseConfig = {
     if(!name||!phone)return alert("Please enter your name and mobile number.");
     const delivery=collectDeliveryAddress();
     if(!delivery)return alert("Choose a delivery option and complete House/Shop, Area, City, State and 6-digit PIN Code.");
-    if(!/^91\\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
+    if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
     let total=0;const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceFor(p,currentStore),sub=price*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(price)} = ₹${money(sub)}`});
     const chosenPayment=document.querySelector('input[name="paymentMethod"]:checked')?.value||"";
     if(!["COD","UPI"].includes(chosenPayment))return alert("Please choose Cash on Delivery or UPI Payment.");
