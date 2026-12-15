@@ -256,7 +256,8 @@ const firebaseConfig = {
   function renderCategoryTiles(){
     const counts={};products.filter(p=>visibleIn(p,currentStore)).forEach(p=>{const c=p.category||"अन्य";counts[c]=(counts[c]||0)+1;});
     const icons=["🧺","🌶️","🫘","🍚","🌾","🥣","🌽","🫒","🧂","🍪","🥨","🍫","☕","🥛","🧃","🍜","🥜","🥫","🛒","🧼","🪥","🧹","🪔","🍼","🍞","🍽️","📒","🪁","📦"];
-    const tiles=[{name:"सभी प्रोडक्ट",icon:"🛍️",count:products.filter(p=>visibleIn(p,currentStore)).length},...STORE_CATEGORIES.map((name,i)=>({name,icon:icons[i]||"📦",count:counts[name]||0}))];
+    const extraCategories=[...new Set(products.filter(p=>visibleIn(p,currentStore)).map(p=>p.category).filter(c=>c&&!STORE_CATEGORIES.includes(c)))].sort();
+    const tiles=[{name:"सभी प्रोडक्ट",icon:"🛍️",count:products.filter(p=>visibleIn(p,currentStore)).length},...STORE_CATEGORIES.map((name,i)=>({name,icon:icons[i]||"📦",count:counts[name]||0})),...extraCategories.map(name=>({name,icon:"📦",count:counts[name]||0}))];
     $("categoryTiles").innerHTML=tiles.map((c,i)=>`<button type="button" class="category-tile" data-category-pick="${i===0?"":safe(c.name)}"><span class="category-tile-icon">${c.icon}</span><b>${safe(c.name)}</b><small>${c.count} प्रोडक्ट</small></button>`).join("");
     $("categoryTiles").querySelectorAll("[data-category-pick]").forEach(b=>b.onclick=()=>{activeCategoryFilter=b.dataset.categoryPick;switchTab("home");renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});
   }
