@@ -279,6 +279,9 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 .quick-access-heart{width:29px;height:27px;display:block;color:#ff304f;filter:drop-shadow(0 2px 4px #ff304f30)}
 
 .hero-carousel{position:relative;padding-bottom:54px;background:linear-gradient(115deg,#102a43,#1d5264);transition:background .35s ease}.hero-carousel .hero-copy{max-width:760px}.hero-cta{margin-top:4px;background:#9fe2c9;color:#103b35;padding:10px 20px;border-radius:10px;font-weight:800}.hero-controls{position:absolute;left:22px;right:22px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:12px}.hero-controls>button{width:30px;height:30px;padding:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:23px;line-height:1}.banner-dots{display:flex;align-items:center;gap:7px}.banner-dots button{width:8px;height:8px;min-width:8px;padding:0;border-radius:50%;background:#ffffff70}.banner-dots button.active{width:22px;border-radius:8px;background:#fff}.banner-admin-card{display:grid;gap:9px;padding:14px;border:1px solid #2b405d;border-radius:12px;background:#101a29}.banner-admin-card h4{margin:0;color:#8fc4ff}.banner-admin-card label{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c5d6e9;font-size:13px}.banner-admin-card input[type=color]{width:64px;min-height:36px;padding:3px}.quick-access-grid #profileSupport .whatsapp-mark{width:28px;height:28px;display:block;stroke-width:2.2}@media(max-width:650px){.hero-carousel{padding:22px 18px 58px;min-height:245px}.hero-carousel .hero-mark{width:86px;height:86px;font-size:22px}.hero-controls{left:12px;right:12px}.banner-admin-card{grid-column:1/-1}}
+
+.hero-controls>button{display:none!important}.banner-dots{gap:5px}.banner-dots button{width:5px;height:5px;min-width:5px;padding:0;border-radius:50%}.banner-dots button.active{width:7px;height:7px;min-width:7px;border-radius:50%}
+#products.compact-cards .card img{height:88px}#products.compact-cards .cardbody{padding:8px}#products.compact-cards .name{min-height:0}
 </style>
 </head>
 <body>
@@ -286,7 +289,7 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 <main>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<section class="hero hero-carousel" id="homeBanner"><div class="hero-copy"><span class="eyebrow" id="heroEyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><button type="button" class="hero-cta" id="heroCta">Shop Now</button></div><div class="hero-mark" aria-hidden="true">AW</div><div class="hero-controls"><button type="button" id="bannerPrev" aria-label="Previous banner">‹</button><div id="bannerDots" class="banner-dots"></div><button type="button" id="bannerNext" aria-label="Next banner">›</button></div></section>
+<section class="hero hero-carousel" id="homeBanner"><div class="hero-copy"><span class="eyebrow" id="heroEyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><button type="button" class="hero-cta" id="heroCta">Shop Now</button></div><div class="hero-mark" aria-hidden="true">AW</div><div class="hero-controls"><button type="button" id="bannerPrev" aria-label="Previous banner">‹</button><div id="bannerDots" class="banner-dots"></div></div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
 
@@ -785,6 +788,9 @@ Notes: ${$("buyerNote").value.trim()}`;
     finally{$("customerRegister").disabled=false;}
   };
   $("customerLogout").onclick=async()=>{try{await signOut(auth);$("accountDetailsStatus").textContent="You have been signed out.";}catch(err){$("accountDetailsStatus").textContent="Sign out failed: "+(err.code||err.message);}};
+  function getCustomerPrefs(){try{return JSON.parse(localStorage.getItem("akashCustomerPrefsV1")||"{}")||{};}catch(e){return {};}}
+  $("openCustomerSettings").onclick=()=>{const p=getCustomerPrefs();$("prefAutoFill").checked=p.autoFill!==false;$("prefCompactCards").checked=!!p.compactCards;$("customerSettingsPanel").classList.toggle("hidden");};
+  $("saveCustomerSettings").onclick=()=>{const p={autoFill:$("prefAutoFill").checked,compactCards:$("prefCompactCards").checked};try{localStorage.setItem("akashCustomerPrefsV1",JSON.stringify(p));$("products").classList.toggle("compact-cards",p.compactCards);$("customerSettingsStatus").textContent="Settings saved on this device.";}catch(e){$("customerSettingsStatus").textContent="Settings save नहीं हो पाईं।";}};
 
   onAuthStateChanged(auth,user=>{
     currentUser=user;
