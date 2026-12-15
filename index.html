@@ -575,15 +575,15 @@ Notes: ${$("buyerNote").value.trim()}`;
   function customerCredentials(){
     const email=$("customerEmail").value.trim().toLowerCase();
     const password=$("customerPassword").value;
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
     if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
     if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
     if(customerAuthMode==="register"){
       const name=$("customerName").value.trim();
-      const mobile=$("customerMobile").value.replace(/\\D/g,"");
+      const mobile=$("customerMobile").value.replace(/\D/g,"");
       const confirmPassword=$("customerConfirmPassword").value;
       if(name.length<2){setCustomerAuthMessage("Please enter your full name.");return null;}
-      if(!/^[6-9]\\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
+      if(!/^[6-9]\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
       if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
       return {email,password,name,mobile};
     }
