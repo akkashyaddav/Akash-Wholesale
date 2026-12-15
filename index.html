@@ -364,7 +364,7 @@ Map: ${delivery.mapUrl||"Not provided"}
 ${lines.join("\n")}
 
 *Order Total: ₹${money(total)}*
-Payment Method: ${chosenPayment==="COD"?"Cash on Delivery":"UPI Payment"}${chosenPayment==="UPI"?"\nPayment screenshot uploaded on the website. Please verify payment in your account.":"\nPay cash when the order is delivered."}
+*Payment Type: ${chosenPayment==="COD"?"CASH ON DELIVERY":"ONLINE UPI PAYMENT"}*${chosenPayment==="UPI"?"\nPayment screenshot uploaded on the website. Please verify that the amount is received in your account. COD is not applicable for this order.":"\nPayment has NOT been received yet. Collect cash from the customer at delivery."}
 Notes: ${$("buyerNote").value.trim()}`;
     const button=$("sendOrder");button.disabled=true;
     const originalLabel=button.textContent;button.textContent="Saving your order...";
