@@ -720,7 +720,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     const location=o.mapUrl?"<a href='"+safe(o.mapUrl)+"' target='_blank' rel='noopener'>Open delivery location</a>":(o.latitude&&o.longitude?"Location coordinates saved":"No map location saved");
     $("orderDetailTitle").textContent="Order #"+o.id.slice(0,8);
     $("orderDetailContent").innerHTML=
-      "<div class='order-detail-grid'>"+
+      "<div class='order-detail-card' style='margin-bottom:12px'><h4>WhatsApp Order Update</h4><p class='muted'>Send the customer their current order status manually.</p><button type='button' class='primary' data-send-status-whatsapp=''+safe(o.id)+''>Send Status on WhatsApp</button></div>"+"<div class='order-detail-grid'>"+
       "<div class='order-detail-card'><h4>Customer Details</h4><b>"+safe(o.name||"—")+"</b><p class='muted'>Shop: "+safe(o.shop||"—")+"</p><p class='muted'>Mobile: "+safe(o.phone||"—")+"</p><p class='muted'>Email: "+safe(o.customerEmail||"—")+"</p></div>"+
       "<div class='order-detail-card'><h4>Delivery Details</h4><p class='muted'>"+safe(o.deliveryAddress||"Address not available")+"</p><p class='muted'>Delivery type: "+safe(o.deliveryMethod||"—")+"</p><p>"+location+"</p></div>"+
       "<div class='order-detail-card'><h4>Payment & Order Status</h4><p class='muted'>Store: "+safe(o.store||"—")+"</p><p class='muted'>Payment: "+safe(paymentMethod)+"</p><p class='muted'>Payment status: "+safe(paymentStatus)+"</p><p class='muted'>Order status: "+safe(o.status||"Pending")+"</p><p class='muted'>Date: "+safe(dateLabel(o.createdAt))+"</p></div>"+
@@ -734,6 +734,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(!isAdmin)return;
     const saveMode=e.target.closest("[data-save-invoice-mode]");if(saveMode){const id=saveMode.dataset.saveInvoiceMode,mode=$("[data-invoice-mode='"+CSS.escape(id)+"']").value;saveMode.disabled=true;try{await updateDoc(doc(db,"orders",id),{invoiceMode:mode});const rec=adminOrderRecords.find(x=>x.id===id);if(rec)rec.invoiceMode=mode;$("ordersLoadStatus").textContent="Invoice setting saved.";}catch(err){alert("Could not save: "+err.message);}finally{saveMode.disabled=false;}return;}
     const issue=e.target.closest("[data-issue-invoice]");if(issue){const id=issue.dataset.issueInvoice;issue.disabled=true;try{await issueOrderInvoice(id);renderOrderDetails(id);printOrderInvoice(id);}catch(err){alert("Invoice error: "+err.message);}finally{issue.disabled=false;}return;}
+    const notify=e.target.closest("[data-send-status-whatsapp]");if(notify){const rec=adminOrderRecords.find(x=>x.id===notify.dataset.sendStatusWhatsapp);if(!rec)return;const phone=String(rec.phone||"").replace(/\\D/g,"");if(phone.length<10){alert("Customer mobile number is not valid.");return;}const msg="Hello "+(rec.name||"Customer")+", your Akash Wholesale order #"+rec.id.slice(0,8)+" is now: "+(rec.status||"Pending")+". Order total: ₹"+money(rec.total)+". Thank you.";window.open("https://wa.me/"+(phone.length===10?"91"+phone:phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");return;}
     const action=e.target.closest("[data-payment-action]");
     if(!action)return;
     const orderId=action.dataset.orderId,decision=action.dataset.paymentAction;
