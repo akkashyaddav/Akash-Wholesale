@@ -816,6 +816,8 @@ Notes: ${$("buyerNote").value.trim()}`;
       if(!savedCustomerProfile){$("accountDetailName").textContent="Not Provided";$("accountDetailMobile").textContent="Not Provided";$("accountDetailAddress").textContent="Not Provided";$("profileIdentity").textContent="नाम: Not Provided • मोबाइल: Not Provided • ईमेल: "+(user.email||"Not Provided")+" • पता: Not Provided";return;}
       const p=savedCustomerProfile;
       $("accountDetailName").textContent=p.name||"Not Provided";$("accountDetailMobile").textContent=p.mobile||"Not Provided";$("accountDetailEmail").textContent=p.email||user.email||"Not Provided";$("accountDetailAddress").textContent=p.address||"Not Provided";$("profileIdentity").textContent="नाम: "+(p.name||"Not Provided")+" • मोबाइल: "+(p.mobile||"Not Provided")+" • ईमेल: "+(p.email||user.email||"Not Provided")+" • पता: "+(p.address||"Not Provided");
+      const customerPrefs=getCustomerPrefs();
+      if(customerPrefs.autoFill!==false){
       if(p.name){$("buyerName").value=p.name;if($("customerName"))$("customerName").value=p.name;}
       if(p.mobile){$("buyerPhone").value=p.mobile;if($("customerMobile"))$("customerMobile").value=p.mobile;}
       if(p.address){
@@ -825,6 +827,7 @@ Notes: ${$("buyerNote").value.trim()}`;
         $("manualAddressFields").classList.add("hidden");
         $("useCurrentLocation").classList.remove("active");
         $("enterManualAddress").classList.remove("active");
+      }
       }
     }catch(err){console.warn("Saved customer profile could not be loaded:",err);}
   }
