@@ -796,6 +796,8 @@ Notes: ${$("buyerNote").value.trim()}`;
     try{
       const snap=await getDoc(doc(db,"customerProfiles",user.uid));
       savedCustomerProfile=snap.exists()?snap.data():null;
+      $("accountDetailEmail").textContent=(savedCustomerProfile&&savedCustomerProfile.email)||user.email||"Not available";
+      $("profileIdentity").textContent=user.email||"Customer account";
       if(!savedCustomerProfile)return;
       const p=savedCustomerProfile;
       $("accountDetailName").textContent=p.name||"Not provided";$("accountDetailMobile").textContent=p.mobile||"Not provided";$("accountDetailEmail").textContent=p.email||user.email||"Not available";$("accountDetailAddress").textContent=p.address||"Not provided";$("profileIdentity").textContent=user.email||"Customer account";
