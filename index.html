@@ -172,6 +172,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #1687ff;outline-offset:2p
   .social-links small{font-size:8px}
 }
 
+
+/* Quick Access app tiles and collapsible wishlist */
+.quick-access-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.quick-access-grid button{min-width:0;min-height:82px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#121d2c;border:1px solid #2b405d;color:#eaf3ff;font-size:12px}
+.quick-access-grid button:hover{background:#172943;border-color:#3974b5}
+.quick-access-icon{font-size:22px;line-height:1.1}
+.quick-access-heart{font-size:27px;line-height:1;color:#ff304f;text-shadow:0 0 12px #ff304f66}
+.quick-wishlist-button{border-color:#713044!important;background:#24131c!important}
+.quick-wishlist-button:hover{border-color:#ff4965!important;background:#351622!important}
+.quick-wishlist-content{margin-top:12px;padding-top:10px;border-top:1px solid #2b405d}
+@media(max-width:380px){.quick-access-grid{gap:6px}.quick-access-grid button{font-size:10px;min-height:74px;padding:7px 2px}}
 </style>
 </head>
 <body>
@@ -196,7 +207,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1687ff;outline-offset:2p
 </div></div>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
-<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group" id="customerProfileEditor"><h3>Profile Photo</h3><div class="profile-photo-editor"><img id="customerProfilePhotoPreview" alt="Profile photo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><label for="customerProfilePhoto">Choose Profile Photo</label><input id="customerProfilePhoto" type="file" accept="image/*"></div><button type="button" class="primary" id="saveCustomerProfile">Save Profile Photo</button><p id="customerProfileStatus" class="muted" role="status">Sign in to save your profile photo.</p></div><div class="profile-group"><h3>Quick Access</h3><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileWishlist">♡ Wishlist</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div></div><div class="profile-group"><h3>My Wishlist</h3><div id="wishlistItems" class="related-grid">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Invite Friends</h3><p class="muted">Share your referral link with friends. Referral attribution is saved when a new customer registers; reward points are not automatically issued.</p><input id="referralLink" readonly><button type="button" class="primary" id="copyReferralLink">Copy Invite Link</button><p id="referralStatus" class="muted" role="status"></p></div><div class="profile-group"><h3>Customer Account</h3>
+<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><span class="quick-access-heart" aria-hidden="true">♥</span><span>Wishlist</span></button><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileSupport"><span class="quick-access-icon">☏</span><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Invite Friends</h3><p class="muted">Share your referral link with friends. Referral attribution is saved when a new customer registers; reward points are not automatically issued.</p><input id="referralLink" readonly><button type="button" class="primary" id="copyReferralLink">Copy Invite Link</button><p id="referralStatus" class="muted" role="status"></p></div><div class="profile-group"><h3>Customer Account</h3>
 <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
@@ -210,6 +221,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1687ff;outline-offset:2p
 <div id="customerRegisterFields" class="hidden">
 <input id="customerName" type="text" autocomplete="name" placeholder="Full name *">
 <input id="customerMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Mobile number *" maxlength="10">
+<input id="customerAddress" class="full" type="text" autocomplete="street-address" placeholder="Complete address *">
 </div>
 <input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
 <input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
@@ -320,7 +332,7 @@ const firebaseConfig = {
   $("bottomSupport").onclick=openProfile;
   $("closeProfile").onclick=()=>switchTab("home");
   $("profileOrders").onclick=openOrders;
-  $("profileSupport").onclick=openSupport;$("profileWishlist").onclick=()=>{switchTab("profile");renderWishlist();$("wishlistItems").scrollIntoView({behavior:"smooth"});};$("copyReferralLink").onclick=async()=>{const v=$("referralLink").value;if(!v)return;try{await navigator.clipboard.writeText(v);$("referralStatus").textContent="Invite link copied.";}catch(e){$("referralLink").select();$("referralStatus").textContent="Select and copy the invite link.";}};
+  $("profileSupport").onclick=openSupport;$("profileCart").onclick=openCart;$("profileWishlist").onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};$("copyReferralLink").onclick=async()=>{const v=$("referralLink").value;if(!v)return;try{await navigator.clipboard.writeText(v);$("referralStatus").textContent="Invite link copied.";}catch(e){$("referralLink").select();$("referralStatus").textContent="Select and copy the invite link.";}};
   function populateProductCategories(selected=""){
     const values=[...STORE_CATEGORIES];if(selected&&!values.includes(selected))values.push(selected);
     $("pCategory").innerHTML='<option value="">कैटेगरी चुनें *</option>'+values.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");$("pCategory").value=selected||"";
@@ -641,11 +653,13 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(customerAuthMode==="register"){
       const name=$("customerName").value.trim();
       const mobile=$("customerMobile").value.replace(/\D/g,"");
+      const address=$("customerAddress").value.trim();
       const confirmPassword=$("customerConfirmPassword").value;
       if(name.length<2){setCustomerAuthMessage("Please enter your full name.");return null;}
       if(!/^[6-9]\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
+      if(address.length<8){setCustomerAuthMessage("Please enter your complete delivery address.");return null;}
       if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
-      return {email,password,name,mobile};
+      return {email,password,name,mobile,address};
     }
     return {email,password};
   }
@@ -661,7 +675,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
     try{
       const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);
-      try{await setDoc(doc(db,"customerProfiles",result.user.uid),{uid:result.user.uid,name:credentials.name,mobile:credentials.mobile,email:credentials.email,profileUpdatedAt:serverTimestamp()},{merge:true});}
+      try{await setDoc(doc(db,"customerProfiles",result.user.uid),{uid:result.user.uid,name:credentials.name,mobile:credentials.mobile,address:credentials.address,email:credentials.email,profileUpdatedAt:serverTimestamp()},{merge:true});}
       catch(profileErr){console.error("Customer details could not be saved:",profileErr);}
       const refCode=new URLSearchParams(location.search).get("ref")||$("referralCodeInput").value.trim();
       if(refCode&&refCode!==result.user.uid){try{await setDoc(doc(db,"customerProfiles",result.user.uid),{referredByCode:refCode},{merge:true});await addDoc(collection(db,"referrals"),{referrerCode:refCode,referredUid:result.user.uid,referredEmail:result.user.email||"",createdAt:serverTimestamp()});}catch(refErr){console.warn("Referral attribution could not be saved:",refErr);}}
@@ -681,63 +695,12 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("referralLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(user.uid);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");loadCustomerProfile(user);if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
+    if(user&&!isAdmin){$("referralLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(user.uid);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
     if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
   });
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="एक साथ 1 से 3 फोटो चुनें। पहली फोटो मुख्य होगी और बाकी फोटो प्रोडक्ट गैलरी में दिखेंगी।"}
   async function compressGalleryImage(file){const bitmap=await createImageBitmap(file),scale=Math.min(1,360/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const data=canvas.toDataURL("image/jpeg",0.48);if(data.length>140000)throw new Error("An additional photo is too large. Choose a smaller image.");return data;}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
-  let customerProfilePhotoData="";
-  async function compressCustomerPhoto(file){
-    if(!file||!file.type.startsWith("image/"))throw new Error("Please choose a valid image.");
-    const bitmap=await createImageBitmap(file),scale=Math.min(1,320/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-    return canvas.toDataURL("image/jpeg",0.55);
-  }
-  async function loadCustomerProfile(user){
-    if(!user||user.email==="akkashyaddav@gmail.com")return;
-    $("customerProfileStatus").textContent="Loading profile photo...";
-    try{
-      const snap=await getDoc(doc(db,"customerProfiles",user.uid));
-      if(snap.exists()){
-        customerProfilePhotoData=snap.data().photo||"";
-        if(customerProfilePhotoData)$("customerProfilePhotoPreview").src=customerProfilePhotoData;
-      }
-      $("customerProfileStatus").textContent="Choose a photo and tap Save Profile Photo.";
-    }catch(err){
-      $("customerProfileStatus").textContent="Could not load profile photo. Please try again.";
-      console.error("Customer profile photo load failed:",err);
-    }
-  }
-  $("customerProfilePhoto").addEventListener("change",async e=>{
-    const file=e.target.files?.[0];if(!file)return;
-    try{
-      customerProfilePhotoData=await compressCustomerPhoto(file);
-      $("customerProfilePhotoPreview").src=customerProfilePhotoData;
-      $("customerProfileStatus").textContent="Photo selected. Tap Save Profile Photo.";
-    }catch(err){$("customerProfileStatus").textContent=err.message;}
-  });
-  $("saveCustomerProfile").onclick=async()=>{
-    if(!currentUser||currentUser.email==="akkashyaddav@gmail.com"){
-      $("customerProfileStatus").textContent="Please sign in with your customer account first.";return;
-    }
-    if(!customerProfilePhotoData){
-      $("customerProfileStatus").textContent="Please choose a profile photo first.";return;
-    }
-    const button=$("saveCustomerProfile");button.disabled=true;
-    $("customerProfileStatus").textContent="Saving profile photo...";
-    try{
-      await setDoc(doc(db,"customerProfiles",currentUser.uid),{
-        uid:currentUser.uid,email:currentUser.email||"",
-        photo:customerProfilePhotoData,profileUpdatedAt:serverTimestamp()
-      },{merge:true});
-      $("customerProfileStatus").textContent="Your profile photo has been saved.";
-    }catch(err){
-      console.error("Customer profile photo save failed:",err);
-      $("customerProfileStatus").textContent="Could not save photo. Please check Firestore Rules/permissions and try again.";
-    }finally{button.disabled=false;}
-  };
   $("cancelEdit").onclick=resetForm;
   populateProductCategories();
   $("productForm").onsubmit=async e=>{
