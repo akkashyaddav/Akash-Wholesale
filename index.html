@@ -239,13 +239,45 @@ button.admin-link{background:#172b42;border-color:#315779;color:#a9d2ff}
 button.primary:hover{background:linear-gradient(135deg,#2789ef,#3477d8);border-color:#69a9f0}
 button.danger:hover{background:#4a2230;border-color:#a84d68}
 
+
+
+/* Brand colors, compact category grid, and cleaner search mic */
+.quick-access-grid #profileSupport{
+  background:#102f25!important;border-color:#1e7b50!important;color:#25d366!important;
+}
+.quick-access-grid #profileSupport .quick-access-icon{width:25px;height:25px;flex:0 0 auto}
+.quick-access-grid #profileSupport .whatsapp-mark{color:#25d366;filter:drop-shadow(0 1px 4px #25d36630)}
+.social-links .social-instagram{background:linear-gradient(145deg,#382039,#21172c);border-color:#9b477d;color:#f6a7d5}
+.social-links .social-instagram:hover{background:linear-gradient(145deg,#4a2342,#2b1a39);border-color:#d56aa8}
+.social-links .social-facebook{background:#142b4b;border-color:#2867b2;color:#7db6ff}
+.social-links .social-facebook:hover{background:#19385f;border-color:#4b91e8}
+.social-links .social-whatsapp{background:#103126;border-color:#1e8758;color:#5be18b}
+.social-links .social-whatsapp:hover{background:#164331;border-color:#25d366}
+.social-links .admin-social-link:not(.hidden){background:#27233d;border-color:#7662b4;color:#c3b3ff}
+.social-links .admin-social-link:hover{background:#332b50;border-color:#a18be9}
+.category-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.category-tile{min-width:0;min-height:108px;padding:10px 4px;gap:5px;border-radius:12px}
+.category-tile-icon{font-size:23px}
+.category-tile b{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.category-tile small{font-size:10px}
+.voice-search{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:8px!important;border-radius:10px!important;display:inline-flex;align-items:center;justify-content:center}
+.voice-search svg{width:17px;height:17px;display:block}
+.top-search .voice-search{font-size:0!important;line-height:0}
+@media(max-width:420px){
+  .category-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .category-tile{min-height:98px;padding:8px 3px}
+  .category-tile-icon{font-size:21px}
+  .category-tile b{font-size:10px}
+  .category-tile small{font-size:9px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
 <main>
 <section id="homePanel" class="tab-screen active">
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name">🎙️</button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 <section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
@@ -263,7 +295,7 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 </div></div>
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
-<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><span class="quick-access-heart" aria-hidden="true">♥</span><span>Wishlist</span></button><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileSupport"><span class="quick-access-icon">☏</span><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Invite Friends</h3><p class="muted">Share your referral link with friends. Referral attribution is saved when a new customer registers; reward points are not automatically issued.</p><input id="referralLink" readonly><button type="button" class="primary" id="copyReferralLink">Copy Invite Link</button><p id="referralStatus" class="muted" role="status"></p></div><div class="profile-group"><h3>Customer Account</h3>
+<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><span class="quick-access-heart" aria-hidden="true">♥</span><span>Wishlist</span></button><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileSupport" aria-label="WhatsApp Support"><svg class="quick-access-icon whatsapp-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 1 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.2-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.3-.5-.4Z"/></svg><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Customer Account</h3>
 <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
@@ -282,7 +314,7 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 <input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
 <input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
 <input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
-<input id="referralCodeInput" class="hidden" placeholder="Referral code (optional)" value="">
+
 <button type="button" class="primary" id="customerLogin">Sign In</button>
 <button type="button" class="primary hidden" id="customerRegister">Create Account</button>
 </div>
@@ -308,7 +340,7 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 <h3>Manage Products</h3><div id="adminProducts"></div></div>
 <div id="ordersManagementView" class="hidden"><h3>Customer Orders & Delivery Locations</h3><p class="muted">Orders saved from checkout, including delivery address and available map coordinates.</p><button type="button" class="primary" id="refreshOrders">Refresh Orders</button><p id="ordersLoadStatus" class="muted">Open Orders to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Order</th><th>Customer</th><th>Mobile</th><th>Delivery Address</th><th>Location</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="orderRows"><tr><td colspan="8">No order records loaded.</td></tr></tbody></table></div><section id="orderDetailPanel" class="order-detail-panel hidden" aria-live="polite"><div class="order-detail-head"><h3 id="orderDetailTitle">Order Details</h3><button type="button" class="light" id="closeOrderDetails">Back to Orders</button></div><div id="orderDetailContent"></div></section></div><div id="customerManagementView" class="hidden"><h3>Customer Accounts & Sign-ins</h3><p class="muted">Registered customer email addresses, account creation dates and recorded sign-in activity. Passwords are never displayed.</p><div class="stats-grid"><div class="stat-card"><span class="muted">Registered Customers</span><strong id="customerTotal">0</strong></div><div class="stat-card"><span class="muted">Recorded Sign-ins</span><strong id="customerSignInTotal">0</strong></div><div class="stat-card"><span class="muted">New Today</span><strong id="customerToday">0</strong></div></div><div class="tools"><input id="customerSearch" type="search" placeholder="Search by customer email..."><button type="button" class="primary" id="refreshCustomers">Refresh Customer List</button></div><p id="customerLoadStatus" class="muted" role="status">Open Customers to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Email</th><th>Registered</th><th>Last Sign-in</th><th>Sign-in Count</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">No customer records loaded.</td></tr></tbody></table></div></div>
 </section>
-<div class="profile-group about-owner"><span class="eyebrow dark">ABOUT</span><h3>About Akash Yadav</h3><p class="muted">Welcome! Thanks for visiting my profile.</p><div class="social-area"><b>Connect with me</b><p class="muted">Follow or contact me on social media.</p><div class="social-links"><a href="https://www.instagram.com/akkashyaddav?gwpx=d3FxMnNnMzc1NGVy" target="_blank" rel="noopener" class="social-link-whatsapp"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram <small>Follow me</small></a><a href="https://www.facebook.com/share/1HHWNAwEJf/" target="_blank" rel="noopener" class="social-link-whatsapp"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8z"/></svg>Facebook <small>Visit my profile</small></a><a href="https://wa.me/918765638427" target="_blank" rel="noopener" class="social-link-whatsapp"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.1 1.4 1.9 1.8.3.2.5.2.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.4-.8-3.7-2-1.1-1.1-1.9-2.5-2-3.4-.1-.7.2-1.4.6-1.7Z" fill="currentColor"/></svg>WhatsApp <small>Message me</small></a><a id="aboutAdminLink" href="#admin-login" class="social-link-whatsapp admin-social-link"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.2 7.8-8 9.5-4.8-1.7-8-4.7-8-9.5V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Admin Panel <small>Administrator access</small></a><a id="aboutEmailSupport" href="mailto:akkashyaddav@gmail.com" class="social-link-whatsapp admin-social-link hidden"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Support <small>Contact us by email</small></a></div></div></div>
+<div class="profile-group about-owner"><span class="eyebrow dark">ABOUT</span><h3>About Akash Yadav</h3><p class="muted">Welcome! Thanks for visiting my profile.</p><div class="social-area"><b>Connect with me</b><p class="muted">Follow or contact me on social media.</p><div class="social-links"><a href="https://www.instagram.com/akkashyaddav?gwpx=d3FxMnNnMzc1NGVy" target="_blank" rel="noopener" class="social-link-whatsapp social-instagram"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram <small>Follow me</small></a><a href="https://www.facebook.com/share/1HHWNAwEJf/" target="_blank" rel="noopener" class="social-link-whatsapp social-facebook"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8z"/></svg>Facebook <small>Visit my profile</small></a><a href="https://wa.me/918765638427" target="_blank" rel="noopener" class="social-link-whatsapp social-whatsapp"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.1 1.4 1.9 1.8.3.2.5.2.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.4-.8-3.7-2-1.1-1.1-1.9-2.5-2-3.4-.1-.7.2-1.4.6-1.7Z" fill="currentColor"/></svg>WhatsApp <small>Message me</small></a><a id="aboutAdminLink" href="#admin-login" class="social-link-whatsapp admin-social-link"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.2 7.8-8 9.5-4.8-1.7-8-4.7-8-9.5V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Administrator Access</a><a id="aboutEmailSupport" href="mailto:akkashyaddav@gmail.com" class="social-link-whatsapp admin-social-link hidden"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Support <small>Contact us by email</small></a></div></div></div>
 </section>
 <section id="categoryPanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>सभी कैटेगरी</h2></div></div><p class="muted">अपनी जरूरत की कैटेगरी चुनें और उस कैटेगरी के सभी प्रोडक्ट देखें।</p><div id="categoryTiles" class="category-tiles"></div></section>
 <section id="myOrdersPanel" class="panel tab-screen"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
@@ -388,7 +420,7 @@ const firebaseConfig = {
   $("bottomSupport").onclick=openProfile;
   $("closeProfile").onclick=()=>switchTab("home");
   $("profileOrders").onclick=openOrders;
-  $("profileSupport").onclick=openSupport;$("profileCart").onclick=openCart;$("profileWishlist").onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};$("copyReferralLink").onclick=async()=>{const v=$("referralLink").value;if(!v)return;try{await navigator.clipboard.writeText(v);$("referralStatus").textContent="Invite link copied.";}catch(e){$("referralLink").select();$("referralStatus").textContent="Select and copy the invite link.";}};
+  $("profileSupport").onclick=openSupport;$("profileCart").onclick=openCart;$("profileWishlist").onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};
   function populateProductCategories(selected=""){
     const values=[...STORE_CATEGORIES];if(selected&&!values.includes(selected))values.push(selected);
     $("pCategory").innerHTML='<option value="">कैटेगरी चुनें *</option>'+values.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");$("pCategory").value=selected||"";
@@ -454,6 +486,7 @@ const firebaseConfig = {
   }
   function chooseAddressMode(mode){
     $("deliveryMethod").value=mode;
+    if(mode!=="saved")savedCustomerProfile=null;
     $("useCurrentLocation").classList.toggle("active",mode==="gps");
     $("enterManualAddress").classList.toggle("active",mode==="manual");
     $("manualAddressFields").classList.toggle("hidden",mode!=="manual");
@@ -480,6 +513,7 @@ const firebaseConfig = {
   function collectDeliveryAddress(){
     const mode=$("deliveryMethod").value;
     const house=$("addressHouse").value.trim(),area=$("addressArea").value.trim(),city=$("addressCity").value.trim(),state=$("addressState").value.trim(),pin=$("addressPin").value.trim(),extra=$("addressExtra").value.trim();
+    if(mode==="saved"&&savedCustomerProfile?.address)return {mode:"saved",address:savedCustomerProfile.address,latitude:null,longitude:null,mapUrl:""};
     if(!mode||!house||!area||!city||!state||!/^[0-9]{6}$/.test(pin))return null;
     return {mode,address:[house,area,city,state,pin,extra].filter(Boolean).join(", "),latitude:deliveryLatitude,longitude:deliveryLongitude,mapUrl:deliveryLatitude!==null&&deliveryLongitude!==null?"https://www.google.com/maps?q="+deliveryLatitude+","+deliveryLongitude:""};
   }
@@ -688,7 +722,6 @@ Notes: ${$("buyerNote").value.trim()}`;
     const creating=mode==="register";
     $("customerRegisterFields").classList.toggle("hidden",!creating);
     $("customerConfirmPassword").classList.toggle("hidden",!creating);
-    $("referralCodeInput").classList.toggle("hidden",!creating);
     $("customerLogin").classList.toggle("hidden",creating);
     $("customerRegister").classList.toggle("hidden",!creating);
     $("customerModeSignIn").classList.toggle("primary",!creating);
@@ -733,13 +766,11 @@ Notes: ${$("buyerNote").value.trim()}`;
       const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);
       try{await setDoc(doc(db,"customerProfiles",result.user.uid),{uid:result.user.uid,name:credentials.name,mobile:credentials.mobile,address:credentials.address,email:credentials.email,profileUpdatedAt:serverTimestamp()},{merge:true});}
       catch(profileErr){console.error("Customer details could not be saved:",profileErr);}
-      const refCode=new URLSearchParams(location.search).get("ref")||$("referralCodeInput").value.trim();
-      if(refCode&&refCode!==result.user.uid){try{await setDoc(doc(db,"customerProfiles",result.user.uid),{referredByCode:refCode},{merge:true});await addDoc(collection(db,"referrals"),{referrerCode:refCode,referredUid:result.user.uid,referredEmail:result.user.email||"",createdAt:serverTimestamp()});}catch(refErr){console.warn("Referral attribution could not be saved:",refErr);}}
       const tracked=await recordCustomerSignIn(result.user,true);
       setCustomerAuthMessage(tracked?"Account created successfully. You can now place an order.":"Account created successfully. Activity tracking is waiting for Firestore Rules setup.");
     }
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
-    finally{$("customerRegister").disabled=false;$("referralCodeInput").value="";}
+    finally{$("customerRegister").disabled=false;}
   };
   $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
   onAuthStateChanged(auth,user=>{
@@ -751,9 +782,29 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
     $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("referralLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(user.uid);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
+    if(user&&!isAdmin){loadAndApplyCustomerProfile(user);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
     if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
   });
+  let savedCustomerProfile=null;
+  async function loadAndApplyCustomerProfile(user){
+    if(!user||isAdmin)return;
+    try{
+      const snap=await getDoc(doc(db,"customerProfiles",user.uid));
+      savedCustomerProfile=snap.exists()?snap.data():null;
+      if(!savedCustomerProfile)return;
+      const p=savedCustomerProfile;
+      if(p.name){$("buyerName").value=p.name;if($("customerName"))$("customerName").value=p.name;}
+      if(p.mobile){$("buyerPhone").value=p.mobile;if($("customerMobile"))$("customerMobile").value=p.mobile;}
+      if(p.address){
+        $("deliveryMethod").value="saved";
+        $("buyerAddress").value=p.address;
+        $("locationStatus").textContent="आपके अकाउंट में सेव किया हुआ डिलीवरी एड्रेस इस्तेमाल होगा।";
+        $("manualAddressFields").classList.add("hidden");
+        $("useCurrentLocation").classList.remove("active");
+        $("enterManualAddress").classList.remove("active");
+      }
+    }catch(err){console.warn("Saved customer profile could not be loaded:",err);}
+  }
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="एक साथ 1 से 3 फोटो चुनें। पहली फोटो मुख्य होगी और बाकी फोटो प्रोडक्ट गैलरी में दिखेंगी।"}
   async function compressGalleryImage(file){const bitmap=await createImageBitmap(file),scale=Math.min(1,360/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const data=canvas.toDataURL("image/jpeg",0.48);if(data.length>140000)throw new Error("An additional photo is too large. Choose a smaller image.");return data;}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
