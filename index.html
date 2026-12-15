@@ -611,7 +611,7 @@ Notes: ${$("buyerNote").value.trim()}`;
         customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
         deliveryAddress:delivery.address,deliveryMethod:delivery.mode,latitude:delivery.latitude,longitude:delivery.longitude,mapUrl:delivery.mapUrl,
         store:currentStore,
-        items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:Number(p?.purchaseCost||0)}}),
+        items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:p?.purchaseCost===null||p?.purchaseCost===undefined?null:Number(p.purchaseCost)}}),
         subtotal,discount,couponCode:appliedCoupon?.code||"",total,paymentMethod:chosenPayment,
         paymentStatus:chosenPayment==="UPI"?"pending_verification":"cash_on_delivery",
         status:"Pending",notes:$("buyerNote").value.trim(),
@@ -912,7 +912,7 @@ Notes: ${$("buyerNote").value.trim()}`;
       $("dashRevenue").textContent="₹"+money(orders.reduce((sum,o)=>sum+Number(o.total||0),0));
       $("dashLowStock").textContent=products.filter(p=>p.stock!==null&&p.stock!==undefined&&Number(p.stock)<=5).length;
       $("dashVerifiedPayments").textContent=orders.filter(o=>o.paymentMethod==="UPI"&&o.paymentStatus==="verified").length;
-      $("dashCancelled").textContent=orders.filter(o=>o.status==="Cancelled").length;const validProfitOrders=orders.filter(o=>Array.isArray(o.items)&&o.items.length&&o.items.every(i=>Number.isFinite(Number(i.unitCost))));const profit=validProfitOrders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.unitPrice||0)-Number(i.unitCost||0))*Number(i.quantity||0),0)-Number(o.discount||0),0);$("dashProfit").textContent="₹"+money(profit);$("dashMissingCost").textContent=orders.length-validProfitOrders.length;
+      $("dashCancelled").textContent=orders.filter(o=>o.status==="Cancelled").length;const validProfitOrders=orders.filter(o=>Array.isArray(o.items)&&o.items.length&&o.items.every(i=>i.unitCost!==null&&i.unitCost!==undefined&&Number.isFinite(Number(i.unitCost))));const profit=validProfitOrders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.unitPrice||0)-Number(i.unitCost||0))*Number(i.quantity||0),0)-Number(o.discount||0),0);$("dashProfit").textContent="₹"+money(profit);$("dashMissingCost").textContent=orders.length-validProfitOrders.length;
       const sales={};orders.forEach(o=>(o.items||[]).forEach(i=>{sales[i.productId||i.name]=(sales[i.productId||i.name]||0)+Number(i.quantity||0);}));$("bestSellerRows").innerHTML=Object.entries(sales).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,q])=>{const p=products.find(x=>x.id===id);return "<div>"+safe(p?.name||id)+" — "+q+" sold</div>";}).join("")||"No order item data yet.";
       $("dashboardStatus").textContent="Overview refreshed. Registered customers: "+customersSnap.size+".";
     }catch(err){$("dashboardStatus").textContent="Could not load overview: "+(err.code||err.message)+". Check Firestore permissions.";}
