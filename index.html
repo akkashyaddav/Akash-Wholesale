@@ -141,12 +141,24 @@ body{padding-bottom:82px}.compare-pick{font-size:11px!important;padding:8px!impo
 <h2>Customer Login</h2>
 <p class="muted">Create an account or sign in with your email address and password to place an order.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
-<div id="customerSignIn"><div class="formgrid">
+<div id="customerSignIn">
+<div class="tools" style="margin-bottom:12px">
+<button type="button" class="primary" id="customerModeSignIn">Sign In</button>
+<button type="button" class="light" id="customerModeRegister">Create Account</button>
+</div>
+<div class="formgrid">
+<div id="customerRegisterFields" class="hidden">
+<input id="customerName" type="text" autocomplete="name" placeholder="Full name *">
+<input id="customerMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Mobile number *" maxlength="10">
+</div>
 <input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
-<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters) *"><input id="referralCodeInput" placeholder="Referral code (optional)" value="">
+<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
+<input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
+<input id="referralCodeInput" class="hidden" placeholder="Referral code (optional)" value="">
 <button type="button" class="primary" id="customerLogin">Sign In</button>
-<button type="button" class="light" id="customerRegister">Create Account</button>
-</div><p id="customerAuthMessage" class="muted" role="status"></p></div>
+<button type="button" class="primary hidden" id="customerRegister">Create Account</button>
+</div>
+<p id="customerAuthMessage" class="muted" role="status"></p></div>
 </section>
 
 </div>
@@ -542,12 +554,39 @@ Notes: ${$("buyerNote").value.trim()}`;
   $("refreshOrders").onclick=loadOrderRecords;
   $("customerSearch").addEventListener("input",renderCustomerRecords);
   $("refreshCustomers").onclick=loadCustomerRecords;
+  let customerAuthMode="signin";
+  function setCustomerAuthMode(mode){
+    customerAuthMode=mode;
+    const creating=mode==="register";
+    $("customerRegisterFields").classList.toggle("hidden",!creating);
+    $("customerConfirmPassword").classList.toggle("hidden",!creating);
+    $("referralCodeInput").classList.toggle("hidden",!creating);
+    $("customerLogin").classList.toggle("hidden",creating);
+    $("customerRegister").classList.toggle("hidden",!creating);
+    $("customerModeSignIn").classList.toggle("primary",!creating);
+    $("customerModeSignIn").classList.toggle("light",creating);
+    $("customerModeRegister").classList.toggle("primary",creating);
+    $("customerModeRegister").classList.toggle("light",!creating);
+    $("customerPassword").autocomplete=creating?"new-password":"current-password";
+    setCustomerAuthMessage("");
+  }
+  $("customerModeSignIn").onclick=()=>setCustomerAuthMode("signin");
+  $("customerModeRegister").onclick=()=>setCustomerAuthMode("register");
   function customerCredentials(){
     const email=$("customerEmail").value.trim().toLowerCase();
     const password=$("customerPassword").value;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
     if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
     if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
+    if(customerAuthMode==="register"){
+      const name=$("customerName").value.trim();
+      const mobile=$("customerMobile").value.replace(/\\D/g,"");
+      const confirmPassword=$("customerConfirmPassword").value;
+      if(name.length<2){setCustomerAuthMessage("Please enter your full name.");return null;}
+      if(!/^[6-9]\\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
+      if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
+      return {email,password,name,mobile};
+    }
     return {email,password};
   }
   $("customerLogin").onclick=async()=>{
@@ -560,7 +599,15 @@ Notes: ${$("buyerNote").value.trim()}`;
   $("customerRegister").onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
-    try{const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);const refCode=new URLSearchParams(location.search).get("ref")||$("referralCodeInput").value.trim();if(refCode&&refCode!==result.user.uid){try{await setDoc(doc(db,"customerProfiles",result.user.uid),{referredByCode:refCode},{merge:true});await addDoc(collection(db,"referrals"),{referrerCode:refCode,referredUid:result.user.uid,referredEmail:result.user.email||"",createdAt:serverTimestamp()});}catch(refErr){console.warn("Referral attribution could not be saved:",refErr);}}const tracked=await recordCustomerSignIn(result.user,true);setCustomerAuthMessage(tracked?"Account created successfully. You can now place an order.":"Account created successfully. Activity tracking is waiting for Firestore Rules setup.");}
+    try{
+      const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);
+      try{await setDoc(doc(db,"customerProfiles",result.user.uid),{uid:result.user.uid,name:credentials.name,mobile:credentials.mobile,email:credentials.email,profileUpdatedAt:serverTimestamp()},{merge:true});}
+      catch(profileErr){console.error("Customer details could not be saved:",profileErr);}
+      const refCode=new URLSearchParams(location.search).get("ref")||$("referralCodeInput").value.trim();
+      if(refCode&&refCode!==result.user.uid){try{await setDoc(doc(db,"customerProfiles",result.user.uid),{referredByCode:refCode},{merge:true});await addDoc(collection(db,"referrals"),{referrerCode:refCode,referredUid:result.user.uid,referredEmail:result.user.email||"",createdAt:serverTimestamp()});}catch(refErr){console.warn("Referral attribution could not be saved:",refErr);}}
+      const tracked=await recordCustomerSignIn(result.user,true);
+      setCustomerAuthMessage(tracked?"Account created successfully. You can now place an order.":"Account created successfully. Activity tracking is waiting for Firestore Rules setup.");
+    }
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
     finally{$("customerRegister").disabled=false;$("referralCodeInput").value="";}
   };
