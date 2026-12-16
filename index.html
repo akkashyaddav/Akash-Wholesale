@@ -297,16 +297,75 @@ button.danger:hover{background:#4a2230;border-color:#a84d68}
 .wishlist-empty{padding:18px 8px;text-align:center;color:#a8b5c7}
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 @media(max-width:520px){.wishlist-actions{width:100%;padding-left:58px}.wishlist-actions button{flex:1}}
+
+/* 2026 storefront refinement: simplified navigation and smoother shopping UI */
+:root{--blue:#1677f2;--green:#1677f2;--bg:#080d16;--line:#243248}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+header{padding:13px 18px 12px;background:rgba(3,7,14,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.head h1{font-size:clamp(20px,3vw,25px);font-weight:850;letter-spacing:-.8px}
+.tag{font-size:11px;letter-spacing:.02em;color:#a9bdd6}
+main{max-width:1240px;padding-left:clamp(12px,2vw,22px);padding-right:clamp(12px,2vw,22px)}
+.top-search{position:relative;max-width:850px;border-radius:15px;padding:6px 7px 6px 15px;background:#111a28;border-color:#2b3c54;box-shadow:0 10px 28px #0005}
+.top-search input{font-size:15px;min-height:44px}
+.top-search button{border-radius:11px}
+.hero{position:relative;min-height:205px;margin:18px 0 18px;padding:clamp(22px,4vw,38px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 88% 10%,#1766bd55,transparent 35%),linear-gradient(120deg,#071326,#0b2a50 68%,#104d83);border:1px solid #234c7c;box-shadow:0 16px 36px #0005}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #8fc4ff20;border-radius:50%;right:7%;top:-95px;pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.hero h2{font-size:clamp(27px,4vw,42px);letter-spacing:-1.3px;font-weight:850}
+.hero p{max-width:570px}
+.hero-cta{border-radius:12px;padding:12px 20px;background:#fff;color:#0a2b50}
+.hero-mark{position:relative;z-index:1;background:#ffffff08;border-color:#9bcaff55;font-size:34px;font-weight:900}
+.store-switch{gap:8px;margin:14px 0 20px}
+.store-btn{border-radius:12px;padding:12px 15px;font-weight:750}
+.store-btn.active{background:#1677f2;border-color:#1677f2;box-shadow:0 8px 20px #1677f233}
+.sectiontitle{margin:18px 0 12px}
+.sectiontitle h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.6px}
+#products{gap:14px}
+.card{border-radius:16px;border-color:#27374d;box-shadow:0 7px 22px #0003;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);border-color:#397dc3;box-shadow:0 16px 32px #0006}
+.card img{height:clamp(135px,18vw,190px);object-fit:contain;padding:10px;background:linear-gradient(145deg,#111b2a,#0c1420)}
+.cardbody{padding:13px}
+.name{font-size:14px;line-height:1.4;min-height:40px}
+.price{font-size:19px;font-weight:850;color:#79b8ff}
+.qtyrow button{border-radius:10px}
+.panel{border-radius:18px}
+.mobile-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(5,10,18,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #263b59}
+#bottomCategory,#categoryPanel{display:none!important}
+.mobile-bottom-nav button{min-height:48px;border-radius:12px}
+.mobile-bottom-nav button.active{background:#142b47;color:#9dccff;border-color:#315b88}
+#floatingCartCount{font-variant-numeric:tabular-nums}
+button,input,select,textarea{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:650px){
+ header{padding:11px 13px 10px}
+ .hero{min-height:0;margin:13px 0 15px;padding:23px 18px;border-radius:17px}
+ .hero-mark{width:66px;height:66px;font-size:17px}
+ .hero h2{font-size:26px;letter-spacing:-.7px}
+ .hero p{font-size:13px}
+ .store-btn{font-size:13px;padding:11px 7px}
+ #products{gap:10px}
+ .card{border-radius:13px}
+ .card img{height:125px;padding:7px}
+ .cardbody{padding:10px}
+ .name{font-size:12px;min-height:36px}
+ .price{font-size:16px}
+ .top-search{gap:5px;padding-left:10px}
+ .top-search button{padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Smart Shopping • Wholesale & Retail</div></div></div></header>
 <main>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 <section class="hero hero-carousel" id="homeBanner"><div class="hero-copy"><span class="eyebrow" id="heroEyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><button type="button" class="hero-cta" id="heroCta">Shop Now</button></div><div class="hero-mark" aria-hidden="true">AW</div><div class="hero-controls"><button type="button" id="bannerPrev" aria-label="Previous banner">‹</button><div id="bannerDots" class="banner-dots"></div><button type="button" id="bannerNext" aria-label="Next banner">›</button></div></section>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
-<div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
+<div class="sectiontitle"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
 
 <div id="products" class="grid"><p>Loading products...</p></div><section id="comparePanel" class="panel hidden"><div class="sectiontitle"><h3>Compare Products</h3><button type="button" class="light" id="clearCompare">Clear</button></div><div id="compareContent"></div></section>
 <div id="productDetailOverlay" class="product-detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="productDetailName"><div class="product-detail-box">
