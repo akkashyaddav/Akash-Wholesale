@@ -356,6 +356,52 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
+
+/* Akash Wholesale Hybrid UI — original visual layer */
+:root{--aw-blue:#1685ff;--aw-blue-soft:#102b4c;--aw-surface:#0e1623;--aw-surface-2:#121d2d;--aw-stroke:#263b58;--aw-text:#f2f7ff;--aw-muted:#9eafc7}
+html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
+header{backdrop-filter:blur(16px);background:linear-gradient(110deg,#050912f5,#07152af2);border-bottom:1px solid #24436a}
+.head h1{font-weight:850;letter-spacing:-.7px}
+.top-search{border-radius:16px;min-height:54px;border-color:#2d4770;background:#101b2b}
+.top-search:focus-within{border-color:#1685ff;box-shadow:0 0 0 3px #1685ff20,0 12px 28px #0007}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;background:radial-gradient(circle at 88% 15%,#1267c655,transparent 32%),linear-gradient(120deg,#080e1a,#0b2445 62%,#073b7a);border:1px solid #24518a}
+.hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-85px;bottom:-135px;border:1px solid #65aaff35;border-radius:50%;box-shadow:0 0 0 24px #1685ff09,0 0 0 48px #1685ff06}
+.hero h2{font-weight:850;letter-spacing:-1.1px}
+.store-switch{padding:5px;border:1px solid #263b58;border-radius:16px;background:#0a111d}
+.store-btn{border-radius:12px;font-weight:750}
+.sectiontitle{margin-top:30px}.sectiontitle h2{font-weight:820;letter-spacing:-.55px}
+.tools{border-radius:16px;background:linear-gradient(145deg,#111b2a,#0d1521)}
+.card,.panel{border-radius:18px;border-color:#263b58;background:linear-gradient(155deg,#121d2d,#0c1420);box-shadow:0 10px 30px #0005}
+.card{overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);border-color:#287bd0;box-shadow:0 16px 38px #0008,0 0 0 1px #1685ff16}
+.card img{background:#0a111d}
+.cardbody{padding:15px}
+.name{font-weight:750;letter-spacing:-.15px}
+.price{font-size:19px;letter-spacing:-.3px}
+button{border-radius:11px;font-weight:750;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #62adff;outline-offset:2px}
+button.primary,.top-search button{background:linear-gradient(135deg,#087cff,#1765d7);box-shadow:0 5px 14px #087cff25}
+button.primary:hover,.top-search button:hover{box-shadow:0 8px 20px #087cff40}
+.light,.admin-link{border-radius:11px}
+.panel{padding:22px}
+input,select,textarea{border-radius:11px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #087cff1c}
+.admin-tabs{padding:5px;border:1px solid #263b58;border-radius:15px;background:#0a111d}
+.admin-tab{border-radius:10px;padding:10px 14px}
+.stat-card{border-radius:15px;background:linear-gradient(145deg,#17263a,#101927);border-color:#2c4567}
+.stat-card strong{font-size:27px;letter-spacing:-.8px}
+.customer-table-wrap{border:1px solid #2b3f5c;border-radius:13px}
+.customer-table th{position:sticky;top:0}
+.mobile-bottom-nav{background:#070d18ed;backdrop-filter:blur(18px);border-top:1px solid #2b4770;padding-top:9px}
+.mobile-bottom-nav button{font-weight:700}
+.mobile-bottom-nav button.active{box-shadow:inset 0 0 0 1px #1685ff55}
+.product-detail-box{border-color:#2d4a70;box-shadow:0 25px 80px #000b}
+.product-gallery-main{background:linear-gradient(145deg,#111d2d,#0a111d)}
+.related-card{transition:border-color .18s,transform .18s}.related-card:hover{transform:translateY(-2px);border-color:#1685ff}
+footer{border-top:1px solid #263b58}
+@media(max-width:650px){.hero{border-radius:19px}.panel{padding:16px}.sectiontitle{margin-top:24px}.cardbody{padding:12px}.mobile-bottom-nav{padding-left:5px;padding-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
