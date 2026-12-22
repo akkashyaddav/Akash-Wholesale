@@ -127,6 +127,37 @@ body.admin-standalone #customerProfileEditor{display:none!important}
 body.admin-standalone footer{display:none!important}
 body.admin-standalone #loginPanel.hidden{display:none!important}
 body.admin-standalone #adminPanel.hidden{display:none!important}
+
+/* Akash Wholesale Admin — original premium operations UI */
+:root{--aw-blue:#1685ff;--aw-bg:#070b12;--aw-surface:#101927;--aw-stroke:#293e5c}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 50% -15%,#12345a 0%,#080e19 42%,#05070b 80%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#050a13ed;backdrop-filter:blur(16px);border-bottom:1px solid #29466d;box-shadow:0 8px 30px #0008}
+.head h1{font-weight:850;letter-spacing:-.7px}
+.hero{position:relative;overflow:hidden;border:1px solid #24518a;border-radius:24px;background:radial-gradient(circle at 90% 15%,#1267c655,transparent 30%),linear-gradient(120deg,#080e1a,#0b2445 62%,#073b7a);box-shadow:0 18px 45px #0006}
+.hero h2{font-weight:850;letter-spacing:-1px}
+.panel,.card{background:linear-gradient(155deg,#121d2d,#0c1420);border:1px solid #293e5c;border-radius:18px;box-shadow:0 12px 34px #0006}
+.sectiontitle h2{font-weight:820;letter-spacing:-.5px}
+.admin-tabs{padding:5px;border:1px solid #293e5c;border-radius:15px;background:#09111d}
+.admin-tab{border-radius:10px;padding:10px 14px}
+.admin-tab.active{background:linear-gradient(135deg,#087cff,#1765d7);box-shadow:0 6px 18px #087cff35}
+.stats-grid{gap:13px}
+.stat-card{border-radius:15px;background:linear-gradient(145deg,#17263a,#101927);border-color:#304968;padding:17px}
+.stat-card strong{font-size:28px;letter-spacing:-.8px;color:#75baff}
+.adminrow{padding:14px 3px;border-bottom-color:#293e5c}
+.adminrow:hover{background:#1685ff09}
+button{border-radius:11px;font-weight:750;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #62adff;outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#087cff,#1765d7);box-shadow:0 5px 14px #087cff25}
+input,select,textarea{border-radius:11px;background:#0a121e;border-color:#30435e}
+input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#087cff;box-shadow:0 0 0 3px #087cff1c}
+.customer-table-wrap{border:1px solid #2b3f5c;border-radius:13px}
+.customer-table th{position:sticky;top:0;background:#17263a}
+.customer-table th,.customer-table td{border-bottom-color:#293e5c}
+.tools{background:#101927;border:1px solid #293e5c;border-radius:15px}
+footer{border-top:1px solid #263b58}
+@media(max-width:650px){.hero{border-radius:18px;padding:22px 17px}.panel{padding:15px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body class="admin-standalone">
