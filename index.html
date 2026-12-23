@@ -80,6 +80,17 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 @media(max-width:650px){.top-search{background:#171e2b}}
 
 
+/* Flipkart-inspired home location and category strip */
+.delivery-location{max-width:1180px;margin:12px auto 0;padding:10px 13px;display:flex;align-items:center;gap:10px;background:#101a29;border:1px solid #263b59;border-radius:12px;color:#eaf3ff}
+.delivery-pin{font-size:21px}.delivery-copy{display:flex;flex-direction:column;min-width:0;flex:1}.delivery-copy small{font-size:9px;letter-spacing:1.1px;color:#8fa8c8;font-weight:800}.delivery-copy strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.location-change{background:#102b4c;color:#8fc4ff;border:1px solid #24446d;padding:7px 11px;font-size:12px}
+.home-category-strip{margin:13px 0 17px;padding:12px 0 10px;border-top:1px solid #1d2c43;border-bottom:1px solid #1d2c43}
+.home-category-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:#eaf3ff;margin:0 2px 10px}
+.home-category-heading span{font-size:22px;color:#8fc4ff}
+.home-category-chips{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:1px 1px 5px;scrollbar-width:none}
+.home-category-chips::-webkit-scrollbar{display:none}
+.home-category-chips button{flex:0 0 auto;min-width:70px;background:#131f31;border:1px solid #2b405d;color:#cbdcf2;border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
+.home-category-chips button.active{background:#087cff;border-color:#087cff;color:white}
+@media(max-width:650px){.delivery-location{margin:10px 0 0;padding:9px 11px}.home-category-strip{margin:11px 0 14px}.home-category-chips button{padding:8px 12px}}
 /* App-style bottom navigation */
 .tab-screen{display:none!important}.tab-screen.active{display:block!important}
 .category-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin:16px 0 28px}
@@ -531,7 +542,9 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
   </div>
 </section>
 <section id="homePanel" class="tab-screen active">
+<div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
 
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
@@ -648,7 +661,7 @@ const firebaseConfig = {
     $("wholesaleBtn").classList.toggle("active",store==="wholesale");$("retailBtn").classList.toggle("active",store==="retail");
     $("catalogTitle").textContent=store==="wholesale"?"Wholesale Products":"Retail Products";
     $("cartStoreName").textContent=store==="wholesale"?"Wholesale":"Retail";
-    $("topSearch").value="";activeCategoryFilter="";renderProducts();renderCart();
+    $("topSearch").value="";activeCategoryFilter="";renderHomeCategoryChips();renderProducts();renderCart();
   }
   ($("wholesaleBtn")||{}).onclick=()=>setStore("wholesale");($("retailBtn")||{}).onclick=()=>setStore("retail");
   function switchTab(tab,options={}){
@@ -686,6 +699,16 @@ const firebaseConfig = {
     const values=[...STORE_CATEGORIES];if(selected&&!values.includes(selected))values.push(selected);
     $("pCategory").innerHTML='<option value="">कैटेगरी चुनें *</option>'+values.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");$("pCategory").value=selected||"";
   }
+  function renderHomeCategoryChips(){
+    const visibleCategories=STORE_CATEGORIES.filter(name=>name!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(name));
+    const names=["सभी",...visibleCategories];
+    $("homeCategoryChips").innerHTML=names.map((name,i)=>'<button type="button" data-home-category="'+(i===0?"":safe(name))+'" class="'+((i===0&&!activeCategoryFilter)||(i>0&&activeCategoryFilter===name)?"active":"")+'">'+safe(name)+'</button>').join("");
+    $("homeCategoryChips").querySelectorAll("[data-home-category]").forEach(button=>button.onclick=()=>{
+      activeCategoryFilter=button.dataset.homeCategory||"";
+      renderHomeCategoryChips();renderProducts();
+      $("products").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  }
   function renderCategoryTiles(){
     const visibleProducts=products.filter(p=>visibleIn(p,currentStore));
     const visibleCategories=STORE_CATEGORIES.filter(name=>name!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(name));
@@ -696,6 +719,10 @@ const firebaseConfig = {
     $("categoryTiles").innerHTML=tiles.map((c,i)=>`<button type="button" class="category-tile" data-category-pick="${i===0?"":safe(c.name)}"><span class="category-tile-icon">${c.icon}</span><b>${safe(c.name)}</b><small>${c.count} प्रोडक्ट</small></button>`).join("");
     $("categoryTiles").querySelectorAll("[data-category-pick]").forEach(b=>b.onclick=()=>{activeCategoryFilter=b.dataset.categoryPick;switchTab("home");renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});
   }
+  const deliveryLocationText=$("deliveryLocationText");
+  function loadDeliveryLocation(){try{const saved=localStorage.getItem("akashDeliveryLocation");if(saved&&deliveryLocationText)deliveryLocationText.textContent=saved;}catch(e){}}
+  $("changeDeliveryLocation").onclick=()=>{const current=deliveryLocationText.textContent==="Select your location"?"":deliveryLocationText.textContent;const value=prompt("Enter your delivery area, city or PIN code:",current);if(value===null)return;const clean=value.trim();if(!clean)return alert("Please enter a delivery location.");deliveryLocationText.textContent=clean;try{localStorage.setItem("akashDeliveryLocation",clean);}catch(e){}};
+  loadDeliveryLocation();
   let wishlistIds=[];let compareIds=[];
   try{wishlistIds=JSON.parse(localStorage.getItem("akashWishlistV1")||"[]");if(!Array.isArray(wishlistIds))wishlistIds=[];}catch(e){wishlistIds=[];}
   function toggleWishlist(id){wishlistIds=wishlistIds.includes(id)?wishlistIds.filter(x=>x!==id):[...wishlistIds,id];try{localStorage.setItem("akashWishlistV1",JSON.stringify(wishlistIds));}catch(e){}renderProducts();renderWishlist();if(selectedDetailProductId===id)$("detailWishlist").textContent=wishlistIds.includes(id)?"♥ Saved":"♡ Wishlist";}
@@ -1236,7 +1263,7 @@ Notes: ${$("buyerNote").value.trim()}`;
   }
   let productSnapshotReceived=false;
   const productLoadFallback=setTimeout(()=>{if(!productSnapshotReceived){$("products").innerHTML="<p>Products are taking too long to load. Please check your internet connection and Firebase Firestore access.</p>";}},12000);
-  onSnapshot(collection(db,"products"),snap=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);try{products=snap.docs.map(d=>({id:d.id,...d.data()}));products.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));renderProducts();renderCart();renderWishlist();renderCompare();if($("categoryPanel")&&$("categoryPanel").classList.contains("active"))renderCategoryTiles();if(isAdmin){populateProductCategories($("pCategory")?.value||"");renderAdmin();}}catch(err){console.error("Product snapshot received but UI rendering failed:",err);$("products").innerHTML="<p>Products loaded, but the page could not display them ("+safe(err.message||"display error")+"). Please send this message to support.</p>";}},err=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);$("products").innerHTML="<p>Products could not load ("+safe(err.code||err.message||"Firestore error")+"). Please check Firebase Firestore Rules and internet connection.</p>";console.error("Products listener failed:",err)});
+  onSnapshot(collection(db,"products"),snap=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);try{products=snap.docs.map(d=>({id:d.id,...d.data()}));products.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));renderHomeCategoryChips();renderProducts();renderCart();renderWishlist();renderCompare();if($("categoryPanel")&&$("categoryPanel").classList.contains("active"))renderCategoryTiles();if(isAdmin){populateProductCategories($("pCategory")?.value||"");renderAdmin();}}catch(err){console.error("Product snapshot received but UI rendering failed:",err);$("products").innerHTML="<p>Products loaded, but the page could not display them ("+safe(err.message||"display error")+"). Please send this message to support.</p>";}},err=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);$("products").innerHTML="<p>Products could not load ("+safe(err.code||err.message||"Firestore error")+"). Please check Firebase Firestore Rules and internet connection.</p>";console.error("Products listener failed:",err)});
 </script>
 
 <script>
