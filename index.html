@@ -495,6 +495,26 @@ footer{border-top:1px solid #263b58}
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
 
+<script>
+(function(){
+  var box=function(message){
+    var target=document.getElementById("products");
+    if(!target) return;
+    target.innerHTML='<p style="padding:14px;border:1px solid #d97706;border-radius:12px;color:#fbbf24;background:#451a03">Store loading diagnostic: '+String(message||"Unknown startup error").replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</p>';
+  };
+  window.addEventListener("error",function(e){
+    if(e&&e.message) box("JavaScript: "+e.message);
+    else if(e&&e.target&&e.target.tagName==="SCRIPT") box("A required JavaScript module could not load. Check connection/content blocker.");
+  },true);
+  window.addEventListener("unhandledrejection",function(e){
+    var r=e&&e.reason; box("Startup promise: "+(r&&(r.code||r.message)||"request failed"));
+  });
+  window.setTimeout(function(){
+    var target=document.getElementById("products");
+    if(target&&/Loading products/i.test(target.textContent)) box("Store script did not finish starting. Please send this screen.");
+  },8000);
+})();
+</script>
 <script type="module">
 const firebaseConfig = {
     apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
