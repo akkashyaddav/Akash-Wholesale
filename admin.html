@@ -484,7 +484,27 @@ Notes: ${$("buyerNote").value.trim()}`;
     try{recognition.start();}catch(err){$("voiceSearchBtn").classList.remove("listening");$("voiceSearchStatus").textContent="Voice Search शुरू नहीं हो पाई। दोबारा कोशिश करें।";}
   };
   
-  $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="";try{await signInWithEmailAndPassword(auth,$("adminEmail").value,$("adminPassword").value)}catch(err){$("loginError").textContent="Login failed: "+err.message}};
+  $("loginForm").onsubmit=async e=>{
+    e.preventDefault();
+    const button=$("loginForm").querySelector('button[type="submit"]');
+    $("loginError").textContent="";
+    const email=$("adminEmail").value.trim().toLowerCase();
+    if(!email||!$("adminPassword").value){$("loginError").textContent="Enter the Owner email and password.";return;}
+    button.disabled=true;button.textContent="Checking access...";
+    try{
+      const credential=await signInWithEmailAndPassword(auth,email,$("adminPassword").value);
+      const signedInEmail=String(credential.user.email||"").trim().toLowerCase();
+      if(signedInEmail!=="akkashyaddav@gmail.com"){
+        await signOut(auth);
+        $("loginError").textContent="This account is not authorized for Owner Access.";
+        return;
+      }
+      $("loginError").textContent="";
+    }catch(err){
+      const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"Owner account was not found in Firebase Authentication.","auth/wrong-password":"Password is incorrect.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/network-request-failed":"Network error. Check your internet connection.","auth/operation-not-allowed":"Enable Email/Password sign-in in Firebase Authentication."};
+      $("loginError").textContent=messages[err.code]||("Login failed: "+(err.code||err.message));
+    }finally{button.disabled=false;button.textContent="Login";}
+  };
   $("logout").onclick=()=>signOut(auth);
   function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
   async function recordCustomerSignIn(user, isNewAccount=false){
@@ -613,7 +633,7 @@ Notes: ${$("buyerNote").value.trim()}`;
   $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
   onAuthStateChanged(auth,user=>{
     currentUser=user;
-    isAdmin=!!user&&user.email==="akkashyaddav@gmail.com";
+    isAdmin=!!user&&String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com";
     $("adminPanel").classList.toggle("hidden",!isAdmin);
     if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
     $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
