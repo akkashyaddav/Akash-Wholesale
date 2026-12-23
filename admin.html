@@ -1,766 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05070b"><title>Akash Wholesale — Admin Panel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070b">
+<title>Owner Access — Akash Wholesale</title>
 <style>
-:root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
-header{background:linear-gradient(110deg,#0b2238,#173d59);color:#fff;padding:15px 18px 13px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #102a4320}
-.head,main{max-width:1180px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.head h1{font-size:22px;margin:0;letter-spacing:-.4px}.tag{font-size:12px;color:#d9e7f3;margin-top:4px}.top-search{max-width:760px;margin:14px auto 0;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dbe5ec;border-radius:12px;padding:5px 6px 5px 13px;box-shadow:0 4px 14px #06182726}.top-search .search-icon{font-size:25px;line-height:1;color:#6b7d8c}.top-search input{border:0;outline:0;box-shadow:none;min-height:42px;padding:8px 5px;flex:1;min-width:0;color:#172b3a;background:transparent}.top-search input:focus{outline:0;border:0}.top-search button{background:#087e5b;color:#fff;padding:10px 20px;border-radius:9px;white-space:nowrap}
-main{padding:0 18px}.hero{margin:22px 0 25px;padding:32px 36px;border-radius:22px;background:linear-gradient(115deg,#102a43,#1d5264);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:220px}
-.hero-copy{max-width:700px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#9fe2c9}.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.13;margin:12px 0}.hero h2 span{color:#9fe2c9}.hero p{color:#d6e2eb;margin:0 0 15px}.hero-mark{width:150px;height:150px;border:1px solid #ffffff40;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:30px;font-weight:800;color:#d7eee6}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.06)}button:active{transform:scale(.98)}
-.primary{background:var(--green);color:#fff}.light{background:#fff;color:var(--navy)}.admin-link{background:#eaf1f6;color:#24445c;border:1px solid #d9e4ec}.danger{background:#fee2e2;color:#991b1b}
-.store-switch{display:flex;gap:10px;margin:18px 0}.store-btn{flex:1;padding:14px;border:1px solid #d6e0e9;background:#fff;color:#284256;font-size:15px}.store-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 15px #102a4320}
-.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px}.sectiontitle h2{margin:3px 0 0;font-size:25px}.eyebrow.dark{color:#07805e}
-.tools{display:flex;gap:10px;flex-wrap:wrap;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
-input,select,textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid #d8e0e9;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid #b8dfd2;border-color:var(--green)}.tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:150px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:17px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #17203308;overflow:hidden}.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203314}
-.card img{width:100%;height:165px;object-fit:cover;background:#f0f4f6}.cardbody{padding:14px}.name{font-size:15px;font-weight:700;min-height:42px}.price{font-size:18px;color:var(--green);font-weight:800;margin:7px 0}.muted{color:var(--muted);font-size:13px}.qtyrow{display:flex;gap:7px;align-items:center;margin-top:10px}.qtyrow input{width:65px;padding:8px}.qtyrow button{flex:1;font-size:12px;padding:10px 7px}
-.panel{padding:21px;margin:24px 0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
-.cartitem{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.total{font-size:20px;font-weight:800;text-align:right;margin:14px 0;color:var(--green)}
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.admin-tab{background:#edf2f6;color:#29475d}.admin-tab.active{background:var(--navy);color:#fff}
-.adminrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}.stat-card{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px}.stat-card strong{display:block;font-size:24px;color:var(--navy)}.customer-table-wrap{overflow-x:auto}.customer-table{width:100%;border-collapse:collapse;font-size:13px}.customer-table th,.customer-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}.customer-table th{background:#f7fafc;color:#38536a}.price-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.address-choice{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.address-choice button{flex:1;min-width:180px;border:1px solid #d8e0e9;background:#fff;color:var(--navy)}.address-choice button.active{border-color:var(--green);background:#eaf7f1;color:#075c43}.location-status{font-size:13px;color:var(--muted);margin:7px 0}.payment-options{display:grid;gap:10px;margin:10px 0}.payment-option{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #33445a;border-radius:12px;background:#111a27;cursor:pointer}.payment-option:has(input:checked){border-color:#087cff;background:#102b4c;box-shadow:0 0 0 1px #087cff55}.payment-option input{width:18px;min-height:18px;accent-color:#087cff;flex:0 0 auto}.payment-option span{display:grid;gap:3px}.payment-option small{color:#a8b5c7;font-weight:400}.hint{background:#edf6ff;border:1px solid #d5e8fb;color:#234766;padding:12px;border-radius:11px;font-size:13px}
-.profile-group{background:#111a27;border:1px solid #33445f;border-radius:14px;padding:16px;margin:0 0 14px;color:#eaf3ff}.profile-group h3{margin:0 0 12px;font-size:16px;color:#69afff}.about-owner{margin-top:22px;background:#111a27;border-color:#33445f}.about-owner>p{margin:7px 0 16px}.social-area{border-top:1px solid #33445f;padding-top:14px}.social-area>b{display:block;margin-bottom:5px;color:#eaf3ff}.social-links{display:flex;flex-wrap:wrap;gap:9px}.social-links span{display:flex;flex-direction:column;gap:2px;background:#151d2b;border:1px solid #33445f;border-radius:10px;padding:10px 13px;font-weight:700;color:#eaf3ff}.social-links small{font-size:10px;color:#a8b5c7;font-weight:500}.social-link-whatsapp{display:flex;flex-direction:column;gap:2px;background:#151d2b;border:1px solid #33445f;border-radius:10px;padding:10px 13px;font-weight:700;color:#eaf3ff;text-decoration:none}.social-link-whatsapp small{font-size:10px;color:#a8b5c7;font-weight:500}.social-link-whatsapp:hover{border-color:#087cff}
-footer{text-align:center;background:var(--navy);color:#c7d5df;margin-top:35px;padding:25px;font-size:12px}
-@media(max-width:650px){header{padding:12px 13px}.top-search{margin-top:11px}.top-search button{padding:10px 13px}.top-search input{font-size:14px}main{padding:0 13px}.hero{margin:14px 0 20px;padding:24px 20px;min-height:0;border-radius:17px}.hero-mark{width:76px;height:76px;font-size:19px}.hero h2{font-size:26px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card img{height:122px}.cardbody{padding:11px}.name{font-size:13px}.price{font-size:16px}.qtyrow{gap:5px}.qtyrow input{width:51px;padding:7px}.qtyrow button{font-size:11px;padding:9px 5px}.sectiontitle h2{font-size:21px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.head h1{font-size:18px}.store-btn{font-size:13px;padding:12px 7px}.adminrow{grid-template-columns:minmax(0,1fr) auto auto}.price-fields{grid-template-columns:1fr}}
-
-.order-detail-panel{margin-top:18px;padding:18px;border:1px solid #2b4564;border-radius:15px;background:#0c1421}
-.order-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.order-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.order-detail-card{padding:14px;border:1px solid #2b3b50;border-radius:12px;background:#111b2a;min-width:0}
-.order-detail-card h4{margin:0 0 10px;color:#8fc4ff}
-.order-detail-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #2b3b50}
-.order-detail-item:last-child{border-bottom:0}
-.order-detail-item img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#1a2433}
-.order-detail-item b{display:block;overflow-wrap:anywhere}
-.order-detail-total{font-size:20px;font-weight:800;color:#69afff;text-align:right;margin-top:14px}
-.order-open-btn{padding:6px 9px;background:#102b4c;color:#9dccff;border:1px solid #24558a}
-@media(max-width:650px){.order-detail-grid{grid-template-columns:1fr}.order-detail-panel{padding:12px}.order-detail-item{grid-template-columns:64px minmax(0,1fr)}.order-detail-item img{width:64px;height:64px}}
-
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* Black + Blue theme */
-:root{--navy:#05080f;--green:#087cff;--ink:#f3f7ff;--muted:#a8b5c7;--line:#263448;--bg:#05070b}
-body{background:#05070b;color:#f3f7ff}
-header{background:#020409;color:#fff;box-shadow:0 4px 22px #000b;border-bottom:1px solid #1d2c43}
-.top-search{background:#171e2b;border:1px solid #33445f;box-shadow:0 4px 14px #0008}
-.top-search .search-icon{color:#7fb8ff}
-.top-search input{color:#fff;background:transparent}
-.top-search input::placeholder{color:#aab6c8}
-.top-search button,.primary{background:#087cff;color:#fff}
-.hero{background:linear-gradient(115deg,#030711 0%,#071a36 58%,#063d87 100%);border:1px solid #163c70;box-shadow:0 12px 30px #0007}
-.eyebrow{color:#70b5ff}.eyebrow.dark{color:#62aaff}
-.hero h2 span{color:#1687ff}.hero p{color:#c5d4e8}
-.hero-mark{border-color:#1687ff80;color:#58aaff;background:#087cff12}
-.light{background:#151d2b;color:#eaf3ff;border:1px solid #33445f}
-.admin-link{background:#111b2b;color:#8fc4ff;border:1px solid #24446d}
-.danger{background:#451b25;color:#ffc4cc;border:1px solid #76303d}
-.store-btn{border:1px solid #2a3a52;background:#111722;color:#dce8f8}
-.store-btn.active,.admin-tab.active{background:#087cff;color:#fff;border-color:#087cff;box-shadow:0 5px 18px #087cff35}
-.tools,.card,.panel{background:#10151f;border:1px solid #263448;box-shadow:0 6px 22px #0006}
-.card:hover{box-shadow:0 12px 28px #0009;border-color:#1768c4}
-.card img{background:#171f2c}
-.price,.total{color:#55a5ff}
-input,select,textarea{background:#0b111b;border:1px solid #33445a;color:#f3f7ff}
-input::placeholder,textarea::placeholder{color:#8d9bb0}
-input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#087cff}
-.admin-tab{background:#1a2433;color:#dce8f8}
-.adminrow{border-bottom:1px solid #263448}
-.stat-card{background:#151e2b;border:1px solid #2b3c55}
-.stat-card strong{color:#69afff}
-.customer-table th{background:#172233;color:#b8d8ff}
-.customer-table th,.customer-table td{border-bottom:1px solid #2b3b50}
-.address-choice button{border:1px solid #33445a;background:#111a27;color:#dce8f8}
-.address-choice button.active{border-color:#087cff;background:#102b4c;color:#a9d2ff}
-.hint{background:#10223a;border:1px solid #234a78;color:#c5ddff}
-footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
-@media(max-width:650px){.top-search{background:#171e2b}}
-
-
-/* App-style bottom navigation */
-.tab-screen{display:none!important}.tab-screen.active{display:block!important}
-.category-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin:16px 0 28px}
-.category-tile{min-height:132px;padding:14px 9px;background:#111c2b;border:1px solid #2b405d;border-radius:15px;color:#edf5ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
-.category-tile:active{background:#15365a}.category-tile-icon{font-size:28px;line-height:1.2}.category-tile b{font-size:13px}.category-tile small{font-size:11px;color:#9fb2ca;font-weight:500}
-@media(max-width:420px){.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-tile{min-height:118px;padding:10px 5px}.category-tile b{font-size:12px}}
-.mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#080d17;border-top:1px solid #263b59;box-shadow:0 -8px 24px #0009}
-body{padding-bottom:82px}.compare-pick{font-size:11px!important;padding:8px!important;background:#182a42!important;color:#a9d2ff!important}.feature-actions{display:flex;gap:6px;margin-top:7px}.feature-actions button{flex:1}.status-track{display:flex;gap:4px;margin:12px 0}.status-track span{flex:1;text-align:center;padding:7px 3px;border-radius:7px;background:#1a2433;color:#8798ad;font-size:10px}.status-track span.done{background:#103a63;color:#b9dcff}.wishlist-row{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid #263448}.wishlist-row img{width:48px;height:48px;object-fit:contain;border-radius:7px}.compare-table{width:100%;border-collapse:collapse}.compare-table th,.compare-table td{padding:9px;border-bottom:1px solid #263448;text-align:left;font-size:12px}.detail-section{overflow-wrap:anywhere}
-.mobile-bottom-nav button{background:transparent;color:#aebdd1;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;min-height:51px}
-.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff;outline:1px solid #087cff}
-.mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
-.mobile-bottom-nav .nav-cart{color:#72b8ff}
-.voice-search{background:#102b4c!important;color:#8fc4ff!important;padding:9px 11px!important;border:1px solid #24446d!important;font-size:17px;min-width:42px}
-.voice-search.listening{background:#087cff!important;color:#fff!important;box-shadow:0 0 0 3px #087cff44}
-.voice-search-status{max-width:760px;margin:3px auto 0;text-align:center;font-size:12px;color:#8fc4ff;min-height:0}
-.voice-search-status:empty{display:none}
-#orderPanel.hidden{display:none!important}
-
-.checkout-progress{display:flex;justify-content:center;align-items:center;gap:9px;margin:12px 0 18px}.checkout-progress span{display:block;width:9px;height:9px;padding:0;border-radius:50%;background:#526176;font-size:0;line-height:0;transition:all .2s}.checkout-progress span.active{width:23px;border-radius:99px;background:#087cff}.checkout-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:22px 0 8px}.checkout-nav #checkoutBack{justify-self:start}.checkout-nav #checkoutNext{justify-self:center;min-width:150px}.checkout-step{padding:8px 0}.checkout-step h3{display:none}.product-actions button{flex:1}.product-actions{flex-wrap:wrap}.checkout-step .total{margin-top:16px}
- @media(max-width:650px){.checkout-progress span{width:8px;height:8px}.checkout-progress span.active{width:21px}.checkout-nav button{padding:10px 12px}.checkout-nav #checkoutNext{min-width:145px}}
- .profile-photo-editor{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}.profile-photo-editor img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#151d2b;border:2px solid #087cff}.profile-photo-editor label{display:inline-block;background:#151d2b;border:1px solid #33445f;color:#eaf3ff;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.profile-photo-editor input{max-width:100%;color:#a8b5c7}.profile-photo-editor input::file-selector-button{background:#151d2b;color:#eaf3ff;border:1px solid #33445f;border-radius:7px;padding:7px 10px;margin-right:8px}.product-detail-overlay{position:fixed;inset:0;background:#000c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.product-detail-overlay.hidden{display:none!important}.product-detail-box{width:min(100%,620px);max-height:92vh;overflow:auto;background:#101b2b;border:1px solid #33445f;border-radius:18px;padding:18px;color:#eaf3ff}.product-detail-box img{width:100%;max-height:320px;object-fit:contain;background:#0b1422;border-radius:12px;margin:12px 0}.product-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.product-detail-price{font-size:25px;font-weight:800;color:#72b8ff;margin:10px 0}.product-detail-actions{display:flex;gap:10px;margin-top:16px}.product-detail-actions button{flex:1}.card[data-product-open]{cursor:pointer}
-
-.product-detail-overlay{align-items:flex-start;overflow:auto;padding:12px}.product-detail-box{width:min(100%,900px);max-height:none;min-height:90vh;margin:10px auto;padding:18px;background:#0b111b}
-.product-detail-head{position:sticky;top:-18px;z-index:2;background:#0b111b;padding:8px 0;border-bottom:1px solid #263448}
-.product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:16px}
-.product-gallery-main{width:100%;height:340px;object-fit:contain;background:#111a27;border:1px solid #263448;border-radius:14px}
-.product-thumbs{display:flex;gap:8px;overflow:auto;margin-top:10px}.product-thumbs img{width:66px;height:66px;object-fit:cover;border:1px solid #33445f;border-radius:9px;cursor:pointer}
-.product-detail-price{font-size:28px}.detail-section{border-top:1px solid #263448;margin-top:20px;padding-top:16px}.detail-section h3{margin:0 0 12px;color:#8fc4ff}
-.delivery-check{display:flex;gap:8px;align-items:center}.delivery-check input{max-width:180px}.review-form{display:grid;gap:10px}.review-form textarea{min-height:90px}.review-photo{display:block}.review-photo img{width:100%;max-width:110px;height:90px;object-fit:cover;border-radius:9px;display:none;margin-top:8px}
-.review-item{padding:13px 0;border-bottom:1px solid #263448}.review-item:last-child{border-bottom:0}.review-stars{color:#ffbf3f;letter-spacing:2px}.review-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.review-photos img{width:90px;height:90px;object-fit:cover;border-radius:9px}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}.related-card{background:#111a27;border:1px solid #263448;border-radius:12px;padding:9px;cursor:pointer}.related-card img{width:100%;height:105px;object-fit:contain;border-radius:8px}.related-card b{display:block;font-size:13px;margin-top:6px}
-@media(max-width:650px){.product-detail-overlay{padding:0}.product-detail-box{width:100%;margin:0;border-radius:0;padding:14px;min-height:100vh}.product-layout{grid-template-columns:1fr;gap:8px}.product-gallery-main{height:260px}.product-detail-head{top:-14px}.delivery-check{align-items:stretch;flex-wrap:wrap}.delivery-check input{max-width:none;flex:1}}
-
-/* Standalone admin website: customer storefront UI is hidden */
-body.admin-standalone{padding-bottom:20px}
-body.admin-standalone>header,body.admin-standalone>.mobile-bottom-nav{display:none!important}
-body.admin-standalone main>section:not(#profilePanel):not(#loginPanel):not(#adminPanel){display:none!important}
-body.admin-standalone #profilePanel{display:block!important;max-width:1180px;margin:24px auto;padding:18px}
-body.admin-standalone #profilePanel>.sectiontitle,
-body.admin-standalone #profilePanel>.profile-group{display:none!important}
-body.admin-standalone #loginPanel{display:block!important;margin:0 0 18px}
-body.admin-standalone #adminPanel{margin:0}
-body.admin-standalone #customerAuthPanel,
-body.admin-standalone #customerProfileEditor{display:none!important}
-body.admin-standalone footer{display:none!important}
-body.admin-standalone #loginPanel.hidden{display:none!important}
-body.admin-standalone #adminPanel.hidden{display:none!important}
-
-/* Akash Wholesale Admin — original premium operations UI */
-:root{--aw-blue:#1685ff;--aw-bg:#070b12;--aw-surface:#101927;--aw-stroke:#293e5c}
-html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 50% -15%,#12345a 0%,#080e19 42%,#05070b 80%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#050a13ed;backdrop-filter:blur(16px);border-bottom:1px solid #29466d;box-shadow:0 8px 30px #0008}
-.head h1{font-weight:850;letter-spacing:-.7px}
-.hero{position:relative;overflow:hidden;border:1px solid #24518a;border-radius:24px;background:radial-gradient(circle at 90% 15%,#1267c655,transparent 30%),linear-gradient(120deg,#080e1a,#0b2445 62%,#073b7a);box-shadow:0 18px 45px #0006}
-.hero h2{font-weight:850;letter-spacing:-1px}
-.panel,.card{background:linear-gradient(155deg,#121d2d,#0c1420);border:1px solid #293e5c;border-radius:18px;box-shadow:0 12px 34px #0006}
-.sectiontitle h2{font-weight:820;letter-spacing:-.5px}
-.admin-tabs{padding:5px;border:1px solid #293e5c;border-radius:15px;background:#09111d}
-.admin-tab{border-radius:10px;padding:10px 14px}
-.admin-tab.active{background:linear-gradient(135deg,#087cff,#1765d7);box-shadow:0 6px 18px #087cff35}
-.stats-grid{gap:13px}
-.stat-card{border-radius:15px;background:linear-gradient(145deg,#17263a,#101927);border-color:#304968;padding:17px}
-.stat-card strong{font-size:28px;letter-spacing:-.8px;color:#75baff}
-.adminrow{padding:14px 3px;border-bottom-color:#293e5c}
-.adminrow:hover{background:#1685ff09}
-button{border-radius:11px;font-weight:750;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #62adff;outline-offset:2px}
-button.primary{background:linear-gradient(135deg,#087cff,#1765d7);box-shadow:0 5px 14px #087cff25}
-input,select,textarea{border-radius:11px;background:#0a121e;border-color:#30435e}
-input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#087cff;box-shadow:0 0 0 3px #087cff1c}
-.customer-table-wrap{border:1px solid #2b3f5c;border-radius:13px}
-.customer-table th{position:sticky;top:0;background:#17263a}
-.customer-table th,.customer-table td{border-bottom-color:#293e5c}
-.tools{background:#101927;border:1px solid #293e5c;border-radius:15px}
-footer{border-top:1px solid #263b58}
-@media(max-width:650px){.hero{border-radius:18px;padding:22px 17px}.panel{padding:15px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#05070b;color:#edf4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#12345a 0%,#080e19 48%,#05070b 82%)}
+.wrap{width:min(100%,440px)}.brand{text-align:center;margin-bottom:22px}.mark{width:58px;height:58px;margin:0 auto 12px;display:grid;place-items:center;border:1px solid #2874c5;border-radius:18px;background:#102b4c;color:#8fc4ff;font-weight:900;font-size:20px;box-shadow:0 10px 28px #087cff25}
+h1{font-size:24px;margin:0;letter-spacing:-.5px}.sub{color:#9aabc2;font-size:13px;margin:7px 0}
+.panel{padding:25px;border:1px solid #29415f;border-radius:20px;background:linear-gradient(155deg,#121d2d,#0b111b);box-shadow:0 20px 55px #0008}
+.kicker{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#70b5ff}h2{font-size:21px;margin:8px 0 5px}.desc{color:#a8b5c7;font-size:13px;margin:0 0 20px}
+label{display:block;font-size:12px;color:#c7d8ee;font-weight:700;margin:13px 0 7px}input{width:100%;min-height:48px;padding:12px 13px;border:1px solid #33445f;border-radius:11px;background:#080f1a;color:#fff;font:inherit;outline:none}input:focus{border-color:#087cff;box-shadow:0 0 0 3px #087cff22}
+button{width:100%;min-height:48px;margin-top:18px;border:0;border-radius:11px;background:linear-gradient(135deg,#087cff,#1765d7);color:white;font-size:14px;font-weight:800;cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+#status{min-height:20px;margin:13px 0 0;color:#a8cfff;font-size:12px;line-height:1.5}#status.error{color:#ff9da8}
+.back{display:block;text-align:center;margin-top:18px;color:#91a9c8;text-decoration:none;font-size:13px}.back:hover{color:#fff}
+.note{margin-top:18px;padding:11px 12px;border:1px solid #263b59;border-radius:11px;background:#0b1727;color:#9eb5d4;font-size:11px;line-height:1.55}
 </style>
 </head>
-<body class="admin-standalone">
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
-<main>
-<section id="homePanel" class="tab-screen active">
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name">🎙️</button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><div class="eyebrow">✓ Easy ordering &nbsp; ✓ Cash on Delivery</div></div><div class="hero-mark">AW</div></section>
-<div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
-<div class="sectiontitle"><div><span class="eyebrow dark">OUR CATALOGUE</span><h2 id="catalogTitle">Wholesale Products</h2></div></div>
-
-<div id="products" class="grid"><p>Loading products...</p></div><section id="comparePanel" class="panel hidden"><div class="sectiontitle"><h3>Compare Products</h3><button type="button" class="light" id="clearCompare">Clear</button></div><div id="compareContent"></div></section>
-<div id="productDetailOverlay" class="product-detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="productDetailName"><div class="product-detail-box">
-<div class="product-detail-head"><h2 id="productDetailName">Product Details</h2><button type="button" class="light" id="closeProductDetail">Close ✕</button></div>
-<div class="product-layout"><div><img id="productDetailImage" class="product-gallery-main" alt="Product image"><div id="productDetailThumbs" class="product-thumbs"></div></div>
-<div><div id="productDetailCategory" class="muted"></div><div class="product-detail-price" id="productDetailPrice"></div><div id="productDetailRating" class="muted">No ratings yet</div><p id="productDetailDescription"></p><div id="productDetailFeatures"></div><div class="product-detail-actions"><button type="button" class="primary" id="detailBuyNow">Buy Now</button><button type="button" class="light" id="detailAddCart">Add to Cart</button><button type="button" class="light" id="detailWishlist">♡ Wishlist</button><button type="button" class="light" id="detailCompare">⇄ Compare</button></div><div class="detail-section"><h3>Price Drop Alert</h3><p class="muted">Set your target price. Your request will be saved; automatic WhatsApp/email alerts need a Firebase notification backend.</p><div class="delivery-check"><input id="priceAlertTarget" type="number" min="0" step="0.01" placeholder="Notify me below ₹"><button type="button" class="light" id="savePriceAlert">Save Alert</button></div><p id="priceAlertStatus" class="muted" role="status"></p></div></div></div>
-<section class="detail-section"><h3>Delivery Information</h3><p class="muted">Enter your 6-digit PIN code. Complete house/shop and street address at checkout. Final delivery confirmation will be shared when your order is placed.</p><div class="delivery-check"><input id="detailPinCode" inputmode="numeric" maxlength="6" placeholder="Enter PIN code"><button type="button" class="light" id="checkDetailPin">Use PIN at checkout</button></div><p id="detailDeliveryStatus" class="muted" role="status"></p></section>
-<section class="detail-section"><h3>Product Details</h3><div id="productDetailFullInfo"></div></section>
-<section class="detail-section"><h3>Ratings & Customer Reviews</h3><div id="reviewSummary" class="muted">Loading reviews...</div><div id="productReviews"></div></section>
-<section class="detail-section"><h3>Write a Review</h3><div id="reviewLoginNote" class="muted">Sign in with your customer account to add a review.</div><form id="productReviewForm" class="review-form"><label>Rating</label><select id="reviewRating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★☆ Very good</option><option value="3">★★★☆☆ Good</option><option value="2">★★☆☆☆ Fair</option><option value="1">★☆☆☆☆ Poor</option></select><textarea id="reviewText" maxlength="1000" placeholder="Share your experience with this product..." required></textarea><label class="review-photo">Add a product photo (optional)<input id="reviewPhoto" type="file" accept="image/*"><img id="reviewPhotoPreview" alt="Review photo preview"></label><button type="submit" class="primary" id="submitProductReview">Submit Review</button><p id="reviewStatus" class="muted" role="status"></p></form></section>
-<section class="detail-section"><h3>Related Products</h3><div id="relatedProducts" class="related-grid"></div></section>
-</div></div>
-<footer>© <span id="year"></span> Akash Wholesale</footer>
-</section>
-<section id="profilePanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">YOUR ACCOUNT</span><h2>My Profile</h2></div><button type="button" class="light" id="closeProfile">Close</button></div><div class="profile-group"><h3>Account Overview</h3><div class="hint"><b>Account Details</b><p id="profileIdentity" class="muted" style="margin:7px 0 0">Sign in to view your account details.</p></div></div><div class="profile-group" id="customerProfileEditor"><h3>Profile Photo</h3><div class="profile-photo-editor"><img id="customerProfilePhotoPreview" alt="Profile photo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><label for="customerProfilePhoto">Choose Profile Photo</label><input id="customerProfilePhoto" type="file" accept="image/*"></div><button type="button" class="primary" id="saveCustomerProfile">Save Profile Photo</button><p id="customerProfileStatus" class="muted" role="status">Sign in to save your profile photo.</p></div><div class="profile-group"><h3>Quick Access</h3><div class="tools"><button type="button" class="light" id="profileOrders">My Orders</button><button type="button" class="light" id="profileWishlist">♡ Wishlist</button><button type="button" class="light" id="profileSupport">WhatsApp Support</button></div></div><div class="profile-group"><h3>My Wishlist</h3><div id="wishlistItems" class="related-grid">Sign in or save products to build your wishlist.</div></div><div class="profile-group"><h3>Invite Friends</h3><p class="muted">Share your referral link with friends. Referral attribution is saved when a new customer registers; reward points are not automatically issued.</p><input id="referralLink" readonly><button type="button" class="primary" id="copyReferralLink">Copy Invite Link</button><p id="referralStatus" class="muted" role="status"></p></div><div class="profile-group"><h3>Customer Account</h3>
-<section id="customerAuthPanel" class="panel">
-<h2>Customer Login</h2>
-<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
-<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p><button type="button" class="light" id="customerLogout">Sign Out</button></div>
-<div id="customerSignIn"><div class="formgrid">
-<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
-<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters) *"><input id="referralCodeInput" placeholder="Referral code (optional)" value="">
-<button type="button" class="primary" id="customerLogin">Sign In</button>
-<button type="button" class="light" id="customerRegister">Create Account</button>
-</div><p id="customerAuthMessage" class="muted" role="status"></p></div>
-</section>
-
-</div>
-<section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
-<section id="adminPanel" class="panel hidden">
-<div class="sectiontitle"><h2>Admin Dashboard</h2><button class="danger" id="logout">Logout</button></div><p id="adminStatus" class="muted"></p>
-<div class="admin-tabs"><button class="admin-tab active" data-admin-view="products">Products</button><button class="admin-tab" data-admin-view="customers">Customers</button><button class="admin-tab" data-admin-view="orders">Orders</button><button class="admin-tab" data-admin-view="dashboard">Overview</button><button class="admin-tab" data-admin-view="stock">Stock</button><button class="admin-tab" data-admin-view="coupons">Coupons & Offers</button></div>
-<div class="hint">Choose where each product should appear. You can publish it in Wholesale, Retail, or both stores and set separate prices for each.</div><div id="dashboardManagementView" class="hidden"><h3>Store Overview</h3><div class="stats-grid"><div class="stat-card"><span class="muted">Total Products</span><strong id="dashProducts">0</strong></div><div class="stat-card"><span class="muted">Total Orders</span><strong id="dashOrders">0</strong></div><div class="stat-card"><span class="muted">Pending Orders</span><strong id="dashPending">0</strong></div><div class="stat-card"><span class="muted">Order Value</span><strong id="dashRevenue">₹0</strong></div><div class="stat-card"><span class="muted">Low Stock Items</span><strong id="dashLowStock">0</strong></div></div><h4>Best-selling Products</h4><div id="bestSellerRows" class="hint">Refresh overview to see top sellers.</div><button type="button" class="primary" id="refreshDashboard">Refresh Overview</button><p id="dashboardStatus" class="muted">Overview loads from saved store records.</p></div><div id="stockManagementView" class="hidden"><h3>Stock Management</h3><p class="muted">Set stock quantity while adding or editing products. Low stock means 5 or fewer units.</p><div id="stockRows"></div></div><div id="couponManagementView" class="hidden"><h3>Coupons & Offers</h3><form id="couponForm" class="formgrid"><input id="couponCode" placeholder="Coupon Code *" required><input id="couponDiscount" type="number" min="1" max="100" placeholder="Discount (%) *" required><input id="couponLimit" type="number" min="1" placeholder="Usage limit (optional)"><button type="submit" class="primary">Create Coupon</button></form><p id="couponStatus" class="muted">Create and manage coupon codes here.</p><div id="couponRows"></div></div>
-<div id="productManagementView"><div class="admin-tabs"><button type="button" class="admin-tab active" data-product-store="wholesale">Wholesale Management</button><button type="button" class="admin-tab" data-product-store="retail">Retail Management</button></div><h3 id="adminHeading">Wholesale Management</h3>
-<h3>Add or Update Product</h3>
-<form id="productForm" class="formgrid">
-<input id="pName" placeholder="Product Name *" required><select id="pCategory" required aria-label="Select product category"><option value="">कैटेगरी चुनें *</option></select>
-<input id="pUnit" placeholder="Unit (e.g. 1 pack, 1 bag)"><input id="pStock" type="number" min="0" step="1" placeholder="Stock quantity (optional)"><select id="pVisibility"><option value="both">Show in Both Stores</option><option value="wholesale">Wholesale Only</option><option value="retail">Retail Only</option></select>
-<div class="price-fields full"><input id="pWholesalePrice" type="number" min="0" step="0.01" placeholder="Wholesale Price (₹)"><input id="pRetailPrice" type="number" min="0" step="0.01" placeholder="Retail Price (₹)"></div>
-<input id="pBrand" placeholder="Brand / Manufacturer"><div class="price-fields full"><input id="pBulkMinQty" type="number" min="2" step="1" placeholder="Bulk price starts at quantity (e.g. 10)"><input id="pWholesaleBulkPrice" type="number" min="0" step="0.01" placeholder="Wholesale bulk price (₹)"><input id="pRetailBulkPrice" type="number" min="0" step="0.01" placeholder="Retail bulk price (₹)"></div><textarea id="pDescription" class="full" rows="3" placeholder="Product description"></textarea><textarea id="pSpecifications" class="full" rows="2" placeholder="Specifications / details"></textarea><textarea id="pFeatures" class="full" rows="2" placeholder="Features (separate with commas)"></textarea>
-<label class="full" for="pImageFile">Product Photos (select up to 3 images)<input id="pImageFile" type="file" accept="image/*" multiple style="margin-top:7px"></label><p class="muted full" id="imageUploadStatus">एक साथ 1 से 3 फोटो चुनें। पहली फोटो मुख्य होगी और बाकी फोटो प्रोडक्ट गैलरी में दिखेंगी।</p>
-<button class="primary" type="submit">Save Product</button><button type="button" id="cancelEdit">Clear Form</button>
-</form>
-<h3>Manage Products</h3><div id="adminProducts"></div></div>
-<div id="ordersManagementView" class="hidden"><h3>Customer Orders & Delivery Locations</h3><p class="muted">Orders saved from checkout, including delivery address and available map coordinates.</p><button type="button" class="primary" id="refreshOrders">Refresh Orders</button><p id="ordersLoadStatus" class="muted">Open Orders to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Order</th><th>Customer</th><th>Mobile</th><th>Delivery Address</th><th>Location</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="orderRows"><tr><td colspan="8">No order records loaded.</td></tr></tbody></table></div><section id="orderDetailPanel" class="order-detail-panel hidden" aria-live="polite"><div class="order-detail-head"><h3 id="orderDetailTitle">Order Details</h3><button type="button" class="light" id="closeOrderDetails">Back to Orders</button></div><div id="orderDetailContent"></div></section></div><div id="customerManagementView" class="hidden"><h3>Customer Accounts & Sign-ins</h3><p class="muted">Registered customer email addresses, account creation dates and recorded sign-in activity. Passwords are never displayed.</p><div class="stats-grid"><div class="stat-card"><span class="muted">Registered Customers</span><strong id="customerTotal">0</strong></div><div class="stat-card"><span class="muted">Recorded Sign-ins</span><strong id="customerSignInTotal">0</strong></div><div class="stat-card"><span class="muted">New Today</span><strong id="customerToday">0</strong></div></div><div class="tools"><input id="customerSearch" type="search" placeholder="Search by customer email..."><button type="button" class="primary" id="refreshCustomers">Refresh Customer List</button></div><p id="customerLoadStatus" class="muted" role="status">Open Customers to load records.</p><div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Email</th><th>Registered</th><th>Last Sign-in</th><th>Sign-in Count</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">No customer records loaded.</td></tr></tbody></table></div></div>
-</section>
-<div class="profile-group about-owner"><span class="eyebrow dark">ABOUT</span><h3>About Akash Yadav</h3><p class="muted">Welcome! Thanks for visiting my profile.</p><div class="social-area"><b>Connect with me</b><p class="muted">Follow or contact me on social media.</p><div class="social-links"><a href="https://www.instagram.com/akkashyaddav?gwpx=d3FxMnNnMzc1NGVy" target="_blank" rel="noopener" class="social-link-whatsapp">◎ Instagram <small>Follow me</small></a><a href="https://www.facebook.com/share/1HHWNAwEJf/" target="_blank" rel="noopener" class="social-link-whatsapp">f Facebook <small>Visit my profile</small></a><span>𝕏 X <small>Link coming soon</small></span><a href="https://wa.me/918765638427" target="_blank" rel="noopener" class="social-link-whatsapp">☏ WhatsApp <small>Message me</small></a></div></div></div>
-</section>
-<section id="categoryPanel" class="panel tab-screen"><div class="sectiontitle"><div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>सभी कैटेगरी</h2></div></div><p class="muted">अपनी जरूरत की कैटेगरी चुनें और उस कैटेगरी के सभी प्रोडक्ट देखें।</p><div id="categoryTiles" class="category-tiles"></div></section>
-<section id="myOrdersPanel" class="panel tab-screen"><div class="sectiontitle"><h2>My Orders</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
-<section id="orderPanel" class="panel tab-screen"><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Choose Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD"><span><b>1. Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="UPI"><span><b>2. UPI Payment</b><small>Pay online using Google Pay, PhonePe or Paytm.</small></span></label></div><p class="muted">Select either option, then tap Place Order on WhatsApp.</p></div></div><section class="panel hidden" id="upiPaymentPanel" style="margin:18px 0;background:#f3f6fb;border:1px solid #dce4ee;color:#102a43;border-radius:18px;padding:14px">
-<h3 style="margin:0 0 8px;color:#102a43">Pay securely by UPI</h3>
-<p style="margin:0 0 12px;color:#64748b">Scan the PhonePe merchant QR using PhonePe, Google Pay, Paytm or BHIM.</p>
-<div style="max-width:430px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px #102a4318"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1500" role="img" aria-label="Akash Wholesale UPI payment QR"><rect width="1080" height="1500" fill="#f3f6fb"/><rect x="36" y="32" width="1008" height="278" rx="34" fill="#102a43"/><rect x="78" y="76" width="13" height="154" rx="7" fill="#f28b32"/><text x="125" y="130" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#fff">AKASH WHOLESALE</text><text x="125" y="205" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#d8e6f4">UPI PAYMENT</text><text x="125" y="260" font-family="Arial,sans-serif" font-size="25" fill="#c0d0df">Fast • Simple • Secure</text><rect x="55" y="340" width="970" height="948" rx="34" fill="#fff" stroke="#dce4ee" stroke-width="3"/><text x="540" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="37" font-weight="700" fill="#102a43">SCAN &amp; PAY</text><text x="540" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#64748b">Open any UPI app and scan this QR code</text><path d="M141 465h98v14h-98zM253 465h28v14h-28zM295 465h84v14h-84zM393 465h14v14h-14zM421 465h14v14h-14zM463 465h14v14h-14zM561 465h14v14h-14zM603 465h14v14h-14zM645 465h168v14h-168zM841 465h98v14h-98zM141 479h14v14h-14zM225 479h14v14h-14zM253 479h14v14h-14zM295 479h28v14h-28zM351 479h56v14h-56zM505 479h14v14h-14zM533 479h14v14h-14zM589 479h28v14h-28zM645 479h14v14h-14zM673 479h42v14h-42zM743 479h14v14h-14zM771 479h14v14h-14zM799 479h14v14h-14zM841 479h14v14h-14zM925 479h14v14h-14zM141 493h14v14h-14zM169 493h42v14h-42zM225 493h14v14h-14zM295 493h14v14h-14zM323 493h14v14h-14zM393 493h14v14h-14zM421 493h56v14h-56zM505 493h42v14h-42zM561 493h14v14h-14zM617 493h28v14h-28zM659 493h14v14h-14zM687 493h28v14h-28zM757 493h14v14h-14zM785 493h28v14h-28zM841 493h14v14h-14zM869 493h42v14h-42zM925 493h14v14h-14zM141 507h14v14h-14zM169 507h42v14h-42zM225 507h14v14h-14zM253 507h14v14h-14zM337 507h28v14h-28zM379 507h28v14h-28zM477 507h14v14h-14zM505 507h56v14h-56zM631 507h14v14h-14zM659 507h14v14h-14zM715 507h28v14h-28zM799 507h14v14h-14zM841 507h14v14h-14zM869 507h42v14h-42zM925 507h14v14h-14zM141 521h14v14h-14zM169 521h42v14h-42zM225 521h14v14h-14zM267 521h70v14h-70zM365 521h28v14h-28zM421 521h28v14h-28zM463 521h14v14h-14zM505 521h112v14h-112zM631 521h14v14h-14zM673 521h14v14h-14zM701 521h28v14h-28zM743 521h28v14h-28zM799 521h14v14h-14zM841 521h14v14h-14zM869 521h42v14h-42zM925 521h14v14h-14zM141 535h14v14h-14zM225 535h14v14h-14zM267 535h84v14h-84zM449 535h14v14h-14zM491 535h28v14h-28zM561 535h28v14h-28zM617 535h14v14h-14zM645 535h14v14h-14zM673 535h14v14h-14zM715 535h14v14h-14zM771 535h28v14h-28zM841 535h14v14h-14zM925 535h14v14h-14zM141 549h98v14h-98zM253 549h14v14h-14zM281 549h14v14h-14zM309 549h14v14h-14zM337 549h14v14h-14zM365 549h14v14h-14zM393 549h14v14h-14zM421 549h14v14h-14zM449 549h14v14h-14zM477 549h14v14h-14zM505 549h14v14h-14zM533 549h14v14h-14zM561 549h14v14h-14zM589 549h14v14h-14zM617 549h14v14h-14zM645 549h14v14h-14zM673 549h14v14h-14zM701 549h14v14h-14zM729 549h14v14h-14zM757 549h14v14h-14zM785 549h14v14h-14zM813 549h14v14h-14zM841 549h98v14h-98zM253 563h14v14h-14zM309 563h14v14h-14zM337 563h14v14h-14zM365 563h14v14h-14zM407 563h14v14h-14zM435 563h14v14h-14zM477 563h14v14h-14zM505 563h14v14h-14zM561 563h70v14h-70zM659 563h42v14h-42zM715 563h56v14h-56zM785 563h14v14h-14zM813 563h14v14h-14zM141 577h14v14h-14zM169 577h28v14h-28zM211 577h42v14h-42zM281 577h14v14h-14zM309 577h14v14h-14zM337 577h42v14h-42zM407 577h28v14h-28zM449 577h28v14h-28zM505 577h84v14h-84zM631 577h14v14h-14zM659 577h14v14h-14zM687 577h42v14h-42zM771 577h42v14h-42zM841 577h14v14h-14zM883 577h14v14h-14zM911 577h28v14h-28zM141 591h14v14h-14zM183 591h14v14h-14zM211 591h14v14h-14zM239 591h84v14h-84zM337 591h28v14h-28zM379 591h56v14h-56zM463 591h14v14h-14zM505 591h14v14h-14zM547 591h14v14h-14zM617 591h14v14h-14zM715 591h14v14h-14zM771 591h14v14h-14zM799 591h70v14h-70zM141 605h14v14h-14zM183 605h14v14h-14zM225 605h14v14h-14zM253 605h14v14h-14zM281 605h14v14h-14zM351 605h28v14h-28zM393 605h14v14h-14zM421 605h42v14h-42zM477 605h14v14h-14zM533 605h14v14h-14zM575 605h28v14h-28zM631 605h14v14h-14zM659 605h42v14h-42zM743 605h70v14h-70zM827 605h56v14h-56zM911 605h28v14h-28zM141 619h14v14h-14zM169 619h28v14h-28zM253 619h14v14h-14zM281 619h28v14h-28zM365 619h14v14h-14zM393 619h14v14h-14zM477 619h84v14h-84zM603 619h14v14h-14zM631 619h14v14h-14zM659 619h70v14h-70zM771 619h14v14h-14zM827 619h14v14h-14zM869 619h14v14h-14zM897 619h14v14h-14zM925 619h14v14h-14zM169 633h28v14h-28zM225 633h14v14h-14zM253 633h14v14h-14zM281 633h28v14h-28zM337 633h70v14h-70zM421 633h14v14h-14zM449 633h14v14h-14zM477 633h28v14h-28zM519 633h14v14h-14zM575 633h28v14h-28zM617 633h14v14h-14zM645 633h14v14h-14zM743 633h14v14h-14zM771 633h14v14h-14zM799 633h42v14h-42zM855 633h84v14h-84zM155 647h14v14h-14zM183 647h42v14h-42zM239 647h28v14h-28zM281 647h14v14h-14zM309 647h28v14h-28zM351 647h28v14h-28zM393 647h28v14h-28zM477 647h28v14h-28zM519 647h14v14h-14zM547 647h14v14h-14zM575 647h14v14h-14zM603 647h28v14h-28zM659 647h14v14h-14zM687 647h14v14h-14zM771 647h14v14h-14zM855 647h70v14h-70zM155 661h14v14h-14zM183 661h14v14h-14zM225 661h14v14h-14zM323 661h28v14h-28zM379 661h56v14h-56zM449 661h14v14h-14zM477 661h42v14h-42zM533 661h28v14h-28zM575 661h14v14h-14zM603 661h28v14h-28zM743 661h14v14h-14zM785 661h28v14h-28zM883 661h28v14h-28zM141 675h14v14h-14zM197 675h28v14h-28zM239 675h14v14h-14zM267 675h28v14h-28zM337 675h14v14h-14zM365 675h14v14h-14zM407 675h70v14h-70zM491 675h28v14h-28zM561 675h28v14h-28zM603 675h126v14h-126zM743 675h14v14h-14zM771 675h14v14h-14zM799 675h56v14h-56zM925 675h14v14h-14zM141 689h14v14h-14zM225 689h42v14h-42zM281 689h14v14h-14zM309 689h42v14h-42zM365 689h98v14h-98zM505 689h14v14h-14zM533 689h14v14h-14zM617 689h14v14h-14zM645 689h14v14h-14zM687 689h14v14h-14zM743 689h28v14h-28zM799 689h14v14h-14zM827 689h14v14h-14zM855 689h14v14h-14zM911 689h28v14h-28zM141 703h42v14h-42zM197 703h14v14h-14zM267 703h28v14h-28zM309 703h28v14h-28zM351 703h28v14h-28zM421 703h14v14h-14zM463 703h28v14h-28zM505 703h42v14h-42zM617 703h14v14h-14zM659 703h14v14h-14zM701 703h14v14h-14zM743 703h42v14h-42zM827 703h14v14h-14zM855 703h14v14h-14zM883 703h14v14h-14zM183 717h28v14h-28zM225 717h14v14h-14zM253 717h42v14h-42zM309 717h14v14h-14zM365 717h14v14h-14zM393 717h14v14h-14zM421 717h42v14h-42zM477 717h14v14h-14zM547 717h28v14h-28zM589 717h14v14h-14zM659 717h14v14h-14zM687 717h14v14h-14zM715 717h14v14h-14zM743 717h14v14h-14zM799 717h28v14h-28zM841 717h42v14h-42zM183 731h28v14h-28zM253 731h42v14h-42zM337 731h14v14h-14zM379 731h42v14h-42zM463 731h28v14h-28zM505 731h14v14h-14zM561 731h56v14h-56zM673 731h28v14h-28zM757 731h14v14h-14zM785 731h14v14h-14zM813 731h14v14h-14zM869 731h42v14h-42zM925 731h14v14h-14zM141 745h14v14h-14zM169 745h42v14h-42zM225 745h70v14h-70zM309 745h14v14h-14zM379 745h28v14h-28zM421 745h14v14h-14zM449 745h28v14h-28zM533 745h14v14h-14zM561 745h14v14h-14zM617 745h42v14h-42zM701 745h14v14h-14zM743 745h28v14h-28zM799 745h42v14h-42zM869 745h14v14h-14zM925 745h14v14h-14zM141 759h28v14h-28zM197 759h28v14h-28zM267 759h56v14h-56zM337 759h14v14h-14zM365 759h14v14h-14zM393 759h56v14h-56zM491 759h28v14h-28zM533 759h28v14h-28zM575 759h28v14h-28zM617 759h14v14h-14zM645 759h14v14h-14zM729 759h56v14h-56zM799 759h126v14h-126zM141 773h98v14h-98zM253 773h28v14h-28zM295 773h14v14h-14zM323 773h42v14h-42zM393 773h28v14h-28zM435 773h28v14h-28zM491 773h14v14h-14zM547 773h14v14h-14zM575 773h42v14h-42zM645 773h42v14h-42zM841 773h14v14h-14zM869 773h14v14h-14zM925 773h14v14h-14zM169 787h56v14h-56zM239 787h28v14h-28zM323 787h14v14h-14zM393 787h28v14h-28zM435 787h56v14h-56zM519 787h70v14h-70zM603 787h14v14h-14zM631 787h14v14h-14zM673 787h42v14h-42zM729 787h42v14h-42zM785 787h14v14h-14zM841 787h56v14h-56zM911 787h14v14h-14zM141 801h42v14h-42zM225 801h70v14h-70zM351 801h14v14h-14zM379 801h42v14h-42zM477 801h14v14h-14zM575 801h28v14h-28zM659 801h14v14h-14zM701 801h14v14h-14zM729 801h28v14h-28zM771 801h28v14h-28zM813 801h84v14h-84zM911 801h28v14h-28zM169 815h14v14h-14zM197 815h14v14h-14zM253 815h14v14h-14zM281 815h42v14h-42zM337 815h56v14h-56zM407 815h42v14h-42zM463 815h14v14h-14zM491 815h14v14h-14zM533 815h14v14h-14zM631 815h14v14h-14zM659 815h28v14h-28zM757 815h14v14h-14zM799 815h56v14h-56zM869 815h14v14h-14zM897 815h14v14h-14zM925 815h14v14h-14zM155 829h28v14h-28zM197 829h70v14h-70zM281 829h28v14h-28zM323 829h14v14h-14zM351 829h14v14h-14zM379 829h14v14h-14zM407 829h14v14h-14zM491 829h84v14h-84zM589 829h70v14h-70zM701 829h28v14h-28zM785 829h14v14h-14zM813 829h70v14h-70zM155 843h14v14h-14zM183 843h28v14h-28zM253 843h14v14h-14zM281 843h14v14h-14zM337 843h14v14h-14zM393 843h28v14h-28zM435 843h14v14h-14zM463 843h14v14h-14zM505 843h14v14h-14zM561 843h28v14h-28zM603 843h14v14h-14zM631 843h14v14h-14zM673 843h14v14h-14zM729 843h28v14h-28zM785 843h42v14h-42zM869 843h14v14h-14zM897 843h14v14h-14zM141 857h28v14h-28zM197 857h14v14h-14zM225 857h14v14h-14zM253 857h14v14h-14zM295 857h14v14h-14zM323 857h14v14h-14zM351 857h42v14h-42zM407 857h28v14h-28zM449 857h14v14h-14zM491 857h28v14h-28zM533 857h14v14h-14zM561 857h14v14h-14zM589 857h28v14h-28zM659 857h28v14h-28zM701 857h56v14h-56zM771 857h56v14h-56zM841 857h14v14h-14zM869 857h28v14h-28zM911 857h14v14h-14zM141 871h70v14h-70zM253 871h42v14h-42zM309 871h42v14h-42zM365 871h42v14h-42zM421 871h14v14h-14zM505 871h14v14h-14zM561 871h42v14h-42zM617 871h28v14h-28zM687 871h14v14h-14zM715 871h28v14h-28zM771 871h28v14h-28zM813 871h14v14h-14zM869 871h56v14h-56zM197 885h70v14h-70zM323 885h14v14h-14zM351 885h14v14h-14zM379 885h42v14h-42zM435 885h28v14h-28zM477 885h14v14h-14zM505 885h70v14h-70zM589 885h14v14h-14zM659 885h14v14h-14zM687 885h70v14h-70zM771 885h112v14h-112zM897 885h28v14h-28zM141 899h56v14h-56zM253 899h14v14h-14zM281 899h14v14h-14zM323 899h14v14h-14zM379 899h56v14h-56zM449 899h14v14h-14zM477 899h14v14h-14zM505 899h14v14h-14zM533 899h14v14h-14zM575 899h70v14h-70zM659 899h14v14h-14zM687 899h14v14h-14zM729 899h84v14h-84zM827 899h42v14h-42zM897 899h42v14h-42zM141 913h14v14h-14zM169 913h28v14h-28zM211 913h56v14h-56zM281 913h14v14h-14zM351 913h28v14h-28zM463 913h14v14h-14zM533 913h70v14h-70zM617 913h42v14h-42zM715 913h28v14h-28zM785 913h112v14h-112zM911 913h28v14h-28zM155 927h14v14h-14zM211 927h14v14h-14zM281 927h56v14h-56zM351 927h28v14h-28zM393 927h56v14h-56zM477 927h14v14h-14zM519 927h14v14h-14zM561 927h42v14h-42zM617 927h14v14h-14zM659 927h28v14h-28zM701 927h42v14h-42zM813 927h28v14h-28zM869 927h14v14h-14zM897 927h28v14h-28zM141 941h28v14h-28zM183 941h56v14h-56zM295 941h14v14h-14zM323 941h14v14h-14zM365 941h28v14h-28zM505 941h70v14h-70zM589 941h42v14h-42zM645 941h14v14h-14zM673 941h14v14h-14zM701 941h28v14h-28zM743 941h28v14h-28zM813 941h14v14h-14zM841 941h56v14h-56zM925 941h14v14h-14zM141 955h14v14h-14zM169 955h28v14h-28zM211 955h14v14h-14zM239 955h14v14h-14zM267 955h14v14h-14zM309 955h42v14h-42zM407 955h14v14h-14zM435 955h28v14h-28zM491 955h28v14h-28zM547 955h14v14h-14zM575 955h14v14h-14zM631 955h14v14h-14zM673 955h28v14h-28zM785 955h14v14h-14zM813 955h14v14h-14zM883 955h42v14h-42zM155 969h14v14h-14zM197 969h14v14h-14zM225 969h14v14h-14zM267 969h28v14h-28zM309 969h14v14h-14zM351 969h14v14h-14zM379 969h14v14h-14zM435 969h56v14h-56zM519 969h14v14h-14zM603 969h14v14h-14zM645 969h14v14h-14zM673 969h14v14h-14zM729 969h14v14h-14zM771 969h28v14h-28zM827 969h14v14h-14zM883 969h28v14h-28zM169 983h42v14h-42zM239 983h28v14h-28zM281 983h14v14h-14zM323 983h14v14h-14zM379 983h28v14h-28zM463 983h28v14h-28zM519 983h28v14h-28zM561 983h56v14h-56zM631 983h28v14h-28zM673 983h14v14h-14zM701 983h28v14h-28zM743 983h42v14h-42zM799 983h14v14h-14zM841 983h42v14h-42zM897 983h14v14h-14zM925 983h14v14h-14zM141 997h14v14h-14zM183 997h70v14h-70zM267 997h14v14h-14zM295 997h14v14h-14zM323 997h28v14h-28zM365 997h14v14h-14zM407 997h14v14h-14zM435 997h14v14h-14zM463 997h14v14h-14zM491 997h14v14h-14zM547 997h28v14h-28zM589 997h42v14h-42zM687 997h70v14h-70zM771 997h28v14h-28zM827 997h14v14h-14zM855 997h42v14h-42zM911 997h14v14h-14zM155 1011h28v14h-28zM197 1011h28v14h-28zM267 1011h140v14h-140zM421 1011h14v14h-14zM491 1011h28v14h-28zM533 1011h42v14h-42zM589 1011h42v14h-42zM645 1011h56v14h-56zM743 1011h14v14h-14zM785 1011h14v14h-14zM855 1011h56v14h-56zM925 1011h14v14h-14zM141 1025h42v14h-42zM197 1025h70v14h-70zM295 1025h28v14h-28zM407 1025h28v14h-28zM449 1025h14v14h-14zM519 1025h14v14h-14zM547 1025h28v14h-28zM589 1025h14v14h-14zM631 1025h28v14h-28zM687 1025h56v14h-56zM757 1025h14v14h-14zM799 1025h42v14h-42zM855 1025h14v14h-14zM925 1025h14v14h-14zM169 1039h42v14h-42zM253 1039h14v14h-14zM281 1039h28v14h-28zM365 1039h14v14h-14zM421 1039h14v14h-14zM449 1039h28v14h-28zM491 1039h28v14h-28zM547 1039h14v14h-14zM575 1039h14v14h-14zM603 1039h42v14h-42zM673 1039h14v14h-14zM743 1039h14v14h-14zM813 1039h14v14h-14zM841 1039h14v14h-14zM155 1053h14v14h-14zM197 1053h84v14h-84zM323 1053h14v14h-14zM351 1053h14v14h-14zM379 1053h14v14h-14zM407 1053h28v14h-28zM449 1053h14v14h-14zM505 1053h42v14h-42zM603 1053h14v14h-14zM701 1053h84v14h-84zM799 1053h42v14h-42zM897 1053h14v14h-14zM925 1053h14v14h-14zM141 1067h70v14h-70zM239 1067h42v14h-42zM309 1067h42v14h-42zM379 1067h56v14h-56zM449 1067h14v14h-14zM491 1067h14v14h-14zM519 1067h28v14h-28zM575 1067h56v14h-56zM673 1067h28v14h-28zM715 1067h14v14h-14zM771 1067h28v14h-28zM813 1067h28v14h-28zM869 1067h14v14h-14zM911 1067h28v14h-28zM155 1081h42v14h-42zM211 1081h42v14h-42zM295 1081h14v14h-14zM323 1081h14v14h-14zM365 1081h42v14h-42zM491 1081h56v14h-56zM575 1081h14v14h-14zM603 1081h42v14h-42zM701 1081h14v14h-14zM729 1081h14v14h-14zM785 1081h14v14h-14zM841 1081h28v14h-28zM897 1081h28v14h-28zM169 1095h42v14h-42zM281 1095h28v14h-28zM337 1095h14v14h-14zM407 1095h28v14h-28zM449 1095h14v14h-14zM477 1095h14v14h-14zM519 1095h14v14h-14zM547 1095h42v14h-42zM603 1095h14v14h-14zM631 1095h28v14h-28zM715 1095h70v14h-70zM813 1095h56v14h-56zM883 1095h14v14h-14zM141 1109h14v14h-14zM169 1109h14v14h-14zM211 1109h42v14h-42zM267 1109h56v14h-56zM351 1109h14v14h-14zM407 1109h28v14h-28zM463 1109h28v14h-28zM533 1109h28v14h-28zM589 1109h28v14h-28zM631 1109h84v14h-84zM743 1109h14v14h-14zM771 1109h14v14h-14zM799 1109h70v14h-70zM883 1109h14v14h-14zM925 1109h14v14h-14zM141 1123h70v14h-70zM239 1123h28v14h-28zM281 1123h14v14h-14zM323 1123h14v14h-14zM351 1123h28v14h-28zM393 1123h42v14h-42zM463 1123h28v14h-28zM533 1123h28v14h-28zM603 1123h14v14h-14zM659 1123h14v14h-14zM687 1123h28v14h-28zM771 1123h14v14h-14zM813 1123h28v14h-28zM911 1123h14v14h-14zM225 1137h14v14h-14zM253 1137h14v14h-14zM281 1137h28v14h-28zM323 1137h28v14h-28zM365 1137h42v14h-42zM421 1137h14v14h-14zM463 1137h112v14h-112zM589 1137h42v14h-42zM645 1137h42v14h-42zM729 1137h14v14h-14zM757 1137h14v14h-14zM813 1137h70v14h-70zM897 1137h42v14h-42zM253 1151h28v14h-28zM309 1151h28v14h-28zM435 1151h56v14h-56zM505 1151h14v14h-14zM561 1151h14v14h-14zM589 1151h56v14h-56zM659 1151h42v14h-42zM715 1151h28v14h-28zM757 1151h28v14h-28zM813 1151h14v14h-14zM869 1151h70v14h-70zM141 1165h98v14h-98zM253 1165h14v14h-14zM281 1165h14v14h-14zM337 1165h28v14h-28zM449 1165h14v14h-14zM505 1165h14v14h-14zM533 1165h14v14h-14zM561 1165h14v14h-14zM617 1165h14v14h-14zM687 1165h14v14h-14zM743 1165h28v14h-28zM813 1165h14v14h-14zM841 1165h14v14h-14zM869 1165h14v14h-14zM897 1165h14v14h-14zM925 1165h14v14h-14zM141 1179h14v14h-14zM225 1179h14v14h-14zM253 1179h28v14h-28zM351 1179h28v14h-28zM421 1179h56v14h-56zM505 1179h14v14h-14zM561 1179h28v14h-28zM617 1179h70v14h-70zM729 1179h28v14h-28zM771 1179h56v14h-56zM869 1179h42v14h-42zM141 1193h14v14h-14zM169 1193h42v14h-42zM225 1193h14v14h-14zM267 1193h14v14h-14zM295 1193h14v14h-14zM351 1193h14v14h-14zM407 1193h28v14h-28zM463 1193h14v14h-14zM505 1193h84v14h-84zM603 1193h14v14h-14zM631 1193h14v14h-14zM673 1193h56v14h-56zM771 1193h14v14h-14zM813 1193h70v14h-70zM911 1193h14v14h-14zM141 1207h14v14h-14zM169 1207h42v14h-42zM225 1207h14v14h-14zM253 1207h14v14h-14zM309 1207h28v14h-28zM351 1207h14v14h-14zM379 1207h14v14h-14zM407 1207h84v14h-84zM519 1207h28v14h-28zM561 1207h14v14h-14zM617 1207h28v14h-28zM659 1207h42v14h-42zM799 1207h14v14h-14zM827 1207h14v14h-14zM855 1207h42v14h-42zM911 1207h14v14h-14zM141 1221h14v14h-14zM169 1221h42v14h-42zM225 1221h14v14h-14zM253 1221h14v14h-14zM281 1221h70v14h-70zM365 1221h14v14h-14zM393 1221h28v14h-28zM533 1221h14v14h-14zM561 1221h56v14h-56zM645 1221h28v14h-28zM687 1221h28v14h-28zM729 1221h42v14h-42zM799 1221h14v14h-14zM827 1221h84v14h-84zM141 1235h14v14h-14zM225 1235h14v14h-14zM365 1235h14v14h-14zM407 1235h56v14h-56zM477 1235h14v14h-14zM519 1235h14v14h-14zM547 1235h56v14h-56zM617 1235h14v14h-14zM673 1235h14v14h-14zM701 1235h28v14h-28zM743 1235h42v14h-42zM827 1235h28v14h-28zM869 1235h14v14h-14zM897 1235h14v14h-14zM925 1235h14v14h-14zM141 1249h98v14h-98zM253 1249h28v14h-28zM309 1249h28v14h-28zM351 1249h14v14h-14zM379 1249h56v14h-56zM463 1249h14v14h-14zM505 1249h14v14h-14zM547 1249h14v14h-14zM575 1249h42v14h-42zM631 1249h14v14h-14zM659 1249h14v14h-14zM701 1249h14v14h-14zM729 1249h14v14h-14zM785 1249h14v14h-14zM813 1249h14v14h-14zM855 1249h14v14h-14zM883 1249h14v14h-14z" fill="#000" shape-rendering="crispEdges"/><rect x="82" y="1320" width="916" height="7" rx="4" fill="#f28b32"/><text x="540" y="1400" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#102a43">AKASH YADAV</text><text x="540" y="1450" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#64748b">PhonePe Merchant  |  Q457509831@ybl</text></svg></div>
-<div style="margin:12px 0;padding:12px;border-radius:12px;background:#fff;color:#334155;text-align:center"><b>Order Total: ₹<span id="upiPayAmount">0.00</span></b><p style="margin:5px 0 0;font-size:13px;color:#64748b">Enter this exact amount in your UPI app before paying.</p></div>
-<div id="upiScreenshotUpload" style="margin:12px 0;padding:14px;border:1px solid #33445f;border-radius:12px;background:#111a27;color:#eaf3ff"><label for="upiPaymentScreenshot" style="display:block;font-weight:700;margin-bottom:8px">Upload payment screenshot *</label><input id="upiPaymentScreenshot" type="file" accept="image/*"><p id="upiScreenshotStatus" style="margin:8px 0 0;color:#a8b5c7;font-size:13px">Payment करने के बाद screenshot चुनें। Screenshot upload होने के बाद ही WhatsApp बटन काम करेगा।</p></div>
-<p style="margin:10px 0 0;color:#64748b;font-size:13px">Your order will be saved as Pending Verification. We will check the payment in our account before processing the order.</p>
-</section>
-<p class="muted" id="orderSendHint">Review your order and continue to WhatsApp.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
-
+<body>
+<main class="wrap">
+  <div class="brand"><div class="mark">AW</div><h1>Akash Wholesale</h1><p class="sub">Secure store administration</p></div>
+  <section class="panel">
+    <span class="kicker">OWNER ONLY</span>
+    <h2>Owner Access</h2>
+    <p class="desc">Sign in with the authorized owner account to open your store dashboard.</p>
+    <form id="ownerLoginForm">
+      <label for="ownerEmail">Owner email</label>
+      <input id="ownerEmail" type="email" autocomplete="username" placeholder="Enter owner email" required>
+      <label for="ownerPassword">Password</label>
+      <input id="ownerPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      <button id="loginButton" type="submit">Login to Dashboard</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="note">This page is restricted to the authorized owner account. Customer accounts cannot access store management.</div>
+  </section>
+  <a class="back" href="./index.html">← Back to Store</a>
 </main>
-
-<nav class="mobile-bottom-nav" aria-label="Main navigation">
-  <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
-  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
-  <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
-</nav>
-
 <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const firebaseConfig = {
-    apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
-    authDomain: "akash-wholesale.firebaseapp.com",
-    projectId: "akash-wholesale",
-    storageBucket: "akash-wholesale.firebasestorage.app",
-    messagingSenderId: "823228475901",
-    appId: "1:823228475901:web:c5df8177e5b14ef5f45194"
-  };
-  const WHATSAPP_NUMBER = "918765638427";
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, getDocs, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-  const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
-  let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="products", productStoreView="wholesale", currentUser=null, deliveryLatitude=null, deliveryLongitude=null, activeCategoryFilter="";
-  const STORE_CATEGORIES=["FMCG","मसाले","दालें","चावल","आटा, मैदा और बेसन","सूजी और दलिया","अनाज और मोटे अनाज","तेल और घी","नमक, चीनी और गुड़","बिस्कुट","नमकीन और स्नैक्स","चॉकलेट और मिठाइयाँ","चाय और कॉफी","दूध और डेयरी","पेय पदार्थ (नॉन-अल्कोहलिक)","नूडल्स और पास्ता","ड्राई फ्रूट्स","अचार और सॉस","किराना अन्य","साबुन और डिटर्जेंट","पर्सनल केयर","होम केयर और क्लीनिंग","पूजा सामग्री","बेबी केयर","बेकरी प्रोडक्ट","किचन और घरेलू सामान","स्टेशनरी","मौसमी सामान","अन्य"];
-  let adminOrderRecords=[];
-  try{const saved=JSON.parse(localStorage.getItem("akashWholesaleCartV1")||"null");if(saved&&typeof saved==="object"){carts.wholesale=saved.wholesale||{};carts.retail=saved.retail||{};}}catch(err){console.warn("Saved cart could not be restored.",err);}
-  const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??0):(p.retailPrice??p.price??0));
-  const priceForQty=(p,store,qty=1)=>{const base=priceFor(p,store),min=Number(p.bulkMinQty||0),bulk=Number(store==="wholesale"?p.wholesaleBulkPrice:p.retailBulkPrice);return min>1&&qty>=min&&Number.isFinite(bulk)&&bulk>0?bulk:base;};
-  const visibleIn=(p,store)=>{const v=p.visibility||"both";return v==="both"||v===store};
-  $("year").textContent=new Date().getFullYear();
-  function setStore(store){
-    currentStore=store;
-    $("wholesaleBtn").classList.toggle("active",store==="wholesale");$("retailBtn").classList.toggle("active",store==="retail");
-    $("catalogTitle").textContent=store==="wholesale"?"Wholesale Products":"Retail Products";
-    $("cartStoreName").textContent=store==="wholesale"?"Wholesale":"Retail";
-    $("heroTitle").innerHTML=store==="wholesale"?'Everything your business needs.<br><span>At wholesale prices.</span>':'Everyday essentials, made easy.<br><span>Shop at retail prices.</span>';
-    $("heroText").textContent=store==="wholesale"?"Explore our wholesale range and place your order in just a few steps.":"Explore our retail range and place your order in just a few steps.";
-    $("topSearch").value="";activeCategoryFilter="";renderProducts();renderCart();
+  apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
+  authDomain: "akash-wholesale.firebaseapp.com",
+  projectId: "akash-wholesale",
+  storageBucket: "akash-wholesale.firebasestorage.app",
+  messagingSenderId: "823228475901",
+  appId: "1:823228475901:web:c5df8177e5b14ef5f45194"
+};
+const auth = getAuth(initializeApp(firebaseConfig));
+const OWNER_EMAIL = "akkashyaddav@gmail.com";
+const form = document.getElementById("ownerLoginForm");
+const emailInput = document.getElementById("ownerEmail");
+const passwordInput = document.getElementById("ownerPassword");
+const button = document.getElementById("loginButton");
+const status = document.getElementById("status");
+function showStatus(message, error=false){status.textContent=message;status.classList.toggle("error",error);}
+onAuthStateChanged(auth, async user => {
+  if (!user) return;
+  if (String(user.email||"").trim().toLowerCase() === OWNER_EMAIL) {
+    showStatus("Owner verified. Opening dashboard...");
+    location.replace("./index.html?owner=1");
+  } else {
+    await signOut(auth);
+    showStatus("A customer account is signed in. Please use the authorized owner email.", true);
   }
-  $("wholesaleBtn").onclick=()=>setStore("wholesale");$("retailBtn").onclick=()=>setStore("retail");
-  function switchTab(tab){
-    const ids={home:"homePanel",category:"categoryPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel"};
-    Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomCategory"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomCategory",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];$(activeId).classList.add("active");
-    window.scrollTo(0,0);
-    if(tab==="orders")loadMyOrders();
-  }
-  function openOrders(){switchTab("orders");}
-  function openProfile(){switchTab("profile");}
-  function openCart(){switchTab("cart");showCheckoutStep(1);}
-  function openSupport(){
-    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
-  }
-  $("refreshMyOrders").onclick=loadMyOrders;
-  $("bottomHome").onclick=()=>switchTab("home");
-  $("bottomCategory").onclick=()=>{switchTab("category");renderCategoryTiles();};
-  $("bottomOrders").onclick=openOrders;
-  $("bottomCart").onclick=openCart;
-  $("bottomSupport").onclick=openProfile;
-  $("closeProfile").onclick=()=>switchTab("home");
-  $("profileOrders").onclick=openOrders;
-  $("profileSupport").onclick=openSupport;$("profileWishlist").onclick=()=>{switchTab("profile");renderWishlist();$("wishlistItems").scrollIntoView({behavior:"smooth"});};$("copyReferralLink").onclick=async()=>{const v=$("referralLink").value;if(!v)return;try{await navigator.clipboard.writeText(v);$("referralStatus").textContent="Invite link copied.";}catch(e){$("referralLink").select();$("referralStatus").textContent="Select and copy the invite link.";}};
-  function populateProductCategories(selected=""){
-    const values=[...STORE_CATEGORIES];if(selected&&!values.includes(selected))values.push(selected);
-    $("pCategory").innerHTML='<option value="">कैटेगरी चुनें *</option>'+values.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");$("pCategory").value=selected||"";
-  }
-  function renderCategoryTiles(){
-    const counts={};products.filter(p=>visibleIn(p,currentStore)).forEach(p=>{const c=p.category||"अन्य";counts[c]=(counts[c]||0)+1;});
-    const icons=["🧺","🌶️","🫘","🍚","🌾","🥣","🌽","🫒","🧂","🍪","🥨","🍫","☕","🥛","🧃","🍜","🥜","🥫","🛒","🧼","🪥","🧹","🪔","🍼","🍞","🍽️","📒","🪁","📦"];
-    const extraCategories=[...new Set(products.filter(p=>visibleIn(p,currentStore)).map(p=>p.category).filter(c=>c&&!STORE_CATEGORIES.includes(c)))].sort();
-    const tiles=[{name:"सभी प्रोडक्ट",icon:"🛍️",count:products.filter(p=>visibleIn(p,currentStore)).length},...STORE_CATEGORIES.map((name,i)=>({name,icon:icons[i]||"📦",count:counts[name]||0})),...extraCategories.map(name=>({name,icon:"📦",count:counts[name]||0}))];
-    $("categoryTiles").innerHTML=tiles.map((c,i)=>`<button type="button" class="category-tile" data-category-pick="${i===0?"":safe(c.name)}"><span class="category-tile-icon">${c.icon}</span><b>${safe(c.name)}</b><small>${c.count} प्रोडक्ट</small></button>`).join("");
-    $("categoryTiles").querySelectorAll("[data-category-pick]").forEach(b=>b.onclick=()=>{activeCategoryFilter=b.dataset.categoryPick;switchTab("home");renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});
-  }
-  let wishlistIds=[];let compareIds=[];
-  try{wishlistIds=JSON.parse(localStorage.getItem("akashWishlistV1")||"[]");if(!Array.isArray(wishlistIds))wishlistIds=[];}catch(e){wishlistIds=[];}
-  function toggleWishlist(id){wishlistIds=wishlistIds.includes(id)?wishlistIds.filter(x=>x!==id):[...wishlistIds,id];try{localStorage.setItem("akashWishlistV1",JSON.stringify(wishlistIds));}catch(e){}renderProducts();renderWishlist();if(selectedDetailProductId===id)$("detailWishlist").textContent=wishlistIds.includes(id)?"♥ Saved":"♡ Wishlist";}
-  function renderWishlist(){const box=$("wishlistItems");if(!box)return;const list=wishlistIds.map(id=>products.find(p=>p.id===id)).filter(Boolean);box.innerHTML=list.length?list.map(p=>`<div class="wishlist-row"><img src="${safe(p.image||"https://placehold.co/80x80?text=Item")}" alt=""><div style="flex:1"><b>${safe(p.name)}</b><div class="muted">₹${money(priceFor(p,currentStore))}</div></div><button class="primary" data-wish-buy="${safe(p.id)}">Buy</button><button class="danger" data-wish-remove="${safe(p.id)}">×</button></div>`).join(""):"Your wishlist is empty.";box.querySelectorAll("[data-wish-buy]").forEach(b=>b.onclick=()=>buyNow(b.dataset.wishBuy));box.querySelectorAll("[data-wish-remove]").forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wishRemove));}
-  function toggleCompare(id){if(compareIds.includes(id))compareIds=compareIds.filter(x=>x!==id);else{if(compareIds.length>=3)return alert("Compare up to 3 products at a time.");compareIds.push(id);}renderCompare();}
-  function renderCompare(){const box=$("comparePanel"),content=$("compareContent");const list=compareIds.map(id=>products.find(p=>p.id===id)).filter(Boolean);box.classList.toggle("hidden",!list.length);content.innerHTML=list.length?`<div class="customer-table-wrap"><table class="compare-table"><tr><th>Feature</th>${list.map(p=>`<th>${safe(p.name)}</th>`).join("")}</tr><tr><td>Price</td>${list.map(p=>`<td>₹${money(priceFor(p,currentStore))}</td>`).join("")}</tr><tr><td>Brand</td>${list.map(p=>`<td>${safe(p.brand||"—")}</td>`).join("")}</tr><tr><td>Category</td>${list.map(p=>`<td>${safe(p.category||"—")}</td>`).join("")}</tr><tr><td>Unit</td>${list.map(p=>`<td>${safe(p.unit||"—")}</td>`).join("")}</tr><tr><td>Stock</td>${list.map(p=>`<td>${safe(p.stock??"—")}</td>`).join("")}</tr></table></div>`:"";}
-  $("clearCompare").onclick=()=>{compareIds=[];renderCompare();};
-  function renderProducts(){
-    const term=$("topSearch").value.trim().toLowerCase(),cat=activeCategoryFilter;
-    const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||p.category===cat));
-    $("products").innerHTML=shown.length?shown.map(p=>`<article class="card" data-product-open="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details"><img src="${safe(p.image||"https://placehold.co/500x350?text=Product")}" alt="${safe(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/500x350?text=Product'"><div class="cardbody"><div class="name">${safe(p.name)}</div><div class="price">₹${money(priceFor(p,currentStore))} <span class="muted">/ ${safe(p.unit||"unit")}</span></div><div class="muted">${safe(p.category||"Other")}</div><div class="qtyrow product-actions"><button class="primary" data-buy="${safe(p.id)}">Buy Now</button><button class="light" data-add="${safe(p.id)}">Add to Cart</button></div><div class="feature-actions"><button class="light" data-wish="${safe(p.id)}">${wishlistIds.includes(p.id)?"♥ Saved":"♡ Save"}</button><button class="compare-pick" data-compare="${safe(p.id)}">⇄ Compare</button></div></div></article>`).join(""):"<p>No products available in this store yet.</p>";
-    document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));document.querySelectorAll("[data-wish]").forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wish));document.querySelectorAll("[data-compare]").forEach(b=>b.onclick=()=>toggleCompare(b.dataset.compare));document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buyNow(b.dataset.buy));
-    $("products").onclick=e=>{if(e.target.closest("[data-add],[data-buy],[data-wish],[data-compare]"))return;const card=e.target.closest("[data-product-open]");if(card)openProductDetails(card.dataset.productOpen)};
-    $("products").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-product-open]")){e.preventDefault();openProductDetails(e.target.dataset.productOpen)}};
-
-
-  }
-  let selectedDetailProductId=null;
-  let activeProductReviews=[],reviewPhotoData="";
-  function productImages(p){return [...new Set([p.image,...(Array.isArray(p.images)?p.images:[])].filter(x=>typeof x==="string"&&x.startsWith("data:image")||typeof x==="string"&&/^https?:\/\//.test(x)))];}
-  function selectProductPhoto(src){$("productDetailImage").src=src;}
-  function renderProductGallery(p){const imgs=productImages(p);$("productDetailImage").src=imgs[0]||"https://placehold.co/500x350?text=Product";$("productDetailThumbs").innerHTML=imgs.length>1?imgs.map((src,n)=>'<img src="'+safe(src)+'" alt="Product photo '+(n+1)+'" data-detail-photo="'+n+'">').join(""):"";$("productDetailThumbs").querySelectorAll("[data-detail-photo]").forEach(el=>el.onclick=()=>selectProductPhoto(imgs[Number(el.dataset.detailPhoto)]));}
-  async function loadProductReviews(id){
-    $("reviewSummary").textContent="Loading reviews...";$("productReviews").innerHTML="";
-    try{const snap=await getDocs(collection(db,"products",id,"reviews"));activeProductReviews=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const count=activeProductReviews.length,avg=count?activeProductReviews.reduce((s,r)=>s+Number(r.rating||0),0)/count:0;$("reviewSummary").innerHTML=count?'<b>'+avg.toFixed(1)+' / 5</b> <span class="review-stars">'+ "★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg))+'</span> · '+count+' review(s)':"No reviews yet. Be the first to review this product.";$("productDetailRating").textContent=count?"★ "+avg.toFixed(1)+" · "+count+" customer review(s)":"No ratings yet";$("productReviews").innerHTML=activeProductReviews.length?activeProductReviews.map(r=>'<article class="review-item"><b>'+safe(r.customerName||"Customer")+'</b> <span class="review-stars">'+"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))+"☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))+'</span><p>'+safe(r.text||"")+'</p>'+(r.photo?'<div class="review-photos"><img src="'+safe(r.photo)+'" alt="Customer review photo"></div>':"")+'</article>').join(""):"<p class='muted'>Reviews will appear here after customers submit them.</p>";}catch(err){$("reviewSummary").textContent="Reviews could not load. Check Firestore permissions for product reviews.";console.error("Review loading failed",err);}
-  }
-  function renderRelatedProducts(p){const related=products.filter(x=>x.id!==p.id&&visibleIn(x,currentStore)&&p.category&&x.category===p.category).slice(0,8);$("relatedProducts").innerHTML=related.length?related.map(x=>'<article class="related-card" data-related-id="'+safe(x.id)+'"><img src="'+safe(x.image||"https://placehold.co/200x150?text=Product")+'" alt="'+safe(x.name)+'"><b>'+safe(x.name)+'</b><span class="muted">₹'+money(priceFor(x,currentStore))+'</span></article>').join(""):"<p class='muted'>More products from this category will appear here.</p>";$("relatedProducts").querySelectorAll("[data-related-id]").forEach(el=>el.onclick=()=>openProductDetails(el.dataset.relatedId));}
-  function openProductDetails(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;selectedDetailProductId=id;$("detailWishlist").textContent=wishlistIds.includes(id)?"♥ Saved":"♡ Wishlist";$("priceAlertTarget").value="";$("priceAlertStatus").textContent="";reviewPhotoData="";$("reviewPhoto").value="";$("reviewPhotoPreview").style.display="none";$("reviewText").value="";$("reviewStatus").textContent="";$("detailPinCode").value="";$("detailDeliveryStatus").textContent="";$("productDetailName").textContent=p.name||"Product Details";renderProductGallery(p);$("productDetailPrice").textContent="₹"+money(priceFor(p,currentStore))+" / "+(p.unit||"unit");if(Number(p.bulkMinQty)>1){$("productDetailPrice").textContent+=" · Bulk rate from "+p.bulkMinQty+" units: ₹"+money(priceForQty(p,currentStore,Number(p.bulkMinQty)));}$("productDetailCategory").textContent=(p.category||"Other")+" · "+(currentStore==="wholesale"?"Wholesale":"Retail");$("productDetailDescription").textContent=p.description||p.details||"Product description has not been added yet.";const f=Array.isArray(p.features)?p.features:(typeof p.features==="string"?p.features.split(/[,\n]/).map(x=>x.trim()).filter(Boolean):[]);$("productDetailFeatures").innerHTML=[["Brand",p.brand],["Stock",p.stock===null||p.stock===undefined?"":p.stock],["Specifications",p.specifications],["Unit",p.unit]].filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=="").map(x=>"<p><b>"+safe(x[0])+":</b> "+safe(x[1])+"</p>").join("")+(f.length?"<b>Features</b><ul>"+f.map(x=>"<li>"+safe(x)+"</li>").join("")+"</ul>":"");$("productDetailFullInfo").innerHTML="<p>"+safe(p.description||p.details||"No additional description available.")+"</p>"+(p.specifications?"<p><b>Specifications:</b> "+safe(p.specifications)+"</p>":"");$("reviewLoginNote").textContent=currentUser&&currentUser.email!=="akkashyaddav@gmail.com"?"Signed in as "+(currentUser.email||"customer")+". You can submit one review per product and update it later.":"Please sign in with your customer account to add a review.";renderRelatedProducts(p);$("productDetailOverlay").classList.remove("hidden");document.body.style.overflow="hidden";loadProductReviews(id);}
-  $("detailWishlist").onclick=()=>{if(selectedDetailProductId)toggleWishlist(selectedDetailProductId);};$("detailCompare").onclick=()=>{if(selectedDetailProductId){toggleCompare(selectedDetailProductId);$("productDetailOverlay").classList.add("hidden");document.body.style.overflow="";$("comparePanel").scrollIntoView({behavior:"smooth"});}};
-  $("savePriceAlert").onclick=async()=>{if(!currentUser||isAdmin){$("priceAlertStatus").textContent="Please sign in with a customer account to save a price alert.";return;}const p=products.find(x=>x.id===selectedDetailProductId);const target=Number($("priceAlertTarget").value);if(!p||!Number.isFinite(target)||target<=0){$("priceAlertStatus").textContent="Enter a valid target price.";return;}try{await addDoc(collection(db,"priceAlerts"),{customerUid:currentUser.uid,email:currentUser.email||"",productId:p.id,productName:p.name,store:currentStore,currentPrice:priceFor(p,currentStore),targetPrice:target,active:true,createdAt:serverTimestamp()});$("priceAlertStatus").textContent="Price alert request saved. Automatic messages require Firebase notification setup.";}catch(err){$("priceAlertStatus").textContent="Could not save alert. Check Firestore Rules for priceAlerts.";}};
-  $("detailPinCode").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,6));
-  $("checkDetailPin").onclick=()=>{const pin=$("detailPinCode").value.trim();if(!/^[0-9]{6}$/.test(pin)){$("detailDeliveryStatus").textContent="Please enter a valid 6-digit PIN code.";return;}const pinInput=$("addressPin");if(pinInput)pinInput.value=pin;$("detailDeliveryStatus").textContent="PIN saved for checkout. Complete your full delivery address and confirm delivery when placing the order.";};
-  $("reviewPhoto").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){ $("reviewStatus").textContent="Please choose an image file.";return;}try{const bmp=await createImageBitmap(file),scale=Math.min(1,600/Math.max(bmp.width,bmp.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();reviewPhotoData=canvas.toDataURL("image/jpeg",0.62);if(reviewPhotoData.length>450000)throw new Error("Photo is too large. Please choose a smaller photo.");$("reviewPhotoPreview").src=reviewPhotoData;$("reviewPhotoPreview").style.display="block";$("reviewStatus").textContent="Photo ready to upload.";}catch(err){reviewPhotoData="";$("reviewStatus").textContent=err.message||"Could not prepare this photo.";e.target.value="";}};
-  $("productReviewForm").onsubmit=async e=>{e.preventDefault();const id=selectedDetailProductId;if(!id)return;if(!currentUser||currentUser.email==="akkashyaddav@gmail.com"){$("reviewStatus").textContent="Please sign in with your customer account first.";return;}const textReview=$("reviewText").value.trim(),rating=Number($("reviewRating").value);if(!textReview){$("reviewStatus").textContent="Please write your review.";return;}const btn=$("submitProductReview");btn.disabled=true;$("reviewStatus").textContent="Submitting review...";try{await setDoc(doc(db,"products",id,"reviews",currentUser.uid),{customerUid:currentUser.uid,customerName:currentUser.displayName||currentUser.email?.split("@")[0]||"Customer",rating,text:textReview,photo:reviewPhotoData||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});$("reviewStatus").textContent="Your review has been saved.";reviewPhotoData="";$("reviewPhoto").value="";$("reviewPhotoPreview").style.display="none";$("reviewText").value="";await loadProductReviews(id);}catch(err){console.error("Review save failed",err);$("reviewStatus").textContent="Review could not be saved. Firestore Rules must allow signed-in customers to write their own product review.";}finally{btn.disabled=false;}};
-  function closeProductDetails(){$("productDetailOverlay").classList.add("hidden");document.body.style.overflow="";selectedDetailProductId=null;}
-  $("closeProductDetail").onclick=closeProductDetails;$("productDetailOverlay").onclick=e=>{if(e.target===$("productDetailOverlay"))closeProductDetails()};$("detailAddCart").onclick=()=>{if(selectedDetailProductId){addToCart(selectedDetailProductId);closeProductDetails()}};$("detailBuyNow").onclick=()=>{if(selectedDetailProductId){const id=selectedDetailProductId;closeProductDetails();buyNow(id)}};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("productDetailOverlay").classList.contains("hidden"))closeProductDetails()});
-  function addToCart(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore)),q=Math.max(1,parseInt($("qty-"+id)?.value||"1",10));if(!p)return;carts[currentStore][id]=(carts[currentStore][id]||0)+q;renderCart();}
-  function buyNow(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;carts[currentStore][id]=Math.max(1,carts[currentStore][id]||0);renderCart();openCart();}
-  let checkoutStep=1;
-  function showCheckoutStep(step){checkoutStep=Math.max(1,Math.min(4,step));document.querySelectorAll(".checkout-step").forEach((el,i)=>el.classList.toggle("hidden",i!==checkoutStep-1));document.querySelectorAll("[data-checkout-step]").forEach((el,i)=>el.classList.toggle("active",i===checkoutStep-1));$("checkoutBack").disabled=checkoutStep===1;$("checkoutNext").textContent=checkoutStep===4?"Payment & Order":"Continue";}
-  function setupCheckoutWizard(){const panel=$("orderPanel"),form=panel.querySelector(".formgrid");if(!form)return;const customer=["buyerName","shopName","buyerPhone"].map(id=>$(id));const address=$("manualAddressFields").parentElement;const note=$("buyerNote");const payment=$("paymentMethod")||document.querySelector('input[name="paymentMethod"]');const paymentBlock=payment.closest(".full");const cartItems=$("cartItems"),total=panel.querySelector(".total"),upi=$("upiPaymentPanel"),send=$("sendOrder");const makeStep=()=>{const box=document.createElement("section");box.className="checkout-step";return box;};const steps=[makeStep(),makeStep(),makeStep(),makeStep()];steps[0].append(cartItems,total);customer.forEach(n=>steps[1].appendChild(n));steps[2].append(address,note);steps[3].append(paymentBlock,upi,send);form.replaceWith(...steps);const progress=document.createElement("div");progress.className="checkout-progress";progress.setAttribute("aria-label","Checkout progress");progress.innerHTML='<span data-checkout-step aria-label="Step 1"></span><span data-checkout-step aria-label="Step 2"></span><span data-checkout-step aria-label="Step 3"></span><span data-checkout-step aria-label="Step 4"></span>';panel.insertBefore(progress,steps[0]);const nav=document.createElement("div");nav.className="checkout-nav";nav.innerHTML='<button type="button" class="light" id="checkoutBack">Back</button><button type="button" class="primary" id="checkoutNext">Continue</button>';panel.appendChild(nav);$("checkoutBack").onclick=()=>showCheckoutStep(checkoutStep-1);$("checkoutNext").onclick=()=>{if(checkoutStep===1){const entries=Object.entries(carts[currentStore]).filter(([,q])=>q>0);if(!entries.length)return alert("Please add a product to your cart.");}if(checkoutStep===2){if(!$("buyerName").value.trim()||!$("buyerPhone").value.trim())return alert("Please enter your name and mobile number.");}if(checkoutStep===3&&!collectDeliveryAddress())return alert("Please complete your delivery address, including the 6-digit PIN code.");showCheckoutStep(checkoutStep+1);};showCheckoutStep(1);}
-  setupCheckoutWizard();
-  function renderCart(){
-    try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
-    const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
-    $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}${Number(p.bulkMinQty)>1&&q>=Number(p.bulkMinQty)?" · Bulk rate applied":""}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    $("grandTotal").textContent=money(total);$("upiPayAmount").textContent=money(total);const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;
-    document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
-    document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
-    document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
-  }
-  function chooseAddressMode(mode){
-    $("deliveryMethod").value=mode;
-    $("useCurrentLocation").classList.toggle("active",mode==="gps");
-    $("enterManualAddress").classList.toggle("active",mode==="manual");
-    $("manualAddressFields").classList.toggle("hidden",mode!=="manual");
-    $("buyerAddress").value="";$("deliveryLatitude").value="";$("deliveryLongitude").value="";
-    deliveryLatitude=null;deliveryLongitude=null;
-    $("locationStatus").textContent=mode==="gps"?"Getting your location. Please allow location access in your browser.":"Enter your complete delivery address in the fields below.";
-  }
-  $("enterManualAddress").onclick=()=>chooseAddressMode("manual");
-  $("useCurrentLocation").onclick=()=>{
-    chooseAddressMode("gps");
-    if(!navigator.geolocation){$("locationStatus").textContent="Location is not supported. Please enter your address manually.";return;}
-    $("useCurrentLocation").disabled=true;
-    navigator.geolocation.getCurrentPosition(pos=>{
-      deliveryLatitude=pos.coords.latitude;deliveryLongitude=pos.coords.longitude;
-      $("deliveryLatitude").value=deliveryLatitude;$("deliveryLongitude").value=deliveryLongitude;
-      $("buyerAddress").value="GPS coordinates: "+deliveryLatitude+", "+deliveryLongitude;
-      $("locationStatus").textContent="Location captured. Complete the address fields below so the delivery person can find your exact house or shop.";
-      $("manualAddressFields").classList.remove("hidden");$("useCurrentLocation").disabled=false;
-    },err=>{
-      $("locationStatus").textContent=err.code===1?"Location permission denied. Allow it in browser settings or enter the address manually.":"Location could not be detected. Please try again or enter the address manually.";
-      $("useCurrentLocation").disabled=false;
-    },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
-  };
-  function collectDeliveryAddress(){
-    const mode=$("deliveryMethod").value;
-    const house=$("addressHouse").value.trim(),area=$("addressArea").value.trim(),city=$("addressCity").value.trim(),state=$("addressState").value.trim(),pin=$("addressPin").value.trim(),extra=$("addressExtra").value.trim();
-    if(!mode||!house||!area||!city||!state||!/^[0-9]{6}$/.test(pin))return null;
-    return {mode,address:[house,area,city,state,pin,extra].filter(Boolean).join(", "),latitude:deliveryLatitude,longitude:deliveryLongitude,mapUrl:deliveryLatitude!==null&&deliveryLongitude!==null?"https://www.google.com/maps?q="+deliveryLatitude+","+deliveryLongitude:""};
-  }
-  let upiPaymentScreenshotData="";
-  async function compressPaymentScreenshot(file){
-    if(!file||!file.type.startsWith("image/"))throw new Error("Please choose a valid payment screenshot image.");
-    const bitmap=await createImageBitmap(file);
-    const scale=Math.min(1,1000/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
-    bitmap.close();
-    const data=canvas.toDataURL("image/jpeg",0.62);
-    if(data.length>520000)throw new Error("Screenshot file is too large. Please choose a clearer but smaller screenshot.");
-    return data;
-  }
-  $("upiPaymentScreenshot").addEventListener("change",async e=>{
-    upiPaymentScreenshotData="";
-    const file=e.target.files?.[0];
-    if(!file){$("upiScreenshotStatus").textContent="No screenshot selected.";return;}
-    $("upiScreenshotStatus").textContent="Preparing screenshot...";
-    try{upiPaymentScreenshotData=await compressPaymentScreenshot(file);$("upiScreenshotStatus").textContent="Screenshot ready. Your order will be saved with this screenshot."; }
-    catch(err){$("upiScreenshotStatus").textContent=err.message||"Could not prepare screenshot.";e.target.value="";}
-  });
-  document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.addEventListener("change",()=>{
-    const isUpi=document.querySelector('input[name="paymentMethod"]:checked')?.value==="UPI";
-    $("upiPaymentPanel").classList.toggle("hidden",!isUpi);
-    $("sendOrder").textContent=isUpi?"Upload Screenshot & Send Order on WhatsApp":"Place Order on WhatsApp";
-    $("orderSendHint").textContent=isUpi?"UPI order will be saved as Pending Verification before WhatsApp opens.":"Review your order in WhatsApp and tap Send to confirm.";
-  }));
-  $("sendOrder").onclick=async()=>{
-    if(!currentUser){$("customerAuthPanel").scrollIntoView({behavior:"smooth"});setCustomerAuthMessage("Please sign in with your email and password before placing an order.");return alert("Customer login is required before ordering.");}
-    const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));
-    if(!entries.length)return alert("Please add products to your cart first.");
-    const name=$("buyerName").value.trim(),shop=$("shopName").value.trim(),phone=$("buyerPhone").value.trim();
-    if(!name||!phone)return alert("Please enter your name and mobile number.");
-    const delivery=collectDeliveryAddress();
-    if(!delivery)return alert("Choose a delivery option and complete House/Shop, Area, City, State and 6-digit PIN Code.");
-    if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
-    let total=0;const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(price)} = ₹${money(sub)}`});
-    const chosenPayment=document.querySelector('input[name="paymentMethod"]:checked')?.value||"";
-    if(!["COD","UPI"].includes(chosenPayment))return alert("Please choose Cash on Delivery or UPI Payment.");
-    if(chosenPayment==="UPI"&&!upiPaymentScreenshotData)return alert("Please upload your UPI payment screenshot first.");
-    const msgBase=`*New ${currentStore==="wholesale"?"Wholesale":"Retail"} Order*
-Name: ${name}
-Business: ${shop||"Not provided"}
-Mobile: ${phone}
-Address: ${delivery.address}
-Location type: ${delivery.mode==="gps"?"Current GPS Location":"Manual Address"}
-Map: ${delivery.mapUrl||"Not provided"}
-
-${lines.join("\n")}
-
-*Order Total: ₹${money(total)}*
-*Payment Type: ${chosenPayment==="COD"?"CASH ON DELIVERY":"ONLINE UPI PAYMENT"}*${chosenPayment==="UPI"?"\nPayment screenshot uploaded on the website. Please verify that the amount is received in your account. COD is not applicable for this order.":"\nPayment has NOT been received yet. Collect cash from the customer at delivery."}
-Notes: ${$("buyerNote").value.trim()}`;
-    const button=$("sendOrder");button.disabled=true;
-    const originalLabel=button.textContent;button.textContent="Saving your order...";
-    try{
-      const orderData={
-        customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
-        deliveryAddress:delivery.address,deliveryMethod:delivery.mode,latitude:delivery.latitude,longitude:delivery.longitude,mapUrl:delivery.mapUrl,
-        store:currentStore,
-        items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q)}}),
-        total,paymentMethod:chosenPayment,
-        paymentStatus:chosenPayment==="UPI"?"pending_verification":"cash_on_delivery",
-        status:"Pending",notes:$("buyerNote").value.trim(),
-        ...(chosenPayment==="UPI"?{paymentScreenshot:upiPaymentScreenshotData,paymentScreenshotUploadedAt:serverTimestamp()}:{}),
-        createdAt:serverTimestamp()
-      };
-      const savedOrder=await addDoc(collection(db,"orders"),orderData);
-      const msg=msgBase+`\nOrder ID: ${savedOrder.id}`;
-      Object.keys(cart).forEach(id=>delete cart[id]);
-      renderCart();
-      upiPaymentScreenshotData="";
-      $("upiPaymentScreenshot").value="";
-      $("upiScreenshotStatus").textContent="Screenshot uploaded with your order.";
-      alert(chosenPayment==="UPI"?"Your order and payment screenshot have been saved. Now WhatsApp will open; tap Send to share the order. Payment will be verified before dispatch.":"Your order has been saved. WhatsApp will open; tap Send to share the order.");
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
-      loadMyOrders();
-    }catch(err){
-      console.error("Order record save failed:",err);
-      alert("Your order could not be saved. Nothing was sent to WhatsApp. Please try again. Error: "+(err.code||err.message));
-    }finally{button.disabled=false;button.textContent=originalLabel;}
-  };
-  $("topSearch").addEventListener("input",renderProducts);$("topSearchBtn").addEventListener("click",()=>{renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});$("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});}});
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  $("voiceSearchBtn").onclick=()=>{
-    if(!SpeechRecognition){$("voiceSearchStatus").textContent="आपके ब्राउज़र में Voice Search उपलब्ध नहीं है। Chrome में खोलकर कोशिश करें।";return;}
-    const recognition=new SpeechRecognition();recognition.lang="hi-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
-    $("voiceSearchBtn").classList.add("listening");$("voiceSearchStatus").textContent="बोलिए, प्रोडक्ट का नाम सुन रहा हूँ...";
-    recognition.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript||"";$("topSearch").value=spoken;renderProducts();$("voiceSearchStatus").textContent=spoken?`आपने कहा: ${spoken}`:"कुछ सुनाई नहीं दिया। फिर से बोलें।";$("products").scrollIntoView({behavior:"smooth",block:"start"});};
-    recognition.onerror=e=>{$("voiceSearchStatus").textContent=e.error==="not-allowed"?"माइक की अनुमति दें, फिर दोबारा कोशिश करें।":"आवाज़ समझ नहीं आई। फिर से टैप करके बोलें।";};
-    recognition.onend=()=> $("voiceSearchBtn").classList.remove("listening");
-    try{recognition.start();}catch(err){$("voiceSearchBtn").classList.remove("listening");$("voiceSearchStatus").textContent="Voice Search शुरू नहीं हो पाई। दोबारा कोशिश करें।";}
-  };
-  
-  $("loginForm").onsubmit=async e=>{
-    e.preventDefault();
-    const button=$("loginForm").querySelector('button[type="submit"]');
-    $("loginError").textContent="";
-    const email=$("adminEmail").value.trim().toLowerCase();
-    if(!email||!$("adminPassword").value){$("loginError").textContent="Enter the Owner email and password.";return;}
-    button.disabled=true;button.textContent="Checking access...";
-    try{
-      const credential=await signInWithEmailAndPassword(auth,email,$("adminPassword").value);
-      const signedInEmail=String(credential.user.email||"").trim().toLowerCase();
-      if(signedInEmail!=="akkashyaddav@gmail.com"){
-        await signOut(auth);
-        $("loginError").textContent="This account is not authorized for Owner Access.";
-        return;
-      }
-      $("loginError").textContent="";
-    }catch(err){
-      const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"Owner account was not found in Firebase Authentication.","auth/wrong-password":"Password is incorrect.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/network-request-failed":"Network error. Check your internet connection.","auth/operation-not-allowed":"Enable Email/Password sign-in in Firebase Authentication."};
-      $("loginError").textContent=messages[err.code]||("Login failed: "+(err.code||err.message));
-    }finally{button.disabled=false;button.textContent="Login";}
-  };
-  $("logout").onclick=()=>signOut(auth);
-  function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
-  async function recordCustomerSignIn(user, isNewAccount=false){
-    if(!user || user.email==="akkashyaddav@gmail.com") return;
-    const profileRef=doc(db,"customerProfiles",user.uid);
-    const existing=await getDoc(profileRef);
-    const profileData={uid:user.uid,email:user.email||"",lastSignInAt:serverTimestamp(),signInCount:increment(1)};
-    if(isNewAccount || !existing.exists()) profileData.createdAt=serverTimestamp();
-    try{await setDoc(profileRef,profileData,{merge:true});return true;}
-    catch(err){console.error("Customer activity tracking failed:",err);return false;}
-  }
-  let customerRecords=[];
-  const dateLabel=value=>{if(!value)return "—";const d=value.toDate?value.toDate():new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN");};
-  function renderCustomerRecords(){
-    const term=($("customerSearch")?.value||"").trim().toLowerCase();
-    const filtered=customerRecords.filter(c=>(c.email||"").toLowerCase().includes(term));
-    $("customerRows").innerHTML=filtered.length?filtered.map(c=>"<tr><td>"+safe(c.email||"—")+"</td><td>"+safe(dateLabel(c.createdAt))+"</td><td>"+safe(dateLabel(c.lastSignInAt))+"</td><td>"+safe(c.signInCount||0)+"</td></tr>").join(""):"<tr><td colspan='4'>No matching customer records.</td></tr>";
-  }
-  async function loadCustomerRecords(){
-    if(!isAdmin)return;
-    $("customerLoadStatus").textContent="Loading customer records...";
-    try{
-      const snap=await getDocs(query(collection(db,"customerProfiles"),orderBy("createdAt","desc")));
-      customerRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
-      const today=new Date();today.setHours(0,0,0,0);
-      $("customerTotal").textContent=customerRecords.length;
-      $("customerSignInTotal").textContent=customerRecords.reduce((n,c)=>n+Number(c.signInCount||0),0);
-      $("customerToday").textContent=customerRecords.filter(c=>{const d=c.createdAt?.toDate?.();return d&&d>=today}).length;
-      $("customerLoadStatus").textContent="Showing "+customerRecords.length+" registered customer account(s).";
-      renderCustomerRecords();
-    }catch(err){
-      $("customerLoadStatus").textContent="Could not load customer records: "+(err.code||err.message)+". Check the Firestore customerProfiles rules.";
+});
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = emailInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+  if (!email || !password) return showStatus("Please enter your owner email and password.", true);
+  if (email !== OWNER_EMAIL) return showStatus("This email is not authorized for Owner Access.", true);
+  button.disabled = true;
+  button.textContent = "Verifying access...";
+  showStatus("Connecting securely to your owner account...");
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    if (String(credential.user.email||"").trim().toLowerCase() !== OWNER_EMAIL) {
+      await signOut(auth);
+      showStatus("This account is not authorized for Owner Access.", true);
+      return;
     }
+    showStatus("Login successful. Opening your dashboard...");
+    location.replace("./index.html?owner=1");
+  } catch (error) {
+    const messages = {
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/user-not-found":"Owner account was not found in Firebase Authentication.",
+      "auth/wrong-password":"Password is incorrect.",
+      "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+      "auth/network-request-failed":"Network problem. Check your internet connection.",
+      "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase Authentication."
+    };
+    showStatus(messages[error.code] || ("Login failed: " + (error.code || error.message)), true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login to Dashboard";
   }
-  async function loadMyOrders(){
-    const status=$("myOrdersStatus"),list=$("myOrdersList");
-    if(!currentUser||isAdmin){status.textContent="Please sign in with your customer account to view your orders.";list.innerHTML="";return;}
-    status.textContent="Loading your orders...";list.innerHTML="";
-    try{
-      const snap=await getDocs(query(collection(db,"orders"),where("customerUid","==",currentUser.uid)));
-      const records=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const ta=a.createdAt?.toDate?.()?.getTime?.()||0,tb=b.createdAt?.toDate?.()?.getTime?.()||0;return tb-ta;});
-      status.textContent=records.length?"Showing "+records.length+" order(s) linked to your account.":"No orders found for this account yet.";
-      list.innerHTML=records.map(o=>{const stages=["Pending","Confirmed","Packed","Shipped","Delivered"],idx=stages.indexOf(o.status||"Pending");return `<div class="panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${safe(o.id.slice(0,8))}</b><span class="muted">${safe(dateLabel(o.createdAt))}</span></div><p class="muted">${safe(o.store||"")} • ${safe(o.paymentMethod||"")} • ${safe(o.paymentStatus||"")} • Status: <b>${safe(o.status||"Pending")}</b></p><div class="status-track">${stages.map((st,i)=>`<span class="${idx>=i?"done":""}">${st}</span>`).join("")}</div><div>${(o.items||[]).map(i=>`<div class="cartitem"><span>${safe(i.name)} × ${safe(i.quantity)}</span><b>₹${money(Number(i.unitPrice||0)*Number(i.quantity||0))}</b></div>`).join("")}</div><div class="total">Total: ₹${money(o.total)}</div><p class="muted">Delivery: ${safe(o.deliveryAddress||"Not available")}</p><button type="button" class="primary" data-reorder="${safe(o.id)}">Buy Again</button></div>`}).join("");list.querySelectorAll("[data-reorder]").forEach(b=>b.onclick=()=>{const order=records.find(o=>o.id===b.dataset.reorder);if(!order)return;let added=0;for(const item of order.items||[]){const p=products.find(x=>x.id===item.productId&&visibleIn(x,order.store||currentStore));if(p){carts[order.store||currentStore][p.id]=(carts[order.store||currentStore][p.id]||0)+Number(item.quantity||1);added++;}}if(!added){status.textContent="These products are no longer available in this store.";return;}currentStore=order.store||currentStore;setStore(currentStore);renderCart();openCart();});
-    }catch(err){status.textContent="Could not load your orders. Please check your account access or try again later.";console.error("Customer order history failed:",err);}
-  }
-  function renderOrderDetails(orderId){
-    const o=adminOrderRecords.find(x=>x.id===orderId);
-    if(!o)return;
-    const items=Array.isArray(o.items)?o.items:[];
-    const itemMarkup=items.length?items.map(i=>{
-      const currentProduct=products.find(p=>p.id===i.productId);
-      const image=i.image||currentProduct?.image||"https://placehold.co/160x160?text=Product";
-      const category=i.category||currentProduct?.category||"—";
-      const quantity=Number(i.quantity||0),unitPrice=Number(i.unitPrice||0);
-      return "<div class='order-detail-item'><img src='"+safe(image)+"' alt='"+safe(i.name||"Product")+"' onerror=\"this.src='https://placehold.co/160x160?text=Product'\"><div><b>"+safe(i.name||currentProduct?.name||"Product")+"</b><div class='muted'>Category: "+safe(category)+"</div><div class='muted'>Quantity: "+safe(quantity)+" "+safe(i.unit||currentProduct?.unit||"")+"</div><div class='muted'>Price: ₹"+money(unitPrice)+" each</div><b>Subtotal: ₹"+money(quantity*unitPrice)+"</b></div></div>";
-    }).join(""):"<p class='muted'>No product items were saved with this order.</p>";
-    const paymentMethod=o.paymentMethod==="UPI"?"UPI Payment":o.paymentMethod==="COD"?"Cash on Delivery":(o.paymentMethod||"Not recorded");
-    const paymentStatus=o.paymentStatus==="pending_verification"?"Pending verification":o.paymentStatus==="cash_on_delivery"?"Cash on delivery":(o.paymentStatus||"Not recorded");
-    const location=o.mapUrl?"<a href='"+safe(o.mapUrl)+"' target='_blank' rel='noopener'>Open delivery location</a>":(o.latitude&&o.longitude?"Location coordinates saved":"No map location saved");
-    $("orderDetailTitle").textContent="Order #"+o.id.slice(0,8);
-    $("orderDetailContent").innerHTML=
-      "<div class='order-detail-grid'>"+
-      "<div class='order-detail-card'><h4>Customer Details</h4><b>"+safe(o.name||"—")+"</b><p class='muted'>Shop: "+safe(o.shop||"—")+"</p><p class='muted'>Mobile: "+safe(o.phone||"—")+"</p><p class='muted'>Email: "+safe(o.customerEmail||"—")+"</p></div>"+
-      "<div class='order-detail-card'><h4>Delivery Details</h4><p class='muted'>"+safe(o.deliveryAddress||"Address not available")+"</p><p class='muted'>Delivery type: "+safe(o.deliveryMethod||"—")+"</p><p>"+location+"</p></div>"+
-      "<div class='order-detail-card'><h4>Payment & Order Status</h4><p class='muted'>Store: "+safe(o.store||"—")+"</p><p class='muted'>Payment: "+safe(paymentMethod)+"</p><p class='muted'>Payment status: "+safe(paymentStatus)+"</p><p class='muted'>Order status: "+safe(o.status||"Pending")+"</p><p class='muted'>Date: "+safe(dateLabel(o.createdAt))+"</p></div>"+
-      "<div class='order-detail-card'><h4>Customer Note</h4><p class='muted'>"+safe(o.notes||"No special instructions")+"</p></div>"+
-      "</div><div class='order-detail-card' style='margin-top:12px'><h4>Payment Screenshot</h4>"+(o.paymentScreenshot?"<a href='"+safe(o.paymentScreenshot)+"' target='_blank' rel='noopener'><img src='"+safe(o.paymentScreenshot)+"' alt='Customer payment screenshot' style='display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:10px;background:#fff'></a>":"<p class='muted'>No payment screenshot attached to this order.</p>")+(o.paymentMethod==="UPI"?"<p class='muted'>Check your PhonePe/bank account independently before confirming this payment.</p><div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' class='primary' data-payment-action='confirm' data-order-id='"+safe(o.id)+"'>Confirm Payment Received</button><button type='button' class='danger' data-payment-action='reject' data-order-id='"+safe(o.id)+"'>Reject Payment</button></div>":"")+"</div><div class='order-detail-card' style='margin-top:12px'><h4>Products in this Order ("+items.length+")</h4>"+itemMarkup+"<div class='order-detail-total'>Order Total: ₹"+money(o.total)+"</div></div>";
-    $("orderDetailPanel").classList.remove("hidden");
-    $("orderDetailPanel").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  $("closeOrderDetails").onclick=()=>{$("orderDetailPanel").classList.add("hidden");};
-  $("orderDetailContent").addEventListener("click",async e=>{
-    const action=e.target.closest("[data-payment-action]");
-    if(!action||!isAdmin)return;
-    const orderId=action.dataset.orderId,decision=action.dataset.paymentAction;
-    if(!confirm(decision==="confirm"?"Have you checked your actual account and confirmed that this payment was received?":"Reject this UPI payment?"))return;
-    action.disabled=true;
-    try{
-      const update=decision==="confirm"
-        ?{paymentStatus:"verified",status:"Confirmed",paymentVerifiedAt:serverTimestamp()}
-        :{paymentStatus:"rejected",status:"Cancelled",paymentRejectedAt:serverTimestamp()};
-      const record=adminOrderRecords.find(x=>x.id===orderId),history=[...(record?.statusHistory||[]),{status:update.status,updatedAt:new Date().toISOString()}];
-      await updateDoc(doc(db,"orders",orderId),{...update,statusUpdatedAt:serverTimestamp(),statusHistory:history});
-      if(record)Object.assign(record,update,{statusHistory:history,paymentVerifiedAt:decision==="confirm"?new Date():record.paymentVerifiedAt});
-      renderOrderDetails(orderId);
-      $("ordersLoadStatus").textContent=decision==="confirm"?"Payment marked as verified. You can now process this order.":"Payment rejected; order marked Cancelled.";
-      loadOrderRecords();
-    }catch(err){alert("Could not update payment status: "+(err.code||err.message));action.disabled=false;}
-  });
-  async function loadOrderRecords(){
-    if(!isAdmin)return;
-    $("ordersLoadStatus").textContent="Loading orders...";
-    try{
-      const snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));
-      adminOrderRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
-      $("ordersLoadStatus").textContent="Showing "+adminOrderRecords.length+" order(s). Tap an order number to open full details.";
-      $("orderRows").innerHTML=adminOrderRecords.length?adminOrderRecords.map(o=>"<tr data-order-row='"+safe(o.id)+"' style='cursor:pointer'><td><button type='button' class='order-open-btn' data-open-order='"+safe(o.id)+"'>#"+safe(o.id.slice(0,8))+" · View Details</button></td><td>"+safe(o.name||o.customerEmail||"—")+"</td><td>"+safe(o.phone||"—")+"</td><td>"+safe(o.deliveryAddress||"—")+"</td><td>"+(o.mapUrl?"<a href='"+safe(o.mapUrl)+"' target='_blank' rel='noopener'>Open Map</a>":"—")+"</td><td>₹"+money(o.total)+"</td><td><select data-order-status='"+safe(o.id)+"'>"+["Pending","Confirmed","Packed","Out for Delivery","Shipped","Delivered","Cancelled"].map(v=>"<option "+((o.status||"Pending")===v?"selected":"")+" value='"+v+"'>"+v+"</option>").join("")+"</select><button type='button' class='primary' data-save-order='"+safe(o.id)+"'>Update</button></td><td>"+safe(dateLabel(o.createdAt))+"</td></tr>").join(""):"<tr><td colspan='8'>No orders found.</td></tr>";
-      $("orderRows").onclick=e=>{const openButton=e.target.closest("[data-open-order]");const row=e.target.closest("[data-order-row]");const orderId=openButton?.dataset.openOrder||(!e.target.closest("button,select,a")?row?.dataset.orderRow:null);if(orderId){try{renderOrderDetails(orderId);}catch(err){console.error("Order details could not open:",err);$("ordersLoadStatus").textContent="Order details error: "+(err.message||"Please refresh and try again.");}}};
-      document.querySelectorAll("[data-save-order]").forEach(b=>b.onclick=async()=>{const id=b.dataset.saveOrder,status=document.querySelector("[data-order-status='"+CSS.escape(id)+"']").value;b.disabled=true;try{await updateDoc(doc(db,"orders",id),{status,statusUpdatedAt:serverTimestamp()});const record=adminOrderRecords.find(o=>o.id===id);if(record)record.status=status;$("ordersLoadStatus").textContent="Order status updated to "+status+".";}catch(err){$("ordersLoadStatus").textContent="Could not update status: "+(err.code||err.message);}finally{b.disabled=false;}});
-    }catch(err){$("ordersLoadStatus").textContent="Could not load orders: "+(err.code||err.message)+". Check Firestore rules for the orders collection.";}
-  }
-  $("refreshOrders").onclick=loadOrderRecords;
-  $("customerSearch").addEventListener("input",renderCustomerRecords);
-  $("refreshCustomers").onclick=loadCustomerRecords;
-  function customerCredentials(){
-    const email=$("customerEmail").value.trim().toLowerCase();
-    const password=$("customerPassword").value;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
-    if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
-    if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
-    return {email,password};
-  }
-  $("customerLogin").onclick=async()=>{
-    const credentials=customerCredentials();if(!credentials)return;
-    $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
-    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);const tracked=await recordCustomerSignIn(result.user,false);if(!tracked)setCustomerAuthMessage("Signed in successfully, but activity tracking is waiting for Firestore Rules setup.");}
-    catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
-    finally{$("customerLogin").disabled=false;}
-  };
-  $("customerRegister").onclick=async()=>{
-    const credentials=customerCredentials();if(!credentials)return;
-    $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
-    try{const result=await createUserWithEmailAndPassword(auth,credentials.email,credentials.password);const refCode=new URLSearchParams(location.search).get("ref")||$("referralCodeInput").value.trim();if(refCode&&refCode!==result.user.uid){try{await setDoc(doc(db,"customerProfiles",result.user.uid),{referredByCode:refCode},{merge:true});await addDoc(collection(db,"referrals"),{referrerCode:refCode,referredUid:result.user.uid,referredEmail:result.user.email||"",createdAt:serverTimestamp()});}catch(refErr){console.warn("Referral attribution could not be saved:",refErr);}}const tracked=await recordCustomerSignIn(result.user,true);setCustomerAuthMessage(tracked?"Account created successfully. You can now place an order.":"Account created successfully. Activity tracking is waiting for Firestore Rules setup.");}
-    catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
-    finally{$("customerRegister").disabled=false;$("referralCodeInput").value="";}
-  };
-  $("customerLogout").onclick=async()=>{try{await signOut(auth)}catch(err){setCustomerAuthMessage(err.message)}};
-  onAuthStateChanged(auth,user=>{
-    currentUser=user;
-    isAdmin=!!user&&String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com";
-    $("adminPanel").classList.toggle("hidden",!isAdmin);
-    if(isAdmin){$("loginPanel").classList.add("hidden");$("adminStatus").textContent="Signed in: "+user.email;renderAdmin();}
-    $("customerSignedIn").classList.toggle("hidden",!user||isAdmin);
-    $("customerSignIn").classList.toggle("hidden",!!user);
-    if(user&&!isAdmin){$("referralLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(user.uid);renderWishlist();$("customerIdentity").textContent="Signed in as "+(user.email||"customer")+". You can place your order.";$("profileIdentity").textContent=user.email||"Customer account";setCustomerAuthMessage("Login successful.");loadCustomerProfile(user);if(!$("myOrdersPanel").classList.contains("hidden"))loadMyOrders();}
-    if(!user||isAdmin){$("myOrdersPanel").classList.add("hidden");$("profileIdentity").textContent="Sign in to view your account details."; }
-  });
-  function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="एक साथ 1 से 3 फोटो चुनें। पहली फोटो मुख्य होगी और बाकी फोटो प्रोडक्ट गैलरी में दिखेंगी।"}
-  async function compressGalleryImage(file){const bitmap=await createImageBitmap(file),scale=Math.min(1,360/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const data=canvas.toDataURL("image/jpeg",0.48);if(data.length>140000)throw new Error("An additional photo is too large. Choose a smaller image.");return data;}
-  async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
-  let customerProfilePhotoData="";
-  async function compressCustomerPhoto(file){
-    if(!file||!file.type.startsWith("image/"))throw new Error("Please choose a valid image.");
-    const bitmap=await createImageBitmap(file),scale=Math.min(1,320/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-    return canvas.toDataURL("image/jpeg",0.55);
-  }
-  async function loadCustomerProfile(user){
-    if(!user||user.email==="akkashyaddav@gmail.com")return;
-    $("customerProfileStatus").textContent="Loading profile photo...";
-    try{
-      const snap=await getDoc(doc(db,"customerProfiles",user.uid));
-      if(snap.exists()){
-        customerProfilePhotoData=snap.data().photo||"";
-        if(customerProfilePhotoData)$("customerProfilePhotoPreview").src=customerProfilePhotoData;
-      }
-      $("customerProfileStatus").textContent="Choose a photo and tap Save Profile Photo.";
-    }catch(err){
-      $("customerProfileStatus").textContent="Could not load profile photo. Please try again.";
-      console.error("Customer profile photo load failed:",err);
-    }
-  }
-  $("customerProfilePhoto").addEventListener("change",async e=>{
-    const file=e.target.files?.[0];if(!file)return;
-    try{
-      customerProfilePhotoData=await compressCustomerPhoto(file);
-      $("customerProfilePhotoPreview").src=customerProfilePhotoData;
-      $("customerProfileStatus").textContent="Photo selected. Tap Save Profile Photo.";
-    }catch(err){$("customerProfileStatus").textContent=err.message;}
-  });
-  $("saveCustomerProfile").onclick=async()=>{
-    if(!currentUser||currentUser.email==="akkashyaddav@gmail.com"){
-      $("customerProfileStatus").textContent="Please sign in with your customer account first.";return;
-    }
-    if(!customerProfilePhotoData){
-      $("customerProfileStatus").textContent="Please choose a profile photo first.";return;
-    }
-    const button=$("saveCustomerProfile");button.disabled=true;
-    $("customerProfileStatus").textContent="Saving profile photo...";
-    try{
-      await setDoc(doc(db,"customerProfiles",currentUser.uid),{
-        uid:currentUser.uid,email:currentUser.email||"",
-        photo:customerProfilePhotoData,profileUpdatedAt:serverTimestamp()
-      },{merge:true});
-      $("customerProfileStatus").textContent="Your profile photo has been saved.";
-    }catch(err){
-      console.error("Customer profile photo save failed:",err);
-      $("customerProfileStatus").textContent="Could not save photo. Please check Firestore Rules/permissions and try again.";
-    }finally{button.disabled=false;}
-  };
-  $("cancelEdit").onclick=resetForm;
-  populateProductCategories();
-  $("productForm").onsubmit=async e=>{
-    e.preventDefault();if(!isAdmin)return alert("Admin login required.");
-    const visibility=$("pVisibility").value,wp=$("pWholesalePrice").value,rp=$("pRetailPrice").value;
-    if((visibility==="wholesale"||visibility==="both")&&wp==="")return alert("Enter the wholesale price.");
-    if((visibility==="retail"||visibility==="both")&&rp==="")return alert("Enter the retail price.");
-    const selectedFiles=[...($("pImageFile").files||[])];
-    const existing=editingId?products.find(p=>p.id===editingId):null;
-    if(selectedFiles.length>3)return alert("एक प्रोडक्ट के लिए अधिकतम 3 फोटो चुनें।");
-    let image=existing?.image||"",images=existing?.images||[];
-    try{if(selectedFiles.length){$("imageUploadStatus").textContent="Preparing product photos...";image=await compressImage(selectedFiles[0]);images=await Promise.all(selectedFiles.slice(1).map(compressGalleryImage));}}catch(err){$("imageUploadStatus").textContent=err.message;return alert(err.message)}
-    const stockValue=$("pStock").value.trim();const item={name:$("pName").value.trim(),category:$("pCategory").value.trim(),unit:$("pUnit").value.trim(),image,images,brand:$("pBrand").value.trim(),description:$("pDescription").value.trim(),specifications:$("pSpecifications").value.trim(),features:$("pFeatures").value.split(",").map(x=>x.trim()).filter(Boolean),visibility,wholesalePrice:wp===""?null:Number(wp),retailPrice:rp===""?null:Number(rp),bulkMinQty:Number($("pBulkMinQty").value||0)||null,wholesaleBulkPrice:Number($("pWholesaleBulkPrice").value||0)||null,retailBulkPrice:Number($("pRetailBulkPrice").value||0)||null,stock:stockValue===""?null:Number(stockValue),updatedAt:serverTimestamp()};
-    try{
-      if(editingId)await updateDoc(doc(db,"products",editingId),item);else await addDoc(collection(db,"products"),{...item,createdAt:serverTimestamp()});
-      resetForm();alert("Product saved successfully.");renderAdmin()
-    }catch(err){$("imageUploadStatus").textContent="Product save failed. Please try again.";alert("Save failed: "+err.message)}
-  };
-  async function loadDashboard(){
-    $("dashboardStatus").textContent="Refreshing overview...";
-    try{
-      const [ordersSnap,customersSnap]=await Promise.all([getDocs(collection(db,"orders")),getDocs(collection(db,"customerProfiles"))]);
-      const orders=ordersSnap.docs.map(d=>d.data());
-      $("dashProducts").textContent=products.length;
-      $("dashOrders").textContent=orders.length;
-      $("dashPending").textContent=orders.filter(o=>!o.status||o.status==="Pending").length;
-      $("dashRevenue").textContent="₹"+money(orders.reduce((sum,o)=>sum+Number(o.total||0),0));
-      $("dashLowStock").textContent=products.filter(p=>p.stock!==null&&p.stock!==undefined&&Number(p.stock)<=5).length;const sales={};orders.forEach(o=>(o.items||[]).forEach(i=>{sales[i.productId||i.name]=(sales[i.productId||i.name]||0)+Number(i.quantity||0);}));$("bestSellerRows").innerHTML=Object.entries(sales).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,q])=>{const p=products.find(x=>x.id===id);return "<div>"+safe(p?.name||id)+" — "+q+" sold</div>";}).join("")||"No order item data yet.";
-      $("dashboardStatus").textContent="Overview refreshed. Registered customers: "+customersSnap.size+".";
-    }catch(err){$("dashboardStatus").textContent="Could not load overview: "+(err.code||err.message)+". Check Firestore permissions.";}
-  }
-  async function loadStockRows(){
-    $("stockRows").innerHTML=products.length?products.map(p=>"<div class='adminrow'><div><b>"+safe(p.name)+"</b><div class='muted'>Current stock: "+(p.stock===null||p.stock===undefined?"Not set":safe(p.stock))+"</div></div><input type='number' min='0' step='1' data-stock-input='"+safe(p.id)+"' value='"+(p.stock??"")+"' placeholder='Quantity'><button type='button' class='primary' data-stock-save='"+safe(p.id)+"'>Save</button></div>").join(""):"No products available.";
-    document.querySelectorAll("[data-stock-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.stockSave,input=document.querySelector("[data-stock-input='"+CSS.escape(id)+"']"),value=input.value.trim();if(value===""||!Number.isInteger(Number(value))||Number(value)<0)return alert("Enter a valid stock quantity.");b.disabled=true;try{await updateDoc(doc(db,"products",id),{stock:Number(value),updatedAt:serverTimestamp()});$("dashboardStatus").textContent="Stock updated for "+(products.find(p=>p.id===id)?.name||"product")+".";
-    }catch(err){alert("Stock update failed: "+(err.code||err.message));}finally{b.disabled=false;}});
-  }
-  async function loadCoupons(){
-    $("couponStatus").textContent="Loading coupons...";
-    try{const snap=await getDocs(query(collection(db,"coupons"),orderBy("createdAt","desc")));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));$("couponRows").innerHTML=rows.length?rows.map(c=>"<div class='adminrow'><div><b>"+safe(c.code)+"</b><div class='muted'>"+safe(c.discount)+"% off"+(c.limit?" • Limit: "+safe(c.limit):"")+"</div></div><button type='button' class='danger' data-coupon-delete='"+safe(c.id)+"'>Delete</button></div>").join(""):"No coupons created yet."; $("couponStatus").textContent="Showing "+rows.length+" coupon(s).";document.querySelectorAll("[data-coupon-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this coupon?"))return;try{await deleteDoc(doc(db,"coupons",b.dataset.couponDelete));loadCoupons();}catch(err){$("couponStatus").textContent="Could not delete coupon: "+(err.code||err.message);}});}catch(err){$("couponStatus").textContent="Could not load coupons: "+(err.code||err.message)+". Check Firestore rules for coupons collection.";}
-  }
-  $("couponForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const code=$("couponCode").value.trim().toUpperCase(),discount=Number($("couponDiscount").value),limit=$("couponLimit").value.trim();if(!code||!Number.isInteger(discount)||discount<1||discount>100)return alert("Enter a coupon code and a discount from 1 to 100.");$("couponStatus").textContent="Creating coupon...";try{await addDoc(collection(db,"coupons"),{code,discount,limit:limit?Number(limit):null,active:true,createdAt:serverTimestamp()});$("couponForm").reset();$("couponStatus").textContent="Coupon created successfully.";loadCoupons();}catch(err){$("couponStatus").textContent="Could not create coupon: "+(err.code||err.message)+". Check Firestore rules for coupons collection.";}};
-  $("refreshDashboard").onclick=loadDashboard;
-  function renderAdmin(){
-    const productsMode=adminView==="products",customersMode=adminView==="customers",ordersMode=adminView==="orders",dashboardMode=adminView==="dashboard",stockMode=adminView==="stock",couponsMode=adminView==="coupons";
-    $("productManagementView").classList.toggle("hidden",!productsMode);
-    $("customerManagementView").classList.toggle("hidden",!customersMode);
-    $("ordersManagementView").classList.toggle("hidden",!ordersMode);
-    $("dashboardManagementView").classList.toggle("hidden",!dashboardMode);
-    $("stockManagementView").classList.toggle("hidden",!stockMode);
-    $("couponManagementView").classList.toggle("hidden",!couponsMode);
-    if(customersMode){loadCustomerRecords();return;}
-    if(ordersMode){loadOrderRecords();return;}
-    if(dashboardMode){loadDashboard();return;}
-    if(stockMode){loadStockRows();return;}
-    if(couponsMode){loadCoupons();return;}
-    const list=products.filter(p=>visibleIn(p,productStoreView));
-    $("adminHeading").textContent=productStoreView==="wholesale"?"Wholesale Management":"Retail Management";
-    document.querySelectorAll("[data-product-store]").forEach(x=>x.classList.toggle("active",x.dataset.productStore===productStoreView));
-    $("adminProducts").innerHTML=list.length?list.map(p=>{const v=p.visibility||"both",wp=p.wholesalePrice??p.price??"—",rp=p.retailPrice??p.price??"—";return "<div class='adminrow'><div><b>"+safe(p.name)+"</b><div class='muted'>"+(v==="both"?"Both Stores":v==="wholesale"?"Wholesale Only":"Retail Only")+" • W: ₹"+money(wp==="—"?0:wp)+" • R: ₹"+money(rp==="—"?0:rp)+" • Stock: "+(p.stock??"Not set")+"</div></div><button data-edit='"+safe(p.id)+"'>Edit</button><button class='danger' data-del='"+safe(p.id)+"'>Delete</button></div>"}).join(""):"No products in this section yet.";
-    document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.edit);editingId=p.id;$("pName").value=p.name||"";$("pCategory").value=p.category||"";populateProductCategories(p.category||"");$("pUnit").value=p.unit||"";$("pStock").value=p.stock??"";$("pBrand").value=p.brand||"";$("pDescription").value=p.description||p.details||"";$("pSpecifications").value=p.specifications||"";$("pFeatures").value=Array.isArray(p.features)?p.features.join(", "):(p.features||"");$("pImageFile").value="";$("imageUploadStatus").textContent=p.image?"पुरानी फोटो बनी रहेगी। नई 1 से 3 फोटो चुनने पर वे बदल जाएंगी।":"एक साथ 1 से 3 फोटो चुनें।";$("pVisibility").value=p.visibility||"both";$("pWholesalePrice").value=p.wholesalePrice??p.price??"";$("pRetailPrice").value=p.retailPrice??p.price??"";$("pBulkMinQty").value=p.bulkMinQty??"";$("pWholesaleBulkPrice").value=p.wholesaleBulkPrice??"";$("pRetailBulkPrice").value=p.retailBulkPrice??"";$("productForm").scrollIntoView({behavior:"smooth"})});
-    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Delete this product?"))try{await deleteDoc(doc(db,"products",b.dataset.del))}catch(err){alert(err.message)}});
-  }
-  document.querySelectorAll("[data-admin-view]").forEach(b=>b.onclick=()=>{adminView=b.dataset.adminView;document.querySelectorAll("[data-admin-view]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
-  document.querySelectorAll("[data-product-store]").forEach(b=>b.onclick=()=>{productStoreView=b.dataset.productStore;document.querySelectorAll("[data-product-store]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
-  onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCart();renderWishlist();renderCompare();if($("categoryPanel").classList.contains("active"))renderCategoryTiles();if(isAdmin)renderAdmin()},err=>{$("products").innerHTML="<p>Unable to load products. Please try again later.</p>";console.error(err)});
+});
 </script>
 </body>
 </html>
