@@ -403,6 +403,7 @@ footer{border-top:1px solid #263b58}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
+<link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Smart Shopping • Wholesale & Retail</div></div></div></header>
@@ -1131,6 +1132,10 @@ Notes: ${$("buyerNote").value.trim()}`;
   let productSnapshotReceived=false;
   const productLoadFallback=setTimeout(()=>{if(!productSnapshotReceived){$("products").innerHTML="<p>Products are taking too long to load. Please check your internet connection and Firebase Firestore access.</p>";}},12000);
   onSnapshot(collection(db,"products"),snap=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);try{products=snap.docs.map(d=>({id:d.id,...d.data()}));products.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));renderProducts();renderCart();renderWishlist();renderCompare();if($("categoryPanel")&&$("categoryPanel").classList.contains("active"))renderCategoryTiles();if(isAdmin){populateProductCategories($("pCategory")?.value||"");renderAdmin();}}catch(err){console.error("Product snapshot received but UI rendering failed:",err);$("products").innerHTML="<p>Products loaded, but the page could not display them ("+safe(err.message||"display error")+"). Please send this message to support.</p>";}},err=>{productSnapshotReceived=true;clearTimeout(productLoadFallback);$("products").innerHTML="<p>Products could not load ("+safe(err.code||err.message||"Firestore error")+"). Please check Firebase Firestore Rules and internet connection.</p>";console.error("Products listener failed:",err)});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error))); }
 </script>
 </body>
 </html>
