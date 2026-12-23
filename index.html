@@ -969,7 +969,65 @@ Notes: ${$("buyerNote").value.trim()}`;
     const o=adminOrderRecords.find(x=>x.id===orderId);if(!o)return;
     const rows=(o.items||[]).map((i,n)=>"<tr><td>"+(n+1)+"</td><td>"+safe(i.name||"Product")+"</td><td>"+Number(i.quantity||0)+"</td><td>₹"+money(i.unitPrice||0)+"</td><td>₹"+money(Number(i.quantity||0)*Number(i.unitPrice||0))+"</td></tr>").join("");
     const w=window.open("","_blank","width=850,height=700");if(!w)throw new Error("Allow pop-ups to print the invoice.");
-    w.document.write("<html><head><title>Invoice</title><style>body{font:14px Arial;padding:28px;color:#172033}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}h1{color:#12345a}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2><p><b>Invoice:</b> "+safe(o.invoiceNumber)+" &nbsp; <b>Order:</b> #"+safe(orderId.slice(0,8))+"</p><p><b>Customer:</b> "+safe(o.name||"—")+"<br><b>Mobile:</b> "+safe(o.phone||"—")+"<br><b>Email:</b> "+safe(o.customerEmail||"—")+"<br><b>Address:</b> "+safe(o.deliveryAddress||"—")+"</p><p><b>Store:</b> "+safe(o.store||"—")+" &nbsp; <b>Payment:</b> "+safe(o.paymentMethod||"—")+"</p><table><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>"+rows+"</table><p class=total>Grand Total: ₹"+money(o.total)+"</p><p>Tax is not separately calculated in this invoice.</p><button onclick=window.print()>Print / Save as PDF</button></body></html>");w.document.close();
+    w.document.write("<html><head><title>Invoice</title><style>body{font:14px Arial;padding:28px;color:#172033}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}h1{color:#12345a}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}
+/* Compact premium controls across the customer app */
+button{
+  border:1px solid #304967;
+  border-radius:12px;
+  font-weight:750;
+  letter-spacing:.05px;
+  box-shadow:0 3px 10px #0003;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+button:not(:disabled):hover{
+  border-color:#4c8acb;
+  box-shadow:0 6px 16px #087cff20;
+  filter:brightness(1.07);
+}
+button:disabled{box-shadow:none;opacity:.55}
+button.primary,.primary,.top-search button{
+  border-color:#2788f5;
+  background:linear-gradient(135deg,#1688ff,#155ac5);
+  box-shadow:0 4px 13px #087cff30;
+}
+button.light,.light,.compare-pick{
+  border-color:#38516f;
+  background:linear-gradient(145deg,#1b2c42,#111d2d);
+  color:#dceaff;
+}
+button.danger,.danger{
+  border-color:#874050;
+  background:linear-gradient(145deg,#642b38,#3d1b26);
+  color:#ffe1e6;
+}
+.quick-access-grid{gap:8px}
+.quick-access-grid button{
+  min-height:66px;
+  padding:7px 4px;
+  gap:4px;
+  border-radius:12px;
+  font-size:10.5px;
+  background:linear-gradient(150deg,#17283d,#0d1725);
+  border:1px solid #304968;
+  box-shadow:0 4px 12px #0005;
+}
+.quick-access-grid button:hover{
+  transform:translateY(-2px);
+  border-color:#4b8ed2;
+  background:linear-gradient(150deg,#1d3551,#102139);
+}
+.quick-access-icon{font-size:19px;line-height:1}
+.quick-access-heart{font-size:22px;line-height:1}
+.profile-page .quick-access-grid{gap:8px}
+.profile-page .quick-access-grid button{min-height:66px;padding:7px 4px;border-radius:12px}
+@media(max-width:380px){
+  .quick-access-grid{gap:5px}
+  .quick-access-grid button{min-height:61px;padding:6px 2px;font-size:9.5px}
+  .quick-access-icon{font-size:17px}
+  .quick-access-heart{font-size:20px}
+}
+
+</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2><p><b>Invoice:</b> "+safe(o.invoiceNumber)+" &nbsp; <b>Order:</b> #"+safe(orderId.slice(0,8))+"</p><p><b>Customer:</b> "+safe(o.name||"—")+"<br><b>Mobile:</b> "+safe(o.phone||"—")+"<br><b>Email:</b> "+safe(o.customerEmail||"—")+"<br><b>Address:</b> "+safe(o.deliveryAddress||"—")+"</p><p><b>Store:</b> "+safe(o.store||"—")+" &nbsp; <b>Payment:</b> "+safe(o.paymentMethod||"—")+"</p><table><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>"+rows+"</table><p class=total>Grand Total: ₹"+money(o.total)+"</p><p>Tax is not separately calculated in this invoice.</p><button onclick=window.print()>Print / Save as PDF</button></body></html>");w.document.close();
   }
   function renderOrderDetails(orderId){
     const o=adminOrderRecords.find(x=>x.id===orderId);
