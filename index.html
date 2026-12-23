@@ -551,7 +551,7 @@ const firebaseConfig = {
     $("heroText").textContent=store==="wholesale"?"Explore our wholesale range and place your order in just a few steps.":"Explore our retail range and place your order in just a few steps.";
     $("topSearch").value="";activeCategoryFilter="";renderProducts();renderCart();
   }
-  $("wholesaleBtn")?.onclick=()=>setStore("wholesale");$("retailBtn")?.onclick=()=>setStore("retail");
+  ($("wholesaleBtn")||{}).onclick=()=>setStore("wholesale");($("retailBtn")||{}).onclick=()=>setStore("retail");
   function switchTab(tab){
     const ids={home:"homePanel",category:"categoryPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel"};
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
@@ -566,16 +566,16 @@ const firebaseConfig = {
   function openSupport(){
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Akash Wholesale, I need help with my order."),"_blank","noopener");
   }
-  $("refreshMyOrders")?.onclick=loadMyOrders;
-  $("bottomHome")?.onclick=()=>switchTab("home");
-  $("bottomCategory")?.onclick=()=>{switchTab("category");renderCategoryTiles();};
-  $("bottomOrders")?.onclick=openOrders;
-  $("bottomCart")?.onclick=openCart;
-  $("bottomSupport")?.onclick=openProfile;
-  $("closeProfile")?.onclick=()=>switchTab("home");
-  $("profileDetailsToggle")?.onclick=()=>{const box=$("profileDetailsContent"),opening=box.classList.contains("hidden");box.classList.toggle("hidden",!opening);$("profileDetailsToggle").setAttribute("aria-expanded",String(opening));if(opening&&currentUser&&!isAdmin)loadAndApplyCustomerProfile(currentUser);};
-  $("profileOrders")?.onclick=openOrders;
-  $("profileSupport")?.onclick=openSupport;$("profileCart")?.onclick=openCart;$("profileWishlist")?.onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};
+  ($("refreshMyOrders")||{}).onclick=loadMyOrders;
+  ($("bottomHome")||{}).onclick=()=>switchTab("home");
+  ($("bottomCategory")||{}).onclick=()=>{switchTab("category");renderCategoryTiles();};
+  ($("bottomOrders")||{}).onclick=openOrders;
+  ($("bottomCart")||{}).onclick=openCart;
+  ($("bottomSupport")||{}).onclick=openProfile;
+  ($("closeProfile")||{}).onclick=()=>switchTab("home");
+  ($("profileDetailsToggle")||{}).onclick=()=>{const box=$("profileDetailsContent"),opening=box.classList.contains("hidden");box.classList.toggle("hidden",!opening);$("profileDetailsToggle").setAttribute("aria-expanded",String(opening));if(opening&&currentUser&&!isAdmin)loadAndApplyCustomerProfile(currentUser);};
+  ($("profileOrders")||{}).onclick=openOrders;
+  ($("profileSupport")||{}).onclick=openSupport;($("profileCart")||{}).onclick=openCart;($("profileWishlist")||{}).onclick=()=>{const list=$("wishlistItems");const opening=list.classList.contains("hidden");list.classList.toggle("hidden",!opening);if(opening){renderWishlist();list.scrollIntoView({behavior:"smooth",block:"nearest"});}};
   function populateProductCategories(selected=""){
     const values=[...STORE_CATEGORIES];if(selected&&!values.includes(selected))values.push(selected);
     $("pCategory").innerHTML='<option value="">कैटेगरी चुनें *</option>'+values.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");$("pCategory").value=selected||"";
@@ -596,13 +596,13 @@ const firebaseConfig = {
   function renderWishlist(){const box=$("wishlistItems");if(!box)return;const list=wishlistIds.map(id=>products.find(p=>p.id===id)).filter(Boolean);box.innerHTML=list.length?`<div class="wishlist-heading"><b>My Wishlist</b><span class="muted">${list.length} saved item(s)</span></div>`+list.map(p=>`<div class="wishlist-row"><img src="${safe(p.image||"https://placehold.co/80x80?text=Item")}" alt=""><div class="wishlist-product-info"><b>${safe(p.name)}</b><div class="muted">₹${money(priceFor(p,currentStore))}</div></div><div class="wishlist-actions"><button class="primary" data-wish-buy="${safe(p.id)}">Buy</button><button class="light" data-wish-cart="${safe(p.id)}">Add to Cart</button><button class="danger" data-wish-remove="${safe(p.id)}">Remove</button></div></div>`).join(""):"<div class=\"wishlist-empty\">Your wishlist is empty. Save products using the heart button.</div>";box.querySelectorAll("[data-wish-buy]").forEach(b=>b.onclick=()=>{const id=b.dataset.wishBuy;if(!products.some(p=>p.id===id))return;carts[currentStore][id]=Math.max(1,carts[currentStore][id]||0);renderCart();openCart();});box.querySelectorAll("[data-wish-cart]").forEach(b=>b.onclick=()=>{const id=b.dataset.wishCart;if(!products.some(p=>p.id===id))return;carts[currentStore][id]=(carts[currentStore][id]||0)+1;renderCart();b.textContent="Added ✓";});box.querySelectorAll("[data-wish-remove]").forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wishRemove));}
   function toggleCompare(id){if(compareIds.includes(id))compareIds=compareIds.filter(x=>x!==id);else{if(compareIds.length>=3)return alert("Compare up to 3 products at a time.");compareIds.push(id);}renderCompare();}
   function renderCompare(){const box=$("comparePanel"),content=$("compareContent");const list=compareIds.map(id=>products.find(p=>p.id===id)).filter(Boolean);box.classList.toggle("hidden",!list.length);content.innerHTML=list.length?`<div class="customer-table-wrap"><table class="compare-table"><tr><th>Feature</th>${list.map(p=>`<th>${safe(p.name)}</th>`).join("")}</tr><tr><td>Price</td>${list.map(p=>`<td>₹${money(priceFor(p,currentStore))}</td>`).join("")}</tr><tr><td>Brand</td>${list.map(p=>`<td>${safe(p.brand||"—")}</td>`).join("")}</tr><tr><td>Category</td>${list.map(p=>`<td>${safe(p.category||"—")}</td>`).join("")}</tr><tr><td>Unit</td>${list.map(p=>`<td>${safe(p.unit||"—")}</td>`).join("")}</tr><tr><td>Stock</td>${list.map(p=>`<td>${safe(p.stock??"—")}</td>`).join("")}</tr></table></div>`:"";}
-  $("clearCompare")?.onclick=()=>{compareIds=[];renderCompare();};
+  ($("clearCompare")||{}).onclick=()=>{compareIds=[];renderCompare();};
   function renderProducts(){
     const term=$("topSearch").value.trim().toLowerCase(),cat=activeCategoryFilter;
     const shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||(p.name||"").toLowerCase().includes(term))&&(!cat||(cat==="अन्य"?(!STORE_CATEGORIES.filter(c=>c!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(c)).includes(p.category||"")):p.category===cat)));
     $("products").innerHTML=shown.length?shown.map(p=>`<article class="card" data-product-open="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details"><img src="${safe(p.image||"https://placehold.co/500x350?text=Product")}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350?text=Product'"><div class="cardbody"><div class="name">${safe(p.name)}</div><div class="price">₹${money(priceFor(p,currentStore))} <span class="muted">/ ${safe(p.unit||"unit")}</span></div><div class="muted">${safe(p.category||"Other")}</div><div class="qtyrow product-actions"><button class="primary" data-buy="${safe(p.id)}">Buy Now</button><button class="light" data-add="${safe(p.id)}">Add to Cart</button></div></div></article>`).join(""):"<p>No products available in this store yet.</p>";
     document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));document.querySelectorAll("[data-wish]").forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wish));document.querySelectorAll("[data-compare]").forEach(b=>b.onclick=()=>toggleCompare(b.dataset.compare));document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buyNow(b.dataset.buy));
-    $("products")?.onclick=e=>{if(e.target.closest("[data-add],[data-buy],[data-wish],[data-compare]"))return;const card=e.target.closest("[data-product-open]");if(card)openProductDetails(card.dataset.productOpen)};
+    ($("products")||{}).onclick=e=>{if(e.target.closest("[data-add],[data-buy],[data-wish],[data-compare]"))return;const card=e.target.closest("[data-product-open]");if(card)openProductDetails(card.dataset.productOpen)};
     $("products").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-product-open]")){e.preventDefault();openProductDetails(e.target.dataset.productOpen)}};
 
 
@@ -618,23 +618,23 @@ const firebaseConfig = {
   }
   function renderRelatedProducts(p){const related=products.filter(x=>x.id!==p.id&&visibleIn(x,currentStore)&&p.category&&x.category===p.category).slice(0,8);$("relatedProducts").innerHTML=related.length?related.map(x=>'<article class="related-card" data-related-id="'+safe(x.id)+'"><img src="'+safe(x.image||"https://placehold.co/200x150?text=Product")+'" alt="'+safe(x.name)+'"><b>'+safe(x.name)+'</b><span class="muted">₹'+money(priceFor(x,currentStore))+'</span></article>').join(""):"<p class='muted'>More products from this category will appear here.</p>";$("relatedProducts").querySelectorAll("[data-related-id]").forEach(el=>el.onclick=()=>openProductDetails(el.dataset.relatedId));}
   function openProductDetails(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;selectedDetailProductId=id;$("detailWishlist").textContent=wishlistIds.includes(id)?"♥ Saved":"♡ Wishlist";$("priceAlertTarget").value="";$("priceAlertStatus").textContent="";reviewPhotoData="";$("reviewPhoto").value="";$("reviewPhotoPreview").style.display="none";$("reviewText").value="";$("reviewStatus").textContent="";$("detailPinCode").value="";$("detailDeliveryStatus").textContent="";$("productDetailName").textContent=p.name||"Product Details";renderProductGallery(p);$("productDetailPrice").textContent="₹"+money(priceFor(p,currentStore))+" / "+(p.unit||"unit");if(Number(p.bulkMinQty)>1){$("productDetailPrice").textContent+=" · Bulk rate from "+p.bulkMinQty+" units: ₹"+money(priceForQty(p,currentStore,Number(p.bulkMinQty)));}$("productDetailCategory").textContent=(p.category||"Other")+" · "+(currentStore==="wholesale"?"Wholesale":"Retail");$("productDetailDescription").textContent=p.description||p.details||"Product description has not been added yet.";const f=Array.isArray(p.features)?p.features:(typeof p.features==="string"?p.features.split(/[,\n]/).map(x=>x.trim()).filter(Boolean):[]);$("productDetailFeatures").innerHTML=[["Brand",p.brand],["Stock",p.stock===null||p.stock===undefined?"":p.stock],["Specifications",p.specifications],["Unit",p.unit]].filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=="").map(x=>"<p><b>"+safe(x[0])+":</b> "+safe(x[1])+"</p>").join("")+(f.length?"<b>Features</b><ul>"+f.map(x=>"<li>"+safe(x)+"</li>").join("")+"</ul>":"");$("productDetailFullInfo").innerHTML="<p>"+safe(p.description||p.details||"No additional description available.")+"</p>"+(p.specifications?"<p><b>Specifications:</b> "+safe(p.specifications)+"</p>":"");$("reviewLoginNote").textContent=currentUser&&currentUser.email!=="akkashyaddav@gmail.com"?"Signed in as "+(currentUser.email||"customer")+". You can submit one review per product and update it later.":"Please sign in with your customer account to add a review.";renderRelatedProducts(p);$("productDetailOverlay").classList.remove("hidden");document.body.style.overflow="hidden";loadProductReviews(id);}
-  $("detailWishlist")?.onclick=()=>{if(selectedDetailProductId)toggleWishlist(selectedDetailProductId);};$("detailCompare")?.onclick=()=>{if(selectedDetailProductId){toggleCompare(selectedDetailProductId);$("productDetailOverlay").classList.add("hidden");document.body.style.overflow="";$("comparePanel").scrollIntoView({behavior:"smooth"});}};
-  $("savePriceAlert")?.onclick=async()=>{if(!currentUser||isAdmin){$("priceAlertStatus").textContent="Please sign in with a customer account to save a price alert.";return;}const p=products.find(x=>x.id===selectedDetailProductId);const target=Number($("priceAlertTarget").value);if(!p||!Number.isFinite(target)||target<=0){$("priceAlertStatus").textContent="Enter a valid target price.";return;}try{await addDoc(collection(db,"priceAlerts"),{customerUid:currentUser.uid,email:currentUser.email||"",productId:p.id,productName:p.name,store:currentStore,currentPrice:priceFor(p,currentStore),targetPrice:target,active:true,createdAt:serverTimestamp()});$("priceAlertStatus").textContent="Price alert request saved. Automatic messages require Firebase notification setup.";}catch(err){$("priceAlertStatus").textContent="Could not save alert. Check Firestore Rules for priceAlerts.";}};
+  ($("detailWishlist")||{}).onclick=()=>{if(selectedDetailProductId)toggleWishlist(selectedDetailProductId);};($("detailCompare")||{}).onclick=()=>{if(selectedDetailProductId){toggleCompare(selectedDetailProductId);$("productDetailOverlay").classList.add("hidden");document.body.style.overflow="";$("comparePanel").scrollIntoView({behavior:"smooth"});}};
+  ($("savePriceAlert")||{}).onclick=async()=>{if(!currentUser||isAdmin){$("priceAlertStatus").textContent="Please sign in with a customer account to save a price alert.";return;}const p=products.find(x=>x.id===selectedDetailProductId);const target=Number($("priceAlertTarget").value);if(!p||!Number.isFinite(target)||target<=0){$("priceAlertStatus").textContent="Enter a valid target price.";return;}try{await addDoc(collection(db,"priceAlerts"),{customerUid:currentUser.uid,email:currentUser.email||"",productId:p.id,productName:p.name,store:currentStore,currentPrice:priceFor(p,currentStore),targetPrice:target,active:true,createdAt:serverTimestamp()});$("priceAlertStatus").textContent="Price alert request saved. Automatic messages require Firebase notification setup.";}catch(err){$("priceAlertStatus").textContent="Could not save alert. Check Firestore Rules for priceAlerts.";}};
   $("detailPinCode").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,6));
-  $("checkDetailPin")?.onclick=()=>{const pin=$("detailPinCode").value.trim();if(!/^[0-9]{6}$/.test(pin)){$("detailDeliveryStatus").textContent="Please enter a valid 6-digit PIN code.";return;}const pinInput=$("addressPin");if(pinInput)pinInput.value=pin;$("detailDeliveryStatus").textContent="PIN saved for checkout. Complete your full delivery address and confirm delivery when placing the order.";};
+  ($("checkDetailPin")||{}).onclick=()=>{const pin=$("detailPinCode").value.trim();if(!/^[0-9]{6}$/.test(pin)){$("detailDeliveryStatus").textContent="Please enter a valid 6-digit PIN code.";return;}const pinInput=$("addressPin");if(pinInput)pinInput.value=pin;$("detailDeliveryStatus").textContent="PIN saved for checkout. Complete your full delivery address and confirm delivery when placing the order.";};
   $("reviewPhoto").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){ $("reviewStatus").textContent="Please choose an image file.";return;}try{const bmp=await createImageBitmap(file),scale=Math.min(1,600/Math.max(bmp.width,bmp.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();reviewPhotoData=canvas.toDataURL("image/jpeg",0.62);if(reviewPhotoData.length>450000)throw new Error("Photo is too large. Please choose a smaller photo.");$("reviewPhotoPreview").src=reviewPhotoData;$("reviewPhotoPreview").style.display="block";$("reviewStatus").textContent="Photo ready to upload.";}catch(err){reviewPhotoData="";$("reviewStatus").textContent=err.message||"Could not prepare this photo.";e.target.value="";}};
   $("productReviewForm").onsubmit=async e=>{e.preventDefault();const id=selectedDetailProductId;if(!id)return;if(!currentUser||currentUser.email==="akkashyaddav@gmail.com"){$("reviewStatus").textContent="Please sign in with your customer account first.";return;}const textReview=$("reviewText").value.trim(),rating=Number($("reviewRating").value);if(!textReview){$("reviewStatus").textContent="Please write your review.";return;}const btn=$("submitProductReview");btn.disabled=true;$("reviewStatus").textContent="Submitting review...";try{await setDoc(doc(db,"products",id,"reviews",currentUser.uid),{customerUid:currentUser.uid,customerName:currentUser.displayName||currentUser.email?.split("@")[0]||"Customer",rating,text:textReview,photo:reviewPhotoData||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});$("reviewStatus").textContent="Your review has been saved.";reviewPhotoData="";$("reviewPhoto").value="";$("reviewPhotoPreview").style.display="none";$("reviewText").value="";await loadProductReviews(id);}catch(err){console.error("Review save failed",err);$("reviewStatus").textContent="Review could not be saved. Firestore Rules must allow signed-in customers to write their own product review.";}finally{btn.disabled=false;}};
   function closeProductDetails(){$("productDetailOverlay").classList.add("hidden");document.body.style.overflow="";selectedDetailProductId=null;}
-  $("closeProductDetail")?.onclick=closeProductDetails;$("productDetailOverlay")?.onclick=e=>{if(e.target===$("productDetailOverlay"))closeProductDetails()};$("detailAddCart")?.onclick=()=>{if(selectedDetailProductId){addToCart(selectedDetailProductId);closeProductDetails()}};$("detailBuyNow")?.onclick=()=>{if(selectedDetailProductId){const id=selectedDetailProductId;closeProductDetails();buyNow(id)}};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("productDetailOverlay").classList.contains("hidden"))closeProductDetails()});
+  ($("closeProductDetail")||{}).onclick=closeProductDetails;($("productDetailOverlay")||{}).onclick=e=>{if(e.target===$("productDetailOverlay"))closeProductDetails()};($("detailAddCart")||{}).onclick=()=>{if(selectedDetailProductId){addToCart(selectedDetailProductId);closeProductDetails()}};($("detailBuyNow")||{}).onclick=()=>{if(selectedDetailProductId){const id=selectedDetailProductId;closeProductDetails();buyNow(id)}};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("productDetailOverlay").classList.contains("hidden"))closeProductDetails()});
   function addToCart(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore)),q=Math.max(1,parseInt($("qty-"+id)?.value||"1",10));if(!p)return;carts[currentStore][id]=(carts[currentStore][id]||0)+q;renderCart();}
   function buyNow(id){const p=products.find(x=>x.id===id&&visibleIn(x,currentStore));if(!p)return;carts[currentStore][id]=Math.max(1,carts[currentStore][id]||0);renderCart();openCart();}
   let checkoutStep=1;
   function showCheckoutStep(step){checkoutStep=Math.max(1,Math.min(4,step));document.querySelectorAll(".checkout-step").forEach((el,i)=>el.classList.toggle("hidden",i!==checkoutStep-1));document.querySelectorAll("[data-checkout-step]").forEach((el,i)=>el.classList.toggle("active",i===checkoutStep-1));$("checkoutBack").disabled=checkoutStep===1;$("checkoutNext").textContent=checkoutStep===4?"Payment & Order":"Continue";}
-  function setupCheckoutWizard(){const panel=$("orderPanel"),form=panel.querySelector(".formgrid");if(!form)return;const customer=["buyerName","shopName","buyerPhone"].map(id=>$(id));const address=$("manualAddressFields").parentElement;const note=$("buyerNote");const payment=document.querySelector('input[name="paymentMethod"]');const paymentBlock=payment?.closest(".full")||panel.querySelector(".payment-options")?.closest(".full");if(!paymentBlock){console.error("Checkout payment block not found; keeping checkout form intact.");return;}const cartItems=$("cartItems"),total=panel.querySelector(".total"),upi=$("upiPaymentPanel"),send=$("sendOrder");const makeStep=()=>{const box=document.createElement("section");box.className="checkout-step";return box;};const steps=[makeStep(),makeStep(),makeStep(),makeStep()];steps[0].append(cartItems,total);customer.forEach(n=>steps[1].appendChild(n));steps[2].append(address,note);steps[3].append(paymentBlock,upi,send);form.replaceWith(...steps);const progress=document.createElement("div");progress.className="checkout-progress";progress.setAttribute("aria-label","Checkout progress");progress.innerHTML='<span data-checkout-step aria-label="Step 1"></span><span data-checkout-step aria-label="Step 2"></span><span data-checkout-step aria-label="Step 3"></span><span data-checkout-step aria-label="Step 4"></span>';panel.insertBefore(progress,steps[0]);const nav=document.createElement("div");nav.className="checkout-nav";nav.innerHTML='<button type="button" class="light" id="checkoutBack">Back</button><button type="button" class="primary" id="checkoutNext">Continue</button>';panel.appendChild(nav);$("checkoutBack")?.onclick=()=>showCheckoutStep(checkoutStep-1);$("checkoutNext")?.onclick=()=>{if(checkoutStep===1){const entries=Object.entries(carts[currentStore]).filter(([,q])=>q>0);if(!entries.length)return alert("Please add a product to your cart.");}if(checkoutStep===2){if(!$("buyerName").value.trim()||!$("buyerPhone").value.trim())return alert("Please enter your name and mobile number.");}if(checkoutStep===3&&!collectDeliveryAddress())return alert("Please complete your delivery address, including the 6-digit PIN code.");showCheckoutStep(checkoutStep+1);};showCheckoutStep(1);}
+  function setupCheckoutWizard(){const panel=$("orderPanel"),form=panel.querySelector(".formgrid");if(!form)return;const customer=["buyerName","shopName","buyerPhone"].map(id=>$(id));const address=$("manualAddressFields").parentElement;const note=$("buyerNote");const payment=document.querySelector('input[name="paymentMethod"]');const paymentBlock=payment?.closest(".full")||panel.querySelector(".payment-options")?.closest(".full");if(!paymentBlock){console.error("Checkout payment block not found; keeping checkout form intact.");return;}const cartItems=$("cartItems"),total=panel.querySelector(".total"),upi=$("upiPaymentPanel"),send=$("sendOrder");const makeStep=()=>{const box=document.createElement("section");box.className="checkout-step";return box;};const steps=[makeStep(),makeStep(),makeStep(),makeStep()];steps[0].append(cartItems,total);customer.forEach(n=>steps[1].appendChild(n));steps[2].append(address,note);steps[3].append(paymentBlock,upi,send);form.replaceWith(...steps);const progress=document.createElement("div");progress.className="checkout-progress";progress.setAttribute("aria-label","Checkout progress");progress.innerHTML='<span data-checkout-step aria-label="Step 1"></span><span data-checkout-step aria-label="Step 2"></span><span data-checkout-step aria-label="Step 3"></span><span data-checkout-step aria-label="Step 4"></span>';panel.insertBefore(progress,steps[0]);const nav=document.createElement("div");nav.className="checkout-nav";nav.innerHTML='<button type="button" class="light" id="checkoutBack">Back</button><button type="button" class="primary" id="checkoutNext">Continue</button>';panel.appendChild(nav);($("checkoutBack")||{}).onclick=()=>showCheckoutStep(checkoutStep-1);($("checkoutNext")||{}).onclick=()=>{if(checkoutStep===1){const entries=Object.entries(carts[currentStore]).filter(([,q])=>q>0);if(!entries.length)return alert("Please add a product to your cart.");}if(checkoutStep===2){if(!$("buyerName").value.trim()||!$("buyerPhone").value.trim())return alert("Please enter your name and mobile number.");}if(checkoutStep===3&&!collectDeliveryAddress())return alert("Please complete your delivery address, including the 6-digit PIN code.");showCheckoutStep(checkoutStep+1);};showCheckoutStep(1);}
   setupCheckoutWizard();
   let appliedCoupon=null;
   async function applyCartCoupon(){const code=$("couponApplyCode").value.trim().toUpperCase();if(!code){$("couponApplyStatus").textContent="Enter a coupon code first.";return;}$("couponApplyStatus").textContent="Checking coupon...";try{const snap=await getDocs(collection(db,"coupons"));const match=snap.docs.find(d=>String(d.data().code||"").toUpperCase()===code&&d.data().active!==false);if(!match){appliedCoupon=null;$("couponApplyStatus").textContent="Invalid or inactive coupon code.";renderCart();return;}const coupon=match.data();if(coupon.limit&&Number(coupon.usedCount||0)>=Number(coupon.limit)){appliedCoupon=null;$("couponApplyStatus").textContent="This coupon has reached its usage limit.";renderCart();return;}appliedCoupon={id:match.id,code,discount:Number(coupon.discount||0)};$("couponApplyStatus").textContent="Coupon "+code+" applied: "+appliedCoupon.discount+"% off.";renderCart();}catch(e){$("couponApplyStatus").textContent="Could not verify coupon: "+(e.code||e.message);}}
-  $("applyCouponBtn")?.onclick=applyCartCoupon;
+  ($("applyCouponBtn")||{}).onclick=applyCartCoupon;
   function renderCart(){
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
@@ -654,8 +654,8 @@ const firebaseConfig = {
     deliveryLatitude=null;deliveryLongitude=null;
     $("locationStatus").textContent=mode==="gps"?"Getting your location. Please allow location access in your browser.":"Enter your complete delivery address in the fields below.";
   }
-  $("enterManualAddress")?.onclick=()=>chooseAddressMode("manual");
-  $("useCurrentLocation")?.onclick=()=>{
+  ($("enterManualAddress")||{}).onclick=()=>chooseAddressMode("manual");
+  ($("useCurrentLocation")||{}).onclick=()=>{
     chooseAddressMode("gps");
     if(!navigator.geolocation){$("locationStatus").textContent="Location is not supported. Please enter your address manually.";return;}
     $("useCurrentLocation").disabled=true;
@@ -705,7 +705,7 @@ const firebaseConfig = {
     $("sendOrder").textContent=isUpi?"Upload Screenshot & Send Order on WhatsApp":"Place Order on WhatsApp";
     $("orderSendHint").textContent=isUpi?"UPI order will be saved as Pending Verification before WhatsApp opens.":"Review your order in WhatsApp and tap Send to confirm.";
   }));
-  $("sendOrder")?.onclick=async()=>{
+  ($("sendOrder")||{}).onclick=async()=>{
     if(!currentUser){$("customerAuthPanel").scrollIntoView({behavior:"smooth"});setCustomerAuthMessage("Please sign in with your email and password before placing an order.");return alert("Customer login is required before ordering.");}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));
     if(!entries.length)return alert("Please add products to your cart first.");
@@ -762,7 +762,7 @@ Notes: ${$("buyerNote").value.trim()}`;
   };
   $("topSearch").addEventListener("input",renderProducts);$("topSearchBtn").addEventListener("click",()=>{renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});$("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});}});
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  $("voiceSearchBtn")?.onclick=()=>{
+  ($("voiceSearchBtn")||{}).onclick=()=>{
     if(!SpeechRecognition){$("voiceSearchStatus").textContent="आपके ब्राउज़र में Voice Search उपलब्ध नहीं है। Chrome में खोलकर कोशिश करें।";return;}
     const recognition=new SpeechRecognition();recognition.lang="hi-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
     $("voiceSearchBtn").classList.add("listening");$("voiceSearchStatus").textContent="बोलिए, प्रोडक्ट का नाम सुन रहा हूँ...";
@@ -772,7 +772,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     try{recognition.start();}catch(err){$("voiceSearchBtn").classList.remove("listening");$("voiceSearchStatus").textContent="Voice Search शुरू नहीं हो पाई। दोबारा कोशिश करें।";}
   };
   function showOwnerLogin(){const panel=$("loginPanel");if(!panel)return;panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"center"});const email=$("adminEmail");if(email)email.focus({preventScroll:true});}function openAdminLoginFromSecretRoute(){if(location.hash==="#admin-login")showOwnerLogin();}window.addEventListener("hashchange",openAdminLoginFromSecretRoute);openAdminLoginFromSecretRoute();
-  $("logout")?.onclick=()=>signOut(auth);
+  ($("logout")||{}).onclick=()=>signOut(auth);
   function setCustomerAuthMessage(message){$("customerAuthMessage").textContent=message;}
   async function recordCustomerSignIn(user, isNewAccount=false){
     if(!user || user.email==="akkashyaddav@gmail.com") return;
@@ -855,7 +855,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     $("orderDetailPanel").classList.remove("hidden");
     $("orderDetailPanel").scrollIntoView({behavior:"smooth",block:"start"});
   }
-  $("closeOrderDetails")?.onclick=()=>{$("orderDetailPanel").classList.add("hidden");};
+  ($("closeOrderDetails")||{}).onclick=()=>{$("orderDetailPanel").classList.add("hidden");};
   $("orderDetailContent").addEventListener("click",async e=>{
     if(!isAdmin)return;
     const saveMode=e.target.closest("[data-save-invoice-mode]");if(saveMode){const id=saveMode.dataset.saveInvoiceMode,mode=$("[data-invoice-mode='"+CSS.escape(id)+"']").value;saveMode.disabled=true;try{await updateDoc(doc(db,"orders",id),{invoiceMode:mode});const rec=adminOrderRecords.find(x=>x.id===id);if(rec)rec.invoiceMode=mode;$("ordersLoadStatus").textContent="Invoice setting saved.";}catch(err){alert("Could not save: "+err.message);}finally{saveMode.disabled=false;}return;}
@@ -894,15 +894,15 @@ Notes: ${$("buyerNote").value.trim()}`;
       const snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));
       adminOrderRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
       renderAdminOrderRows();
-      $("orderRows")?.onclick=e=>{const openButton=e.target.closest("[data-open-order]");const row=e.target.closest("[data-order-row]");const orderId=openButton?.dataset.openOrder||(!e.target.closest("button,select,a")?row?.dataset.orderRow:null);if(orderId){try{renderOrderDetails(orderId);}catch(err){console.error("Order details could not open:",err);$("ordersLoadStatus").textContent="Order details error: "+(err.message||"Please refresh and try again.");}}};
+      ($("orderRows")||{}).onclick=e=>{const openButton=e.target.closest("[data-open-order]");const row=e.target.closest("[data-order-row]");const orderId=openButton?.dataset.openOrder||(!e.target.closest("button,select,a")?row?.dataset.orderRow:null);if(orderId){try{renderOrderDetails(orderId);}catch(err){console.error("Order details could not open:",err);$("ordersLoadStatus").textContent="Order details error: "+(err.message||"Please refresh and try again.");}}};
       document.querySelectorAll("[data-save-order]").forEach(b=>b.onclick=async()=>{const id=b.dataset.saveOrder,status=document.querySelector("[data-order-status='"+CSS.escape(id)+"']").value;b.disabled=true;try{await updateDoc(doc(db,"orders",id),{status,statusUpdatedAt:serverTimestamp()});const record=adminOrderRecords.find(o=>o.id===id);if(record)record.status=status;if(status==="Confirmed"&&record?.invoiceMode==="on_confirm"&&!record.invoiceNumber)await issueOrderInvoice(id);renderAdminOrderRows();$("ordersLoadStatus").textContent="Order status updated to "+status+".";}catch(err){$("ordersLoadStatus").textContent="Could not update status: "+(err.code||err.message);}finally{b.disabled=false;}});
     }catch(err){$("ordersLoadStatus").textContent="Could not load orders: "+(err.code||err.message)+". Check Firestore rules for the orders collection.";}
   }
   $("orderSearch").addEventListener("input",renderAdminOrderRows);
   $("orderStatusFilter").addEventListener("change",renderAdminOrderRows);
-  $("refreshOrders")?.onclick=loadOrderRecords;
+  ($("refreshOrders")||{}).onclick=loadOrderRecords;
   $("customerSearch").addEventListener("input",renderCustomerRecords);
-  $("refreshCustomers")?.onclick=loadCustomerRecords;
+  ($("refreshCustomers")||{}).onclick=loadCustomerRecords;
   let customerAuthMode="signin";
   function setCustomerAuthMode(mode){
     customerAuthMode=mode;
@@ -918,8 +918,8 @@ Notes: ${$("buyerNote").value.trim()}`;
     $("customerPassword").autocomplete=creating?"new-password":"current-password";
     setCustomerAuthMessage("");
   }
-  $("customerModeSignIn")?.onclick=()=>setCustomerAuthMode("signin");
-  $("customerModeRegister")?.onclick=()=>setCustomerAuthMode("register");
+  ($("customerModeSignIn")||{}).onclick=()=>setCustomerAuthMode("signin");
+  ($("customerModeRegister")||{}).onclick=()=>setCustomerAuthMode("register");
   function customerCredentials(){
     const email=$("customerEmail").value.trim().toLowerCase();
     const password=$("customerPassword").value;
@@ -939,14 +939,14 @@ Notes: ${$("buyerNote").value.trim()}`;
     }
     return {email,password};
   }
-  $("customerLogin")?.onclick=async()=>{
+  ($("customerLogin")||{}).onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
     try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);const tracked=await recordCustomerSignIn(result.user,false);if(!tracked)setCustomerAuthMessage("Signed in successfully, but activity tracking is waiting for Firestore Rules setup.");}
     catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
     finally{$("customerLogin").disabled=false;}
   };
-  $("customerRegister")?.onclick=async()=>{
+  ($("customerRegister")||{}).onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerRegister").disabled=true;setCustomerAuthMessage("Creating your account...");
     try{
@@ -959,10 +959,10 @@ Notes: ${$("buyerNote").value.trim()}`;
     catch(err){const messages={"auth/email-already-in-use":"This email already has an account. Please Sign In.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/operation-not-allowed":"Email/Password sign-in is disabled in Firebase Authentication."};setCustomerAuthMessage(messages[err.code]||("Account creation failed: "+(err.code||err.message)));}
     finally{$("customerRegister").disabled=false;}
   };
-  $("customerLogout")?.onclick=async()=>{try{await signOut(auth);$("accountDetailsStatus").textContent="You have been signed out.";}catch(err){$("accountDetailsStatus").textContent="Sign out failed: "+(err.code||err.message);}};
+  ($("customerLogout")||{}).onclick=async()=>{try{await signOut(auth);$("accountDetailsStatus").textContent="You have been signed out.";}catch(err){$("accountDetailsStatus").textContent="Sign out failed: "+(err.code||err.message);}};
   function getCustomerPrefs(){try{return JSON.parse(localStorage.getItem("akashCustomerPrefsV1")||"{}")||{};}catch(e){return {};}}
-  $("openCustomerSettings")?.onclick=()=>{const p=getCustomerPrefs();$("prefAutoFill").checked=p.autoFill!==false;$("prefCompactCards").checked=!!p.compactCards;$("prefReduceMotion").checked=!!p.reduceMotion;$("customerSettingsPanel").classList.toggle("hidden");};
-  $("saveCustomerSettings")?.onclick=()=>{const p={autoFill:$("prefAutoFill").checked,compactCards:$("prefCompactCards").checked,reduceMotion:$("prefReduceMotion").checked};try{localStorage.setItem("akashCustomerPrefsV1",JSON.stringify(p));$("products").classList.toggle("compact-cards",p.compactCards);document.body.classList.toggle("reduce-motion",p.reduceMotion);$("customerSettingsStatus").textContent="Settings saved on this device."; }catch(e){$("customerSettingsStatus").textContent="Settings save नहीं हो पाईं।";}};
+  ($("openCustomerSettings")||{}).onclick=()=>{const p=getCustomerPrefs();$("prefAutoFill").checked=p.autoFill!==false;$("prefCompactCards").checked=!!p.compactCards;$("prefReduceMotion").checked=!!p.reduceMotion;$("customerSettingsPanel").classList.toggle("hidden");};
+  ($("saveCustomerSettings")||{}).onclick=()=>{const p={autoFill:$("prefAutoFill").checked,compactCards:$("prefCompactCards").checked,reduceMotion:$("prefReduceMotion").checked};try{localStorage.setItem("akashCustomerPrefsV1",JSON.stringify(p));$("products").classList.toggle("compact-cards",p.compactCards);document.body.classList.toggle("reduce-motion",p.reduceMotion);$("customerSettingsStatus").textContent="Settings saved on this device."; }catch(e){$("customerSettingsStatus").textContent="Settings save नहीं हो पाईं।";}};
   document.body.classList.toggle("reduce-motion",!!getCustomerPrefs().reduceMotion);
 
   onAuthStateChanged(auth,user=>{
@@ -1009,7 +1009,7 @@ Notes: ${$("buyerNote").value.trim()}`;
   function resetForm(){editingId=null;$("productForm").reset();$("imageUploadStatus").textContent="एक साथ 1 से 3 फोटो चुनें। पहली फोटो मुख्य होगी और बाकी फोटो प्रोडक्ट गैलरी में दिखेंगी।"}
   async function compressGalleryImage(file){const bitmap=await createImageBitmap(file),scale=Math.min(1,360/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const data=canvas.toDataURL("image/jpeg",0.48);if(data.length>140000)throw new Error("An additional photo is too large. Choose a smaller image.");return data;}
   async function compressImage(file){if(!file||!file.type.startsWith("image/"))throw new Error("Please choose an image file.");const source=await createImageBitmap(file);const scale=Math.min(1,600/Math.max(source.width,source.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.getContext("2d").drawImage(source,0,0,canvas.width,canvas.height);source.close();const data=canvas.toDataURL("image/jpeg",0.68);if(data.length>850000)throw new Error("This photo is still too large. Please choose another photo.");return data;}
-  $("cancelEdit")?.onclick=resetForm;
+  ($("cancelEdit")||{}).onclick=resetForm;
   populateProductCategories();
   $("productForm").onsubmit=async e=>{
     e.preventDefault();if(!isAdmin)return alert("Admin login required.");
@@ -1068,7 +1068,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     try{const snap=await getDocs(query(collection(db,"coupons"),orderBy("createdAt","desc")));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));$("couponRows").innerHTML=rows.length?rows.map(c=>"<div class='adminrow'><div><b>"+safe(c.code)+"</b><div class='muted'>"+safe(c.discount)+"% off"+(c.limit?" • Limit: "+safe(c.limit):"")+"</div></div><button type='button' class='danger' data-coupon-delete='"+safe(c.id)+"'>Delete</button></div>").join(""):"No coupons created yet."; $("couponStatus").textContent="Showing "+rows.length+" coupon(s).";document.querySelectorAll("[data-coupon-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this coupon?"))return;try{await deleteDoc(doc(db,"coupons",b.dataset.couponDelete));loadCoupons();}catch(err){$("couponStatus").textContent="Could not delete coupon: "+(err.code||err.message);}});}catch(err){$("couponStatus").textContent="Could not load coupons: "+(err.code||err.message)+". Check Firestore rules for coupons collection.";}
   }
   $("couponForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const code=$("couponCode").value.trim().toUpperCase(),discount=Number($("couponDiscount").value),limit=$("couponLimit").value.trim();if(!code||!Number.isInteger(discount)||discount<1||discount>100)return alert("Enter a coupon code and a discount from 1 to 100.");$("couponStatus").textContent="Creating coupon...";try{await addDoc(collection(db,"coupons"),{code,discount,limit:limit?Number(limit):null,active:true,createdAt:serverTimestamp()});$("couponForm").reset();$("couponStatus").textContent="Coupon created successfully.";loadCoupons();}catch(err){$("couponStatus").textContent="Could not create coupon: "+(err.code||err.message)+". Check Firestore rules for coupons collection.";}};
-  $("refreshDashboard")?.onclick=loadDashboard;
+  ($("refreshDashboard")||{}).onclick=loadDashboard;
 
   const defaultHomeBanners=[
     {eyebrow:"AKASH WHOLESALE • ONLINE STORE",title:"Everything your business needs.",text:"Explore our product range and place your order in just a few steps.",button:"Shop Now",color:"#102a43"},
@@ -1085,8 +1085,8 @@ Notes: ${$("buyerNote").value.trim()}`;
   }
   function nextHomeBanner(step=1){activeBannerIndex=(activeBannerIndex+step+homeBanners.length)%homeBanners.length;renderHomeBanner();}
   function restartBannerTimer(){if(bannerTimer)clearInterval(bannerTimer);bannerTimer=setInterval(()=>nextHomeBanner(1),5500);}
-  $("bannerPrev")?.onclick=()=>{nextHomeBanner(-1);restartBannerTimer();};$("bannerNext")?.onclick=()=>{nextHomeBanner(1);restartBannerTimer();};
-  $("heroCta")?.onclick=()=>$("products").scrollIntoView({behavior:"smooth",block:"start"});
+  ($("bannerPrev")||{}).onclick=()=>{nextHomeBanner(-1);restartBannerTimer();};($("bannerNext")||{}).onclick=()=>{nextHomeBanner(1);restartBannerTimer();};
+  ($("heroCta")||{}).onclick=()=>$("products").scrollIntoView({behavior:"smooth",block:"start"});
   async function loadHomeBanners(){try{const snap=await getDoc(doc(db,"storeSettings","homeBanners"));if(snap.exists()&&Array.isArray(snap.data().banners)&&snap.data().banners.length===3)homeBanners=snap.data().banners;renderHomeBanner();}catch(err){console.warn("Home banners could not be loaded:",err);renderHomeBanner();}}
   let storefrontSettings={showBanners:true,showSearch:true,showStoreSwitch:true,showCategories:true,showWishlist:true,showCompare:true,showSupport:true};
   async function loadStorefrontControls(){try{const snap=await getDoc(doc(db,"storeSettings","frontPanel"));if(snap.exists())storefrontSettings={...storefrontSettings,...snap.data()};}catch(err){$("storefrontSettingsStatus").textContent="Load failed: "+(err.code||err.message);}const pairs=[["frontShowBanners","showBanners"],["frontShowSearch","showSearch"],["frontShowStoreSwitch","showStoreSwitch"],["frontShowCategories","showCategories"],["frontShowWishlist","showWishlist"],["frontShowCompare","showCompare"],["frontShowSupport","showSupport"]];pairs.forEach(([id,key])=>$(id).checked=storefrontSettings[key]!==false);}
