@@ -500,6 +500,43 @@ footer{color:#9db1c9;border-top:1px solid #263b58}
 body.auth-initializing{overflow-x:hidden}
 body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display:none!important}body.auth-required>header{opacity:.65}
 @media(max-width:520px){.auth-gate{padding:12px}.auth-gate-card{padding:21px 15px;border-radius:18px}.auth-gate-card h2{font-size:25px}}
+
+/* Akash Wholesale premium catalog polish v1 */
+.catalog-heading{align-items:flex-end;padding:4px 1px 10px;border-bottom:1px solid #263448}
+.catalog-heading .eyebrow{letter-spacing:1.6px;color:#78baff}
+.catalog-heading h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.45px;color:#f2f7ff}
+.catalog-heading .muted{margin:4px 0 0;color:#91a2ba}
+.sort-control{display:flex;align-items:center;gap:8px;color:#9fb2ca;font-size:12px;font-weight:700}
+.sort-control select{width:auto;min-width:132px;min-height:38px;padding:7px 28px 7px 10px;border-radius:10px;background:#101a29;border-color:#2b405d;color:#eaf3ff;font-size:12px}
+.store-switch{gap:9px;margin:15px 0 18px}
+.store-btn{border-radius:12px;min-height:44px;font-weight:750;letter-spacing:.1px}
+.store-btn:not(.active){background:#101722;color:#b8c8dd;border-color:#2b3b52}
+.store-btn.active{background:linear-gradient(135deg,#087cff,#1459ad);border-color:#278cff;box-shadow:0 6px 18px #087cff30}
+#products{align-items:stretch;gap:13px}
+#products .card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,#121b29,#0d1420);border:1px solid #293b54;border-radius:15px;box-shadow:0 7px 20px #0005;overflow:hidden}
+#products .card:hover{transform:translateY(-2px);border-color:#3477ba;box-shadow:0 12px 25px #0008}
+#products .card img{height:clamp(116px,19vw,174px);object-fit:contain;padding:10px;background:radial-gradient(ellipse at center,#1b2a3d 0%,#101824 72%);border-bottom:1px solid #26364c}
+#products .cardbody{display:flex;flex:1;flex-direction:column;padding:11px}
+#products .name{color:#edf4ff;font-size:13px;line-height:1.4;min-height:36px}
+#products .price{color:#7dbaff;font-size:17px;margin:7px 0 3px}
+#products .muted{color:#93a5bd}
+#products .qtyrow{margin-top:auto;padding-top:9px}
+#products .qtyrow input{min-height:37px;background:#0a111c;border-color:#30435e;color:#f4f8ff}
+#products .qtyrow button{min-height:37px;padding:8px 5px;border-radius:9px;font-size:11px}
+#products .qtyrow button.primary{background:linear-gradient(135deg,#087cff,#1762b8);color:#fff}
+#products .qtyrow button.light{background:#18283d;color:#cfe4ff;border:1px solid #2d4b70}
+@media(max-width:650px){
+ .catalog-heading{align-items:flex-start;gap:8px}
+ .sort-control{flex-direction:column;align-items:flex-end;gap:3px;font-size:10px}
+ .sort-control select{min-width:116px;max-width:132px;min-height:35px;font-size:11px}
+ #products{gap:10px}
+ #products .card{border-radius:13px}
+ #products .card img{height:122px;padding:7px}
+ #products .cardbody{padding:9px}
+ #products .name{font-size:12px;min-height:34px}
+ #products .price{font-size:15px}
+}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
