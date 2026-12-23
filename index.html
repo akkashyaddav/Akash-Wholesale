@@ -641,6 +641,22 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 .category-page .category-tile small{display:inline-block;padding:4px 8px;border:1px solid #294969;border-radius:20px;background:#0b1b2d;color:#9fcaff!important;font-size:10px!important;font-weight:700}
 @media(min-width:700px){.category-page .category-tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}.category-page .category-tile{min-height:145px!important}}
 @media(max-width:520px){.category-page .category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:7px 12px 18px!important}.category-page .category-tile{min-height:112px!important;padding:12px 4px!important;gap:7px!important;border-radius:13px!important}.category-page .category-tile-icon{width:42px;height:42px;border-radius:13px;font-size:23px}.category-page .category-tile b{font-size:10px!important}.category-page .category-tile small{font-size:9px!important;padding:3px 6px}}
+
+/* Akash Wholesale search experience polish v1 */
+#homePanel .top-search{display:flex;align-items:center;gap:7px;max-width:900px;min-height:58px;margin:14px auto 0;padding:7px 8px 7px 15px;border:1px solid #315276;border-radius:17px;background:linear-gradient(145deg,#111f31,#0c1725);box-shadow:0 10px 26px #0005;transition:border-color .18s,box-shadow .18s}
+#homePanel .top-search:focus-within{border-color:#1687ff;box-shadow:0 0 0 3px #1687ff24,0 12px 28px #0006}
+#homePanel .top-search .search-icon{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#17395d;color:#9dccff;font-size:25px;line-height:1}
+#homePanel .top-search input{min-width:0;flex:1;min-height:40px;padding:8px 5px;border:0!important;outline:0!important;background:transparent!important;color:#f2f7ff!important;font-size:14px;box-shadow:none!important}
+#homePanel .top-search input::placeholder{color:#91a7bf;opacity:1}
+#homePanel .top-search input::-webkit-search-cancel-button{cursor:pointer}
+#homePanel .top-search button:not(.voice-search){min-height:40px;padding:9px 16px;border-radius:11px;font-weight:750;background:linear-gradient(135deg,#1687ff,#145fc4);box-shadow:0 5px 14px #087cff28}
+#homePanel .top-search .voice-search{display:grid;place-items:center;width:39px!important;min-width:39px!important;height:39px!important;min-height:39px!important;padding:8px!important;border-radius:11px!important;background:#132f4d!important;border:1px solid #315b82!important;color:#a8d4ff!important}
+#homePanel .top-search .voice-search.listening{background:#087cff!important;border-color:#65b4ff!important;color:#fff!important;box-shadow:0 0 0 4px #1687ff30,0 0 18px #1687ff55}
+#homePanel .voice-search-status{min-height:0;margin:5px auto 0;padding:0 12px;color:#9bcaff;font-size:12px}
+#homePanel .catalog-heading{margin-top:22px!important}
+#homePanel #catalogCount{margin:5px 0 0;color:#9eb3ca;font-size:12px}
+#homePanel #products>p{grid-column:1/-1;margin:12px 0;padding:26px 16px;border:1px dashed #34516f;border-radius:15px;background:#101d2c;color:#b8c9dc;text-align:center}
+@media(max-width:520px){#homePanel .top-search{gap:5px;min-height:52px;margin:10px 0 0;padding:6px 6px 6px 9px;border-radius:14px}#homePanel .top-search .search-icon{width:26px;height:28px;flex-basis:26px;font-size:22px}#homePanel .top-search input{font-size:12px;padding:7px 2px}#homePanel .top-search button:not(.voice-search){min-height:37px;padding:8px 10px;font-size:12px}#homePanel .top-search .voice-search{width:35px!important;min-width:35px!important;height:35px!important;min-height:35px!important;padding:7px!important}#homePanel .catalog-heading{margin-top:17px!important}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
