@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Shop everyday essentials and wholesale products at Akash Wholesale. Easy ordering and customer support.">
 <meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Akash"><title>Akash Wholesale</title>
 <style>
 :root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
@@ -404,11 +404,57 @@ footer{border-top:1px solid #263b58}
 
 
 .install-app-button{flex:0 0 auto;background:#087cff;color:#fff;border:1px solid #3694ff;padding:9px 13px;font-size:12px;box-shadow:0 4px 14px #087cff35}.install-app-button.hidden{display:none!important}@media(max-width:420px){.head h1{font-size:16px}.install-app-button{padding:8px 9px;font-size:11px}}
+
+/* Customer storefront: premium black + blue theme */
+:root{--navy:#0b2445;--green:#087cff;--ink:#e8f1ff;--muted:#a7b8ce;--line:#293e5c;--bg:#05070b;color-scheme:dark}
+html{background:#05070b}
+body{background:radial-gradient(ellipse at 50% -15%,#12345a 0%,#080e19 42%,#05070b 80%);color:#e8f1ff}
+header{background:#050a13ed;backdrop-filter:blur(16px);border-bottom:1px solid #29466d;box-shadow:0 8px 30px #0008}
+.head h1{font-weight:850;letter-spacing:-.7px}
+.tag{color:#b7c9df}
+main{color:#e8f1ff}
+.hero{position:relative;overflow:hidden;border:1px solid #24518a;border-radius:24px;background:radial-gradient(circle at 90% 15%,#1267c655,transparent 30%),linear-gradient(120deg,#080e1a,#0b2445 62%,#073b7a);box-shadow:0 18px 45px #0006}
+.hero h2{font-weight:850;letter-spacing:-1px}
+.panel,.card,.profile-group,.tools,.detail-section,.product-detail-box{background:linear-gradient(155deg,#121d2d,#0c1420);color:#e8f1ff;border:1px solid #293e5c;border-radius:18px;box-shadow:0 12px 34px #0006}
+.sectiontitle h2,.sectiontitle h3,.card .name,.product-detail-box h2,.product-detail-box h3{color:#f2f7ff}
+.eyebrow.dark{color:#79baff}
+.muted,.tagline,.hint{color:#a7b8ce}
+.top-search{background:#101927;border:1px solid #304968;box-shadow:0 6px 20px #0005}
+.top-search input{color:#f2f7ff;background:transparent}
+.top-search .search-icon{color:#9db7d5}
+.top-search button,.store-btn.active{background:linear-gradient(135deg,#087cff,#1765d7);color:#fff}
+.store-switch,.admin-tabs{background:#09111d;border:1px solid #293e5c;border-radius:15px}
+.store-btn{color:#c7d8ec}
+.card img,.product-gallery-main{background:#0a121e}
+.price,.product-detail-price{color:#78baff}
+button{border-radius:11px;font-weight:750;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #62adff;outline-offset:2px}
+button.primary,.primary{background:linear-gradient(135deg,#087cff,#1765d7);color:#fff;box-shadow:0 5px 14px #087cff25}
+button.light,.light,.compare-pick{background:#17263a;color:#dceaff;border:1px solid #304968}
+button.danger,.danger{background:#52202b;color:#ffd9df;border:1px solid #874050}
+input,select,textarea{border-radius:11px;background:#0a121e;color:#e8f1ff;border:1px solid #30435e}
+input::placeholder,textarea::placeholder{color:#7f94ad}
+input:focus,select:focus,textarea:focus{outline:2px solid #087cff;border-color:#087cff;box-shadow:0 0 0 3px #087cff1c}
+.category-tile,.wishlist-row,.adminrow,.account-detail-row,.order-card,.stat-card{background:linear-gradient(145deg,#17263a,#101927);border-color:#304968;color:#e8f1ff}
+.category-tile b,.wishlist-row b,.adminrow b{color:#f2f7ff}
+.customer-table-wrap{border:1px solid #2b3f5c;border-radius:13px}
+.customer-table th,.compare-table th{background:#17263a;color:#e8f1ff}
+.customer-table th,.customer-table td,.compare-table th,.compare-table td{border-bottom-color:#293e5c;color:#dceaff}
+footer{color:#9db1c9;border-top:1px solid #263b58}
+.mobile-bottom-nav{background:#080d17;border-top:1px solid #263b59}
+.mobile-bottom-nav button{color:#aebdd1}
+.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#102b4c;color:#69b2ff}
+.install-app-button{flex:0 0 auto;background:#087cff;color:#fff;border:1px solid #3694ff;padding:9px 13px;font-size:12px;box-shadow:0 4px 14px #087cff35}
+.install-app-button.hidden{display:none!important}
+@media(max-width:650px){.hero{border-radius:18px;padding:22px 17px}.panel{padding:15px}}
+@media(max-width:420px){.head h1{font-size:16px}.install-app-button{padding:8px 9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
 <body>
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Smart Shopping • Wholesale & Retail</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
