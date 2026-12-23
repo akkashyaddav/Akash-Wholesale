@@ -497,15 +497,17 @@ footer{color:#9db1c9;border-top:1px solid #263b58}
 /* Login-first customer entry */
 .auth-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:auto;padding:22px 14px;background:radial-gradient(circle at top right,#102b4c 0,#05070b 48%,#020409 100%)}
 .auth-gate[hidden]{display:none!important}.auth-gate-card{width:min(100%,520px);margin:auto;padding:26px 22px;background:#101722;border:1px solid #2b4564;border-radius:22px;box-shadow:0 24px 80px #000b}.auth-brand-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#087cff;color:white;font-weight:900;font-size:20px;margin-bottom:15px}.auth-gate-card h2{font-size:28px;margin:7px 0}.auth-gate-card #customerAuthPanel{margin:16px 0 0;padding:16px;background:#0b111b;border-color:#263b59}.auth-gate-card #customerAuthPanel>h2{display:none}.auth-gate-card #customerAuthPanel>p:first-of-type{display:none}.auth-gate-card .tools{display:grid;grid-template-columns:1fr 1fr}.auth-gate-card .formgrid{grid-template-columns:1fr}.auth-gate-card #customerRegisterFields{grid-template-columns:1fr}.auth-gate-card #customerRegisterFields .full{grid-column:auto}.auth-owner-link{display:block;margin:14px auto 0;background:transparent;color:#8fbfff;border:1px solid #29486e;padding:9px 18px}.auth-gate-card .muted{color:#a8b5c7}
+body.auth-initializing{overflow:hidden}
+body.auth-initializing>main,body.auth-initializing>.mobile-bottom-nav{visibility:hidden}
 body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display:none!important}body.auth-required>header{opacity:.65}
 @media(max-width:520px){.auth-gate{padding:12px}.auth-gate-card{padding:21px 15px;border-radius:18px}.auth-gate-card h2{font-size:25px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
-<body>
+<body class="auth-initializing">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
-<section id="authGate" class="auth-gate" aria-label="Customer login">
+<section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
   <div class="auth-gate-card">
     <div class="auth-brand-mark">AW</div>
     <span class="page-kicker">WELCOME TO AKASH WHOLESALE</span>
@@ -1109,7 +1111,10 @@ Notes: ${$("buyerNote").value.trim()}`;
   ($("saveCustomerSettings")||{}).onclick=()=>{const p={autoFill:$("prefAutoFill").checked,compactCards:$("prefCompactCards").checked,reduceMotion:$("prefReduceMotion").checked};try{localStorage.setItem("akashCustomerPrefsV1",JSON.stringify(p));$("products").classList.toggle("compact-cards",p.compactCards);document.body.classList.toggle("reduce-motion",p.reduceMotion);$("customerSettingsStatus").textContent="Settings saved on this device."; }catch(e){$("customerSettingsStatus").textContent="Settings save नहीं हो पाईं।";}};
   document.body.classList.toggle("reduce-motion",!!getCustomerPrefs().reduceMotion);
 
+  let authStateResolved=false;
   onAuthStateChanged(auth,user=>{
+    authStateResolved=true;
+    document.body.classList.remove("auth-initializing");
     if((!user||String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com")&&customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
     currentUser=user;
     isAdmin=!!user&&String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com";
