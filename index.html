@@ -490,7 +490,7 @@ footer{color:#9db1c9;border-top:1px solid #263b58}
 <main>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<section class="hero hero-carousel" id="homeBanner"><div class="hero-copy"><span class="eyebrow" id="heroEyebrow">AKASH WHOLESALE • ONLINE STORE</span><h2 id="heroTitle">Everything your business needs.<br><span>At wholesale prices.</span></h2><p id="heroText">Explore our product range and place your order in just a few steps.</p><button type="button" class="hero-cta" id="heroCta">Shop Now</button></div><div class="hero-mark" aria-hidden="true">AW</div><div class="hero-controls"><button type="button" id="bannerPrev" aria-label="Previous banner">‹</button><div id="bannerDots" class="banner-dots"></div><button type="button" id="bannerNext" aria-label="Next banner">›</button></div></section>
+
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
 
@@ -628,8 +628,6 @@ const firebaseConfig = {
     $("wholesaleBtn").classList.toggle("active",store==="wholesale");$("retailBtn").classList.toggle("active",store==="retail");
     $("catalogTitle").textContent=store==="wholesale"?"Wholesale Products":"Retail Products";
     $("cartStoreName").textContent=store==="wholesale"?"Wholesale":"Retail";
-    $("heroTitle").innerHTML=store==="wholesale"?'Everything your business needs.<br><span>At wholesale prices.</span>':'Everyday essentials, made easy.<br><span>Shop at retail prices.</span>';
-    $("heroText").textContent=store==="wholesale"?"Explore our wholesale range and place your order in just a few steps.":"Explore our retail range and place your order in just a few steps.";
     $("topSearch").value="";activeCategoryFilter="";renderProducts();renderCart();
   }
   ($("wholesaleBtn")||{}).onclick=()=>setStore("wholesale");($("retailBtn")||{}).onclick=()=>setStore("retail");
@@ -1166,24 +1164,11 @@ Notes: ${$("buyerNote").value.trim()}`;
   $("couponForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const code=$("couponCode").value.trim().toUpperCase(),discount=Number($("couponDiscount").value),limit=$("couponLimit").value.trim();if(!code||!Number.isInteger(discount)||discount<1||discount>100)return alert("Enter a coupon code and a discount from 1 to 100.");$("couponStatus").textContent="Creating coupon...";try{await addDoc(collection(db,"coupons"),{code,discount,limit:limit?Number(limit):null,active:true,createdAt:serverTimestamp()});$("couponForm").reset();$("couponStatus").textContent="Coupon created successfully.";loadCoupons();}catch(err){$("couponStatus").textContent="Could not create coupon: "+(err.code||err.message)+". Check Firestore rules for coupons collection.";}};
   ($("refreshDashboard")||{}).onclick=loadDashboard;
 
-  const defaultHomeBanners=[
-    {eyebrow:"AKASH WHOLESALE • ONLINE STORE",title:"Everything your business needs.",text:"Explore our product range and place your order in just a few steps.",button:"Shop Now",color:"#102a43"},
-    {eyebrow:"EASY SHOPPING",title:"Wholesale and Retail in one place.",text:"Find everyday essentials for your shop and home.",button:"Explore Products",color:"#214b3c"},
-    {eyebrow:"SAFE & SIMPLE ORDERING",title:"Cash on Delivery Available.",text:"Choose your products and order with confidence.",button:"Start Shopping",color:"#49304f"}
-  ];
-  let homeBanners=[...defaultHomeBanners],activeBannerIndex=0,bannerTimer=null;
-  function renderHomeBanner(){
-    const b=homeBanners[activeBannerIndex]||defaultHomeBanners[0];
-    $("heroEyebrow").textContent=b.eyebrow||"";$("heroTitle").textContent=b.title||"";$("heroText").textContent=b.text||"";$("heroCta").textContent=b.button||"Shop Now";
-    $("homeBanner").style.background="linear-gradient(115deg,"+(b.color||"#102a43")+",#1d5264)";
-    $("bannerDots").innerHTML=homeBanners.map((x,i)=>'<button type="button" class="'+(i===activeBannerIndex?'active':'')+'" data-banner-dot="'+i+'" aria-label="Show banner '+(i+1)+'"></button>').join("");
-    $("bannerDots").querySelectorAll("[data-banner-dot]").forEach(x=>x.onclick=()=>{activeBannerIndex=Number(x.dataset.bannerDot);renderHomeBanner();restartBannerTimer();});
-  }
-  function nextHomeBanner(step=1){activeBannerIndex=(activeBannerIndex+step+homeBanners.length)%homeBanners.length;renderHomeBanner();}
-  function restartBannerTimer(){if(bannerTimer)clearInterval(bannerTimer);bannerTimer=setInterval(()=>nextHomeBanner(1),5500);}
-  ($("bannerPrev")||{}).onclick=()=>{nextHomeBanner(-1);restartBannerTimer();};($("bannerNext")||{}).onclick=()=>{nextHomeBanner(1);restartBannerTimer();};
-  ($("heroCta")||{}).onclick=()=>$("products").scrollIntoView({behavior:"smooth",block:"start"});
-  async function loadHomeBanners(){try{const snap=await getDoc(doc(db,"storeSettings","homeBanners"));if(snap.exists()&&Array.isArray(snap.data().banners)&&snap.data().banners.length===3)homeBanners=snap.data().banners;renderHomeBanner();}catch(err){console.warn("Home banners could not be loaded:",err);renderHomeBanner();}}
+  let homeBanners=[],activeBannerIndex=0,bannerTimer=null;
+  function renderHomeBanner(){}
+  function nextHomeBanner(){}
+  function restartBannerTimer(){if(bannerTimer){clearInterval(bannerTimer);bannerTimer=null;}}
+  async function loadHomeBanners(){}
   let storefrontSettings={showBanners:true,showSearch:true,showStoreSwitch:true,showCategories:true,showWishlist:true,showCompare:true,showSupport:true};
   async function loadStorefrontControls(){try{const snap=await getDoc(doc(db,"storeSettings","frontPanel"));if(snap.exists())storefrontSettings={...storefrontSettings,...snap.data()};}catch(err){$("storefrontSettingsStatus").textContent="Load failed: "+(err.code||err.message);}const pairs=[["frontShowBanners","showBanners"],["frontShowSearch","showSearch"],["frontShowStoreSwitch","showStoreSwitch"],["frontShowCategories","showCategories"],["frontShowWishlist","showWishlist"],["frontShowCompare","showCompare"],["frontShowSupport","showSupport"]];pairs.forEach(([id,key])=>$(id).checked=storefrontSettings[key]!==false);}
   function applyStorefrontSettings(){const set=(selector,show)=>{const el=document.querySelector(selector);if(el)el.classList.toggle("hidden",!show);};set("#homeBanner",storefrontSettings.showBanners!==false);set(".top-search",storefrontSettings.showSearch!==false);set(".store-switch",storefrontSettings.showStoreSwitch!==false);set("#bottomCategory",storefrontSettings.showCategories!==false);set("#profileWishlist",storefrontSettings.showWishlist!==false);set("#detailWishlist",storefrontSettings.showWishlist!==false);set("#detailCompare",storefrontSettings.showCompare!==false);set("#comparePanel",storefrontSettings.showCompare!==false);set("#profileSupport",storefrontSettings.showSupport!==false);}
@@ -1197,7 +1182,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     try{await setDoc(doc(db,"storeSettings","homeBanners"),{banners,updatedAt:serverTimestamp()});homeBanners=banners;activeBannerIndex=0;renderHomeBanner();restartBannerTimer();$("bannerAdminStatus").textContent="तीनों बैनर सफलतापूर्वक सेव हो गए।";}
     catch(err){$("bannerAdminStatus").textContent="बैनर सेव नहीं हुए: "+(err.code||err.message)+". Firestore rules में storeSettings write permission चाहिए।";}
   };
-  loadHomeBanners();renderHomeBanner();restartBannerTimer();
+  // Home promotional banner intentionally removed.
   getDoc(doc(db,"storeSettings","frontPanel")).then(snap=>{if(snap.exists())storefrontSettings={...storefrontSettings,...snap.data()};applyStorefrontSettings();}).catch(()=>applyStorefrontSettings());
   $("products").classList.toggle("compact-cards",!!getCustomerPrefs().compactCards);
   function renderAdmin(){
