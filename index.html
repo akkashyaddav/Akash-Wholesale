@@ -657,6 +657,31 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 #homePanel #catalogCount{margin:5px 0 0;color:#9eb3ca;font-size:12px}
 #homePanel #products>p{grid-column:1/-1;margin:12px 0;padding:26px 16px;border:1px dashed #34516f;border-radius:15px;background:#101d2c;color:#b8c9dc;text-align:center}
 @media(max-width:520px){#homePanel .top-search{gap:5px;min-height:52px;margin:10px 0 0;padding:6px 6px 6px 9px;border-radius:14px}#homePanel .top-search .search-icon{width:26px;height:28px;flex-basis:26px;font-size:22px}#homePanel .top-search input{font-size:12px;padding:7px 2px}#homePanel .top-search button:not(.voice-search){min-height:37px;padding:8px 10px;font-size:12px}#homePanel .top-search .voice-search{width:35px!important;min-width:35px!important;height:35px!important;min-height:35px!important;padding:7px!important}#homePanel .catalog-heading{margin-top:17px!important}}
+
+/* Akash Wholesale product listing polish v1 */
+#homePanel #products{align-items:stretch;gap:14px}
+#homePanel #products .card{position:relative;min-width:0;display:flex;flex-direction:column;background:linear-gradient(155deg,#142338 0%,#0d1725 78%)!important;border:1px solid #2c4563!important;border-radius:17px!important;box-shadow:0 8px 23px #0004!important;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+#homePanel #products .card:active{transform:scale(.985);border-color:#4b91d0!important}
+#homePanel #products .card-image-wrap{position:relative;display:grid;place-items:center;min-height:132px;background:radial-gradient(ellipse at center,#203954 0%,#111e2e 72%)!important;overflow:hidden}
+#homePanel #products .card-image-wrap img{width:100%;height:clamp(125px,19vw,180px)!important;object-fit:contain!important;padding:11px!important;background:transparent!important;border:0!important;transition:transform .2s}
+#homePanel #products .card:focus-visible{outline:2px solid #1687ff;outline-offset:3px}
+#homePanel #products .card-stock{left:8px;top:8px;padding:5px 8px;border:1px solid #315b80;background:#102b46;color:#b5dcff;font-size:9px;letter-spacing:.15px;box-shadow:0 3px 9px #0003}
+#homePanel #products .card-stock.low{background:#382d17;border-color:#80612b;color:#ffdc91}
+#homePanel #products .card-stock.out{background:#3a1c27;border-color:#793b4c;color:#ffb8c5}
+#homePanel #products .cardbody{display:flex;flex:1;flex-direction:column;gap:4px;padding:12px!important}
+#homePanel #products .card-category{min-height:16px;color:#8fb7dc;font-size:10px;line-height:1.3}
+#homePanel #products .name{min-height:38px;color:#f0f6ff;font-size:13px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#homePanel #products .price{margin:5px 0 2px;color:#8ec5ff;font-size:18px;font-weight:850;letter-spacing:-.3px}
+#homePanel #products .price .muted{color:#91a3b9;font-size:10px}
+#homePanel #products .card-saving{min-height:17px;gap:6px;font-size:10px}
+#homePanel #products .card-saving b{color:#70c4a7}
+#homePanel #products .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:9px}
+#homePanel #products .product-actions button{min-width:0;min-height:37px;padding:8px 5px;border-radius:10px;font-size:10px;font-weight:800;white-space:nowrap}
+#homePanel #products .product-actions button.primary{background:linear-gradient(135deg,#1687ff,#145fc4)!important;color:#fff}
+#homePanel #products .product-actions button.light{background:#172b42!important;border:1px solid #355373!important;color:#cfe5ff!important}
+#homePanel #products .product-actions button:disabled{filter:grayscale(.45);opacity:.45}
+@media(min-width:900px){#homePanel #products{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:17px}#homePanel #products .card-image-wrap img{height:180px!important}}
+@media(max-width:520px){#homePanel #products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}#homePanel #products .card{border-radius:14px!important}#homePanel #products .card-image-wrap{min-height:112px}#homePanel #products .card-image-wrap img{height:116px!important;padding:7px!important}#homePanel #products .cardbody{padding:9px!important;gap:3px}#homePanel #products .name{min-height:35px;font-size:11px}#homePanel #products .price{font-size:16px}#homePanel #products .product-actions{gap:5px;padding-top:7px}#homePanel #products .product-actions button{min-height:35px;font-size:9px;padding:7px 3px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
