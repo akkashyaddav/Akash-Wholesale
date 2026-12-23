@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05070b"><title>Akash Wholesale</title>
+<meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Akash"><title>Akash Wholesale</title>
 <style>
 :root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
@@ -402,11 +402,13 @@ footer{border-top:1px solid #263b58}
 @media(max-width:650px){.hero{border-radius:19px}.panel{padding:16px}.sectiontitle{margin-top:24px}.cardbody{padding:12px}.mobile-bottom-nav{padding-left:5px;padding-right:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+.install-app-button{flex:0 0 auto;background:#087cff;color:#fff;border:1px solid #3694ff;padding:9px 13px;font-size:12px;box-shadow:0 4px 14px #087cff35}.install-app-button.hidden{display:none!important}@media(max-width:420px){.head h1{font-size:16px}.install-app-button{padding:8px 9px;font-size:11px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
 <body>
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Smart Shopping • Wholesale & Retail</div></div></div></header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Smart Shopping • Wholesale & Retail</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
@@ -1135,7 +1137,42 @@ Notes: ${$("buyerNote").value.trim()}`;
 </script>
 
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error))); }
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installAppButton");
+function showInstallButton() {
+  if (installButton) installButton.classList.remove("hidden");
+}
+function hideInstallButton() {
+  if (installButton) installButton.classList.add("hidden");
+}
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  showInstallButton();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  hideInstallButton();
+});
+if (installButton) {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.matchMedia("(display-mode: standalone)").matches && !navigator.standalone;
+  if (isIOS) showInstallButton();
+  installButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") hideInstallButton();
+      deferredInstallPrompt = null;
+      return;
+    }
+    if (isIOS) {
+      alert('To install Akash Wholesale: tap the Share button in Safari, then choose "Add to Home Screen".');
+    }
+  });
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error)));
+}
 </script>
 </body>
 </html>
