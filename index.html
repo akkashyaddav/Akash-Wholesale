@@ -734,6 +734,26 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 #comparePanel .compare-table tr:last-child td{border-bottom:0}
 #comparePanel #clearCompare{min-height:36px;border-radius:9px}
 @media(max-width:520px){#profilePanel #wishlistItems.quick-wishlist-content{padding:11px}#profilePanel .wishlist-actions{grid-template-columns:1fr 1fr}#profilePanel .wishlist-actions button:last-child{grid-column:1/-1}#comparePanel{padding:12px}#comparePanel .compare-table th,#comparePanel .compare-table td{padding:10px 8px;font-size:11px}}
+
+/* Akash Wholesale checkout payment polish v2 */
+#orderPanel #couponApplyCode{min-height:44px;padding:11px 13px;border:1px solid #304965;border-radius:11px;background:#0d1a2a;color:#edf5ff}
+#orderPanel #couponApplyCode:focus{outline:none;border-color:#1687ff;box-shadow:0 0 0 3px #1687ff20}
+#orderPanel #applyCouponBtn{min-height:44px;border-radius:11px;font-weight:800}
+#orderPanel .payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#orderPanel .payment-option{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:14px 12px;border:1px solid #304966;border-radius:14px;background:linear-gradient(145deg,#13243a,#0c1725);cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+#orderPanel .payment-option:has(input:checked){border-color:#1687ff;background:linear-gradient(145deg,#12375b,#10243a);box-shadow:0 0 0 2px #1687ff20}
+#orderPanel .payment-option input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:#1687ff}
+#orderPanel .payment-option span{display:grid;gap:5px;min-width:0}
+#orderPanel .payment-option b{color:#edf5ff;font-size:13px;line-height:1.4}
+#orderPanel .payment-option small{color:#a9bad0;font-size:11px;line-height:1.5}
+#orderPanel #upiPaymentPanel{border:1px solid #31577f!important;border-radius:17px!important;box-shadow:0 12px 30px #0005}
+#orderPanel #upiScreenshotUpload{border:1px dashed #3b5d80!important;border-radius:13px!important}
+#orderPanel #upiPaymentScreenshot{width:100%;max-width:100%;padding:9px;border:1px solid #344c69;border-radius:9px;background:#0b1522;color:#dcecff}
+#orderPanel #upiScreenshotStatus{line-height:1.5}
+#orderPanel #orderSendHint{padding:10px 12px;border-left:3px solid #1687ff;border-radius:0 9px 9px 0;background:#10233a;font-size:12px;line-height:1.55}
+#orderPanel #sendOrder{min-height:49px;border-radius:13px;font-size:14px;font-weight:850;letter-spacing:.1px}
+#orderPanel #sendOrder:disabled{opacity:.48;filter:saturate(.5);box-shadow:none}
+@media(max-width:520px){#orderPanel .payment-options{grid-template-columns:1fr;gap:8px}#orderPanel .payment-option{padding:12px}#orderPanel #sendOrder{min-height:47px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
