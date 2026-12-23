@@ -939,8 +939,9 @@ Notes: ${$("buyerNote").value.trim()}`;
       const update=decision==="confirm"
         ?{paymentStatus:"verified",status:"Confirmed",paymentVerifiedAt:serverTimestamp()}
         :{paymentStatus:"rejected",status:"Cancelled",paymentRejectedAt:serverTimestamp()};
-      await updateDoc(doc(db,"orders",orderId),update);
-      const record=adminOrderRecords.find(x=>x.id===orderId);if(record)Object.assign(record,update,{paymentVerifiedAt:decision==="confirm"?new Date():record.paymentVerifiedAt});
+      const record=adminOrderRecords.find(x=>x.id===orderId),history=[...(record?.statusHistory||[]),{status:update.status,updatedAt:new Date().toISOString()}];
+      await updateDoc(doc(db,"orders",orderId),{...update,statusUpdatedAt:serverTimestamp(),statusHistory:history});
+      if(record)Object.assign(record,update,{statusHistory:history,paymentVerifiedAt:decision==="confirm"?new Date():record.paymentVerifiedAt});
       renderOrderDetails(orderId);
       $("ordersLoadStatus").textContent=decision==="confirm"?"Payment marked as verified. You can now process this order.":"Payment rejected; order marked Cancelled.";
       loadOrderRecords();
