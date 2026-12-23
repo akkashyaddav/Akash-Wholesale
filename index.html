@@ -630,6 +630,18 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
   },8000);
 })();
 </script>
+<script>
+window.__awAuthInitFallback = window.setTimeout(function(){
+  if(!document.body.classList.contains("auth-initializing")) return;
+  document.body.classList.remove("auth-initializing");
+  var gate=document.getElementById("authGate");
+  if(gate){
+    gate.hidden=false;
+    var message=document.getElementById("customerAuthMessage");
+    if(message) message.textContent="Connection is taking longer than expected. Check your internet and refresh once.";
+  }
+},7000);
+</script>
 <script type="module">
 const firebaseConfig = {
     apiKey: "AIzaSyCnW5zAuIuOFAbzY6o2Wyj0PnNDT9_-Sos",
@@ -1172,6 +1184,7 @@ button.danger,.danger{
   let authStateResolved=false;
   onAuthStateChanged(auth,user=>{
     authStateResolved=true;
+    if(window.__awAuthInitFallback)clearTimeout(window.__awAuthInitFallback);
     document.body.classList.remove("auth-initializing");
     if((!user||String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com")&&customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
     currentUser=user;
