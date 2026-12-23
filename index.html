@@ -561,6 +561,32 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 #orderPanel .address-choice button{background:#12243a;color:#dcecff;border-color:#34516f}
 #orderPanel .address-choice button.active{background:#12385a;color:#9dccff;border-color:#1687ff}
 @media(max-width:650px){#orderPanel{padding:12px!important}#orderPanel .cartitem{grid-template-columns:minmax(0,1fr) auto;padding:11px}#orderPanel .checkout-step{padding:11px}#orderPanel .checkout-nav{bottom:76px}}
+
+/* Akash Wholesale order tracking polish v1 */
+.orders-page{background:linear-gradient(180deg,#0b1726,#080f19)!important;border:1px solid #263d59!important;border-radius:20px;color:#eaf3ff}
+.orders-page .orders-hero{background:linear-gradient(125deg,#10243a,#123e6b 72%,#0754a2)!important;border:1px solid #31577f}
+.orders-page .orders-hero h2{color:#f4f8ff}.orders-page .orders-hero p{color:#c0d1e5}
+.orders-page .sectiontitle{align-items:center}.orders-page .sectiontitle h2{color:#f1f6ff}
+.orders-page #myOrdersStatus{padding:12px 14px;background:#101e30;border:1px solid #2a4564;border-radius:11px;color:#b8cbe1}
+.orders-page .customer-order-card{padding:16px!important;background:linear-gradient(150deg,#142237,#0c1726)!important;border:1px solid #2b4564!important;border-radius:16px!important;box-shadow:0 9px 24px #0004}
+.orders-page .order-card-top{padding-bottom:10px;border-bottom:1px solid #2a3e58}
+.orders-page .order-card-top>b{font-size:15px;color:#f2f7ff;letter-spacing:.2px}
+.orders-page .order-current-status{background:#10375e;color:#a9d5ff;border:1px solid #24588a}
+.orders-page .order-current-status.cancelled,.orders-page .tracking-cancelled{background:#3a1c2a;color:#ffc2ca;border-color:#713449}
+.orders-page .customer-status-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:relative;padding:10px 0}
+.orders-page .customer-status-track span{position:relative;z-index:1;padding:8px 4px;background:#17263a;border:1px solid #344b66;border-radius:9px;color:#9eafc4;text-align:center;line-height:1.25}
+.orders-page .customer-status-track span.done{background:#103b67;border-color:#1687ff;color:#e0f0ff;font-weight:750;box-shadow:0 4px 12px #087cff20}
+.orders-page .tracking-history{background:#0c1828;border-color:#2b4564}
+.orders-page .tracking-history summary{color:#9dccff}
+.orders-page .tracking-history-row{border-color:#263b54;color:#e2edfa}
+.orders-page .tracking-history-row span{color:#a8bad0}
+.orders-page .customer-order-card .cartitem{border-color:#2b405e;color:#e5effb}
+.orders-page .customer-order-card .cartitem b,.orders-page .customer-order-card .total{color:#8fc4ff}
+.orders-page .customer-order-card .total{border-top:1px solid #2b4564;padding-top:12px}
+.orders-page .order-card-actions button{min-height:40px}
+.orders-page .order-card-actions .primary{background:linear-gradient(100deg,#087cff,#1767cf)!important;color:#fff}
+.orders-page .order-card-actions .light{background:#17263a;color:#d9e8fa;border:1px solid #344c69}
+@media(max-width:650px){.orders-page{padding:12px!important}.orders-page .customer-order-card{padding:12px!important}.orders-page .customer-status-track span{font-size:9px;min-height:48px;padding:6px 2px;overflow-wrap:anywhere}.orders-page .order-card-actions button{flex:1}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
