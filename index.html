@@ -973,7 +973,7 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(!isAdmin)return;
     const saveMode=e.target.closest("[data-save-invoice-mode]");if(saveMode){const id=saveMode.dataset.saveInvoiceMode,mode=$("[data-invoice-mode='"+CSS.escape(id)+"']").value;saveMode.disabled=true;try{await updateDoc(doc(db,"orders",id),{invoiceMode:mode});const rec=adminOrderRecords.find(x=>x.id===id);if(rec)rec.invoiceMode=mode;$("ordersLoadStatus").textContent="Invoice setting saved.";}catch(err){alert("Could not save: "+err.message);}finally{saveMode.disabled=false;}return;}
     const issue=e.target.closest("[data-issue-invoice]");if(issue){const id=issue.dataset.issueInvoice;issue.disabled=true;try{await issueOrderInvoice(id);renderOrderDetails(id);printOrderInvoice(id);}catch(err){alert("Invoice error: "+err.message);}finally{issue.disabled=false;}return;}
-    const notify=e.target.closest("[data-send-status-whatsapp]");if(notify){const rec=adminOrderRecords.find(x=>x.id===notify.dataset.sendStatusWhatsapp);if(!rec)return;const phone=String(rec.phone||"").replace(/\\D/g,"");if(phone.length<10){alert("Customer mobile number is not valid.");return;}const msg="Hello "+(rec.name||"Customer")+", your Akash Wholesale order #"+rec.id.slice(0,8)+" is now: "+(rec.status||"Pending")+". Order total: ₹"+money(rec.total)+". Thank you.";window.open("https://wa.me/"+(phone.length===10?"91"+phone:phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");return;}
+    const notify=e.target.closest("[data-send-status-whatsapp]");if(notify){const rec=adminOrderRecords.find(x=>x.id===notify.dataset.sendStatusWhatsapp);if(!rec)return;const phone=String(rec.phone||"").replace(/\D/g,"");if(phone.length<10){alert("Customer mobile number is not valid.");return;}const msg="Hello "+(rec.name||"Customer")+", your Akash Wholesale order #"+rec.id.slice(0,8)+" is now: "+(rec.status||"Pending")+". Order total: ₹"+money(rec.total)+". Thank you.";window.open("https://wa.me/"+(phone.length===10?"91"+phone:phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");return;}
     const action=e.target.closest("[data-payment-action]");
     if(!action)return;
     const orderId=action.dataset.orderId,decision=action.dataset.paymentAction;
@@ -1046,12 +1046,12 @@ Notes: ${$("buyerNote").value.trim()}`;
       const street=$("customerAddress").value.trim();
       const city=$("customerCity").value.trim();
       const state=$("customerState").value.trim();
-      const pin=$("customerPin").value.replace(/\\D/g,"");
+      const pin=$("customerPin").value.replace(/\D/g,"");
       const address=[street,city,state,pin].filter(Boolean).join(", ");
       const confirmPassword=$("customerConfirmPassword").value;
       if(name.length<2){setCustomerAuthMessage("Please enter your full name.");return null;}
       if(!/^[6-9]\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
-      if(street.length<5||city.length<2||state.length<2||!/^[1-9]\\d{5}$/.test(pin)){setCustomerAuthMessage("Please enter house/street, city, state and a valid 6-digit PIN code.");return null;}
+      if(street.length<5||city.length<2||state.length<2||!/^[1-9]\d{5}$/.test(pin)){setCustomerAuthMessage("Please enter house/street, city, state and a valid 6-digit PIN code.");return null;}
       if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
       return {email,password,name,mobile,address};
     }
