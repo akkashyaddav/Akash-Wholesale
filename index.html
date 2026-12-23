@@ -706,6 +706,34 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 #productReviewForm select,#productReviewForm textarea,#productReviewForm input{border-color:#344c69;background:#0b1522;color:#eaf3ff;border-radius:11px}
 #productReviewForm textarea:focus,#productReviewForm select:focus{border-color:#1687ff;box-shadow:0 0 0 3px #1687ff20;outline:none}
 @media(max-width:650px){#productDetailImage{min-height:205px;max-height:265px}#productDetailThumbs img{flex-basis:58px;width:58px;height:58px}#relatedProducts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#relatedProducts .related-card{padding:8px}#relatedProducts .related-card img{height:92px}#productReviews .review-item{padding:11px}#reviewSummary{padding:10px}}
+
+/* Akash Wholesale wishlist compare polish v1 */
+#profilePanel #wishlistItems.quick-wishlist-content{display:block;margin-top:13px;padding:14px;background:linear-gradient(155deg,#111d2d,#0a1421);border:1px solid #563247;border-radius:16px}
+#profilePanel #wishlistItems.quick-wishlist-content.hidden{display:none!important}
+#profilePanel .wishlist-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 1px 12px;color:#ff9eaf}
+#profilePanel .wishlist-heading b{font-size:14px}
+#profilePanel .wishlist-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid #293b52}
+#profilePanel .wishlist-row:last-child{border-bottom:0}
+#profilePanel .wishlist-row>img{width:58px;height:58px;object-fit:contain;border:1px solid #304760;border-radius:11px;background:#0a1421}
+#profilePanel .wishlist-product-info{min-width:0;align-self:center}
+#profilePanel .wishlist-product-info b{display:block;color:#eef5ff;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#profilePanel .wishlist-product-info .muted{margin-top:4px;color:#8fc4ff;font-size:12px;font-weight:800}
+#profilePanel .wishlist-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:7px;padding-left:0}
+#profilePanel .wishlist-actions button{min-height:36px;padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800}
+#profilePanel .wishlist-actions button.primary{background:linear-gradient(135deg,#1687ff,#145fc4)}
+#profilePanel .wishlist-actions button.danger{background:#351b27;border:1px solid #74384b;color:#ffb6c3}
+#profilePanel .wishlist-empty{padding:22px 12px;text-align:center;color:#a8b8cc;font-size:12px;line-height:1.6;border:1px dashed #3b506b;border-radius:12px}
+#comparePanel{margin-top:22px;padding:16px;background:linear-gradient(155deg,#111e2e,#0a1420);border:1px solid #2c4563;border-radius:17px;overflow:hidden}
+#comparePanel .sectiontitle{align-items:center;gap:10px}
+#comparePanel .sectiontitle h3{font-size:17px;color:#f0f6ff}
+#comparePanel .customer-table-wrap{overflow-x:auto;border:1px solid #2b405b;border-radius:12px}
+#comparePanel .compare-table{min-width:440px;width:100%;border-collapse:separate;border-spacing:0;background:#0d1826}
+#comparePanel .compare-table th{position:sticky;top:0;background:#142944;color:#dcecff;font-size:12px;font-weight:800}
+#comparePanel .compare-table td:first-child{position:sticky;left:0;background:#142235;color:#91bce8;font-weight:750}
+#comparePanel .compare-table th,#comparePanel .compare-table td{padding:12px 10px;border-bottom:1px solid #263b55;border-right:1px solid #263b55;line-height:1.45;overflow-wrap:anywhere}
+#comparePanel .compare-table tr:last-child td{border-bottom:0}
+#comparePanel #clearCompare{min-height:36px;border-radius:9px}
+@media(max-width:520px){#profilePanel #wishlistItems.quick-wishlist-content{padding:11px}#profilePanel .wishlist-actions{grid-template-columns:1fr 1fr}#profilePanel .wishlist-actions button:last-child{grid-column:1/-1}#comparePanel{padding:12px}#comparePanel .compare-table th,#comparePanel .compare-table td{padding:10px 8px;font-size:11px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
