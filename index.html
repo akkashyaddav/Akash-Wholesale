@@ -482,12 +482,54 @@ footer{color:#9db1c9;border-top:1px solid #263b58}
 .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 #bottomCategory{display:flex!important}
 @media(max-width:650px){.app-page{margin:10px 0 18px!important;border-radius:18px!important}.page-hero{padding:18px 17px 22px;min-height:145px}.page-hero h2{font-size:24px}.profile-hero{min-height:185px}.profile-avatar-mark{right:17px;top:48px;width:62px;height:62px;border-radius:19px;font-size:18px}.profile-page>.profile-group{margin:0 10px 12px;padding:13px}.app-page>.sectiontitle,.app-page>p,.app-page>#myOrdersList,.app-page>#categoryTiles,.app-page>h3,.app-page>.formgrid,.app-page>#cartItems,.app-page>.total,.app-page>#couponApplyStatus,.app-page>#couponDiscountLine,.app-page>#orderSendHint,.app-page>#sendOrder,.app-page>.checkout-progress,.app-page>.checkout-steps{margin-left:12px!important;margin-right:12px!important}.category-page .category-tiles{padding:0 12px 14px}}
+
+/* Login-first customer entry */
+.auth-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:auto;padding:22px 14px;background:radial-gradient(circle at top right,#102b4c 0,#05070b 48%,#020409 100%)}
+.auth-gate[hidden]{display:none!important}.auth-gate-card{width:min(100%,520px);margin:auto;padding:26px 22px;background:#101722;border:1px solid #2b4564;border-radius:22px;box-shadow:0 24px 80px #000b}.auth-brand-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#087cff;color:white;font-weight:900;font-size:20px;margin-bottom:15px}.auth-gate-card h2{font-size:28px;margin:7px 0}.auth-gate-card #customerAuthPanel{margin:16px 0 0;padding:16px;background:#0b111b;border-color:#263b59}.auth-gate-card #customerAuthPanel>h2{display:none}.auth-gate-card #customerAuthPanel>p:first-of-type{display:none}.auth-gate-card .tools{display:grid;grid-template-columns:1fr 1fr}.auth-gate-card .formgrid{grid-template-columns:1fr}.auth-gate-card #customerRegisterFields{grid-template-columns:1fr}.auth-gate-card #customerRegisterFields .full{grid-column:auto}.auth-owner-link{display:block;margin:14px auto 0;background:transparent;color:#8fbfff;border:1px solid #29486e;padding:9px 18px}.auth-gate-card .muted{color:#a8b5c7}
+body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display:none!important}body.auth-required>header{opacity:.65}
+@media(max-width:520px){.auth-gate{padding:12px}.auth-gate-card{padding:21px 15px;border-radius:18px}.auth-gate-card h2{font-size:25px}}
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
 <body>
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
+<section id="authGate" class="auth-gate" aria-label="Customer login">
+  <div class="auth-gate-card">
+    <div class="auth-brand-mark">AW</div>
+    <span class="page-kicker">WELCOME TO AKASH WHOLESALE</span>
+    <h2>Welcome back</h2>
+    <p class="muted">Sign in or create your account to explore the store and place orders.</p>
+    <section id="customerAuthPanel" class="panel">
+<h2>Customer Login</h2>
+<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
+<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p></div>
+<div id="customerSignIn">
+<div class="tools" style="margin-bottom:12px">
+<button type="button" class="primary" id="customerModeSignIn">Sign In</button>
+<button type="button" class="light" id="customerModeRegister">Create Account</button>
+</div>
+<div class="formgrid">
+<div id="customerRegisterFields" class="formgrid hidden">
+<input id="customerName" type="text" autocomplete="name" placeholder="Full name *">
+<input id="customerMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Mobile number *" maxlength="10">
+<input id="customerAddress" class="full" type="text" autocomplete="street-address" placeholder="House / Shop / Street address *">
+<input id="customerCity" type="text" autocomplete="address-level2" placeholder="City *">
+<input id="customerState" type="text" autocomplete="address-level1" placeholder="State *">
+<input id="customerPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="PIN Code *">
+</div>
+<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
+<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
+<input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
+
+<button type="button" class="primary" id="customerLogin">Sign In</button>
+<button type="button" class="primary hidden" id="customerRegister">Create Account</button>
+</div>
+<p id="customerAuthMessage" class="muted" role="status"></p></div>
+</section>
+    <button type="button" class="auth-owner-link" id="authOwnerAccess">Owner Access</button>
+  </div>
+</section>
 <section id="homePanel" class="tab-screen active">
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 
@@ -508,30 +550,7 @@ footer{color:#9db1c9;border-top:1px solid #263b58}
 <footer>© <span id="year"></span> Akash Wholesale</footer>
 </section>
 <section id="profilePanel" class="panel tab-screen app-page profile-page"><div class="page-hero profile-hero"><button type="button" class="page-back" id="closeProfile" aria-label="Back to home">← Home</button><div class="profile-avatar-mark">AW</div><span class="page-kicker">WELCOME TO AKASH WHOLESALE</span><h2>My Profile</h2><p>Manage your account, orders and preferences.</p></div><div class="profile-group"><h3>Account Overview</h3><button type="button" class="light" id="profileDetailsToggle" aria-expanded="false">Account Details</button><div id="profileDetailsContent" class="account-details-content hidden"><div class="account-detail-row"><span>Full name</span><b id="accountDetailName">—</b></div><div class="account-detail-row"><span>Mobile number</span><b id="accountDetailMobile">—</b></div><div class="account-detail-row"><span>Email address</span><b id="accountDetailEmail">—</b></div><div class="account-detail-row"><span>Complete address</span><b id="accountDetailAddress">—</b></div><div class="account-details-actions"><button type="button" class="light" id="customerLogout">Sign Out</button><button type="button" class="primary" id="openCustomerSettings">⚙ Settings</button></div><p id="accountDetailsStatus" class="muted" role="status"></p></div><p id="profileIdentity" class="muted hidden"></p><div id="customerSettingsPanel" class="profile-group hidden"><h3>Account Settings</h3><label><input id="prefAutoFill" type="checkbox" checked> Checkout में सेव जानकारी अपने-आप भरें</label><label><input id="prefCompactCards" type="checkbox"> Home Page पर छोटे Product Cards दिखाएँ</label><label><input id="prefReduceMotion" type="checkbox"> कम Animation दिखाएँ</label><button type="button" class="primary" id="saveCustomerSettings">Save Settings</button><p id="customerSettingsStatus" class="muted"></p></div></div><div class="profile-group"><h3>Quick Access</h3><div class="quick-access-grid"><button type="button" class="light" id="profileCart"><span class="quick-access-icon">🛒</span><span>Cart</span></button><button type="button" class="light" id="profileOrders"><span class="quick-access-icon">▤</span><span>My Orders</span></button><button type="button" class="light quick-wishlist-button" id="profileWishlist" aria-label="Wishlist" title="Wishlist"><svg class="quick-access-heart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27.2 3.9 15.8C-3 8.9 6.8-1.2 14.2 5.2L16 6.8l1.8-1.6C25.2-1.2 35 8.9 28.1 15.8L16 27.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg><span>Wishlist</span></button><button type="button" class="light" id="profileSupport" aria-label="WhatsApp Support"><svg class="quick-access-icon whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.1a12.2 12.2 0 0 0-10.5 18.4L4 28l6.6-1.7A12.2 12.2 0 1 0 16 3.1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M22.4 18.5c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.3 3.5 5.5 4.8.8.3 1.4.5 1.8.6.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z" fill="currentColor"/></svg><span>WhatsApp Support</span></button></div><div id="wishlistItems" class="related-grid quick-wishlist-content hidden">Sign in or save products to build your wishlist.</div></div><div class="profile-group" id="customerAccountGroup"><h3>Customer Account</h3>
-<section id="customerAuthPanel" class="panel">
-<h2>Customer Login</h2>
-<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
-<div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p></div>
-<div id="customerSignIn">
-<div class="tools" style="margin-bottom:12px">
-<button type="button" class="primary" id="customerModeSignIn">Sign In</button>
-<button type="button" class="light" id="customerModeRegister">Create Account</button>
-</div>
-<div class="formgrid">
-<div id="customerRegisterFields" class="formgrid hidden">
-<input id="customerName" type="text" autocomplete="name" placeholder="Full name *">
-<input id="customerMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Mobile number *" maxlength="10">
-<input id="customerAddress" class="full" type="text" autocomplete="street-address" placeholder="Complete address *">
-</div>
-<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
-<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
-<input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
 
-<button type="button" class="primary" id="customerLogin">Sign In</button>
-<button type="button" class="primary hidden" id="customerRegister">Create Account</button>
-</div>
-<p id="customerAuthMessage" class="muted" role="status"></p></div>
-</section>
 
 </div>
 <section id="loginPanel" class="panel hidden"><h2>Admin Login</h2><p class="muted">Authorized store administrators only.</p><form id="loginForm" class="formgrid"><input id="adminEmail" type="email" placeholder="Admin Email" required><input id="adminPassword" type="password" placeholder="Password" required><button class="primary full" type="submit">Login</button></form><p id="loginError" class="muted"></p></section>
@@ -610,6 +629,8 @@ const firebaseConfig = {
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, getDocs, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
+  $("authGate").appendChild($("customerAuthPanel"));
+  $("authOwnerAccess").onclick=()=>{$("authGate").hidden=true;document.body.classList.remove("auth-required");$("profilePanel").classList.add("active");$("loginPanel").classList.remove("hidden");$("loginPanel").scrollIntoView({behavior:"smooth",block:"center"});};
   let products=[], carts={wholesale:{},retail:{}}, currentStore="wholesale", editingId=null, isAdmin=false, adminView="products", productStoreView="wholesale", currentUser=null, deliveryLatitude=null, deliveryLongitude=null, activeCategoryFilter="";
     $("loginForm").onsubmit=async e=>{e.preventDefault();const btn=$("loginForm").querySelector('button[type="submit"]');$("loginError").textContent="";if(!navigator.onLine){$("loginError").textContent="Internet connection नहीं है। कृपया कनेक्शन जाँचें।";return;}const email=$("adminEmail").value.trim().toLowerCase();if(!email||!$("adminPassword").value){$("loginError").textContent="कृपया Owner Email और Password भरें।";return;}btn.disabled=true;btn.textContent="Checking access...";try{const credential=await signInWithEmailAndPassword(auth,email,$("adminPassword").value);const signedInEmail=String(credential.user.email||"").trim().toLowerCase();if(signedInEmail!=="akkashyaddav@gmail.com"){await signOut(auth);$("loginError").textContent="यह अकाउंट Owner Access के लिए अधिकृत नहीं है। कृपया मालिक का सही ईमेल इस्तेमाल करें।";return;}currentUser=credential.user;isAdmin=true;$("loginError").textContent="";$("adminStatus").textContent="Owner account verified. Loading dashboard...";$("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");try{renderAdmin();$("adminStatus").textContent="Signed in: "+credential.user.email;}catch(renderErr){console.error("Owner dashboard render failed:",renderErr);$("adminStatus").textContent="Login successful, but dashboard could not load: "+(renderErr.message||"Please refresh the page.");$("adminPanel").classList.remove("hidden");}}catch(err){const messages={"auth/invalid-credential":"ईमेल या पासवर्ड गलत है।","auth/user-not-found":"यह Owner ईमेल Firebase Authentication में registered नहीं है।","auth/wrong-password":"पासवर्ड गलत है।","auth/too-many-requests":"बहुत बार कोशिश हुई है। कुछ देर बाद फिर प्रयास करें।","auth/network-request-failed":"नेटवर्क समस्या। इंटरनेट जाँचें।","auth/operation-not-allowed":"Firebase में Email/Password sign-in चालू नहीं है।"};$("loginError").textContent=messages[err.code]||("Login failed: "+(err.code||err.message));}finally{btn.disabled=false;btn.textContent="Login";}};
    document.addEventListener("click",e=>{const tab=e.target.closest("[data-admin-view]");if(tab){e.preventDefault();if(!isAdmin)return;adminView=tab.dataset.adminView;document.querySelectorAll("[data-admin-view]").forEach(x=>x.classList.toggle("active",x===tab));try{renderAdmin();}catch(err){console.error("Admin tab failed:",err);const status=$("adminStatus");if(status)status.textContent="Dashboard tab error: "+(err.message||"Please refresh.");}return;}const storeTab=e.target.closest("[data-product-store]");if(storeTab){e.preventDefault();if(!isAdmin)return;productStoreView=storeTab.dataset.productStore;document.querySelectorAll("[data-product-store]").forEach(x=>x.classList.toggle("active",x===storeTab));try{renderAdmin();}catch(err){console.error("Product tab failed:",err);const status=$("adminStatus");if(status)status.textContent="Product tab error: "+(err.message||"Please refresh.");}}});
@@ -1022,11 +1043,15 @@ Notes: ${$("buyerNote").value.trim()}`;
     if(customerAuthMode==="register"){
       const name=$("customerName").value.trim();
       const mobile=$("customerMobile").value.replace(/\D/g,"");
-      const address=$("customerAddress").value.trim();
+      const street=$("customerAddress").value.trim();
+      const city=$("customerCity").value.trim();
+      const state=$("customerState").value.trim();
+      const pin=$("customerPin").value.replace(/\\D/g,"");
+      const address=[street,city,state,pin].filter(Boolean).join(", ");
       const confirmPassword=$("customerConfirmPassword").value;
       if(name.length<2){setCustomerAuthMessage("Please enter your full name.");return null;}
       if(!/^[6-9]\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return null;}
-      if(address.length<8){setCustomerAuthMessage("Please enter your complete delivery address.");return null;}
+      if(street.length<5||city.length<2||state.length<2||!/^[1-9]\\d{5}$/.test(pin)){setCustomerAuthMessage("Please enter house/street, city, state and a valid 6-digit PIN code.");return null;}
       if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
       return {email,password,name,mobile,address};
     }
@@ -1062,6 +1087,8 @@ Notes: ${$("buyerNote").value.trim()}`;
     if((!user||String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com")&&customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
     currentUser=user;
     isAdmin=!!user&&String(user.email||"").trim().toLowerCase()==="akkashyaddav@gmail.com";
+    $("authGate").hidden=!!user;
+    document.body.classList.toggle("auth-required",!user);
     $("aboutAdminLink").classList.toggle("hidden",!!user&&!isAdmin);
     $("aboutEmailSupport").classList.toggle("hidden",!user||isAdmin);
     $("adminPanel").classList.toggle("hidden",!isAdmin);
