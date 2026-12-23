@@ -1301,7 +1301,33 @@ Notes: ${$("buyerNote").value.trim()}`;
       th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
       th{background:#eef4fa}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}
       @media print{body{padding:0}}
-    </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
+    
+/* Akash Wholesale Admin Products premium panel v1 */
+#adminPanel{border:1px solid rgba(92,153,255,.22);border-radius:20px;background:linear-gradient(155deg,#101a2b,#0a111d);color:#eaf2ff;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+#adminPanel h2,#adminPanel h3{color:#f4f8ff;letter-spacing:-.25px}
+#adminPanel .muted{color:#9aabc2}
+#adminPanel .admin-tabs{gap:8px;padding:5px;background:#0b1422;border:1px solid #24364f;border-radius:14px}
+#adminPanel .admin-tab{border:1px solid #263b57;background:#142238;color:#c7d7ed;border-radius:10px;padding:10px 14px;font-weight:700;transition:.18s ease}
+#adminPanel .admin-tab:hover{border-color:#398bff;background:#1a3150}
+#adminPanel .admin-tab.active{background:linear-gradient(135deg,#1677f9,#0754c7);border-color:#398bff;color:#fff;box-shadow:0 5px 16px #087cff35}
+#productManagementView>h3{margin:20px 0 12px}
+#productForm{padding:18px;border:1px solid #263b57;border-radius:16px;background:linear-gradient(145deg,#121f32,#0e1929);gap:12px}
+#productForm input:not([type=file]),#productForm select,#productForm textarea{width:100%;min-width:0;background:#0a1422!important;color:#edf5ff!important;border:1px solid #30445f!important;border-radius:10px!important;padding:12px 13px!important;min-height:46px;outline:none}
+#productForm input::placeholder,#productForm textarea::placeholder{color:#8294ad}
+#productForm input:focus,#productForm select:focus,#productForm textarea:focus{border-color:#2585ff!important;box-shadow:0 0 0 3px #1677f926}
+#productForm label{color:#cbd9ec;font-size:13px;font-weight:650}
+#productForm input[type=file]{display:block;width:100%;margin-top:8px;padding:12px;border:1px dashed #42618a;border-radius:10px;background:#0a1422;color:#cbd9ec}
+#productForm .price-fields{gap:10px}
+#productForm button{min-height:44px;border-radius:10px;font-weight:750}
+#productForm button[type=submit]{background:linear-gradient(135deg,#1682ff,#0756ce);box-shadow:0 7px 18px #087cff35}
+#productForm #cancelEdit{background:#1b2a40;color:#dce9fa;border:1px solid #354b68}
+#adminProducts{display:grid;gap:9px;margin-top:12px}
+#adminProducts .adminrow{padding:13px;border:1px solid #263b57;border-radius:12px;background:#111e30;color:#e8f1ff}
+#adminProducts .adminrow button{border-radius:9px;min-height:38px}
+#adminProducts input,#adminProducts select{background:#0a1422;color:#edf5ff;border:1px solid #30445f;border-radius:8px;padding:9px}
+@media(max-width:640px){#productForm{padding:12px;grid-template-columns:minmax(0,1fr)}#productForm .price-fields{grid-template-columns:minmax(0,1fr)}#productForm .full{grid-column:1}#adminPanel .admin-tab{padding:9px 11px;font-size:12px}#adminProducts .adminrow{grid-template-columns:minmax(0,1fr);gap:7px}}
+
+</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
       <p><b>Store:</b> ${safe(o.store||"—")} &nbsp; <b>Payment:</b> ${safe(o.paymentMethod||"—")}</p>
