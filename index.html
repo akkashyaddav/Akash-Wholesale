@@ -1230,7 +1230,8 @@ const firebaseConfig = {
   }
   const deliveryLocationText=$("deliveryLocationText");
   function loadDeliveryLocation(){try{const saved=localStorage.getItem("akashDeliveryLocation");if(saved&&deliveryLocationText)deliveryLocationText.textContent=saved;}catch(e){}}
-  $("changeDeliveryLocation").onclick=()=>{const current=deliveryLocationText.textContent==="Select your location"?"":deliveryLocationText.textContent;const value=prompt("Enter your delivery area, city or PIN code:",current);if(value===null)return;const clean=value.trim();if(!clean)return alert("Please enter a delivery location.");deliveryLocationText.textContent=clean;try{localStorage.setItem("akashDeliveryLocation",clean);}catch(e){}};
+  const changeDeliveryLocation=$("changeDeliveryLocation");
+  if(changeDeliveryLocation)changeDeliveryLocation.onclick=()=>{if(!deliveryLocationText)return;const current=deliveryLocationText.textContent==="Select your location"?"":deliveryLocationText.textContent;const value=prompt("Enter your delivery area, city or PIN code:",current);if(value===null)return;const clean=value.trim();if(!clean)return alert("Please enter a delivery location.");deliveryLocationText.textContent=clean;try{localStorage.setItem("akashDeliveryLocation",clean);}catch(e){}};
   loadDeliveryLocation();
   let wishlistIds=[];let compareIds=[];
   try{wishlistIds=JSON.parse(localStorage.getItem("akashWishlistV1")||"[]");if(!Array.isArray(wishlistIds))wishlistIds=[];}catch(e){wishlistIds=[];}
