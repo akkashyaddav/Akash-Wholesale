@@ -1439,6 +1439,23 @@ header .tag{color:#9a96a8!important}
 #homePanel .top-search button:not(.voice-search){background:linear-gradient(135deg,#6250dc,#267fd0)!important;border:0!important;border-radius:13px!important}
 #homePanel #products>.product-card,#homePanel #products>.product{overflow:hidden}
 
+
+/* Android oval drawable: circular shortcut/action buttons */
+.discover-actions button{
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#181722!important;
+  border:1px solid #2B283A!important;
+  border-radius:50%!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
