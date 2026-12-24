@@ -805,6 +805,60 @@ header{background:linear-gradient(110deg,#080b14 0%,#111a2d 65%,#1b1740 100%);bo
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}.hero{padding:32px 36px}}
 @media(max-width:420px){.head h1{font-size:17px}.header-actions{gap:5px}.header-icon{min-width:34px;height:35px;padding:6px;font-size:16px}.hero-mark{width:62px;height:62px}.card img{height:125px}}
 
+
+/* Reference-matched Discover storefront layout */
+body{background:#09080e;color:#f7f5fb}
+header{background:#09080e;border:0;padding:15px 16px 10px}
+.head h1{font-size:23px;font-weight:850;letter-spacing:-.6px;color:#fff}
+.tag{font-size:12px;color:#a8a2b5}
+main{max-width:1080px}
+#homePanel{padding-top:2px}
+.delivery-location{margin:5px 0 12px;background:#15131d;border:1px solid #292533;border-radius:12px;padding:10px 13px}
+.delivery-copy small{color:#a39bad}.delivery-copy strong{color:#fff}
+.top-search{display:flex;gap:7px;margin:10px 0 12px;padding:7px;background:#17151f;border:1px solid #2e2938;border-radius:14px}
+.top-search input{min-width:0;background:transparent;color:#fff}
+.top-search button:last-of-type{background:linear-gradient(135deg,#8755f5,#5e46d9);border-radius:10px}
+.top-search .sort-control{display:flex;align-items:center;margin:0}
+.top-search .sort-control span{display:none}
+.top-search .sort-control select{max-width:88px;padding:9px 5px;border-radius:9px;background:#252132;color:#e9e3f5;border:1px solid #393149;font-size:11px}
+.home-category-strip{margin:12px 0 15px;padding:0;border:0}
+.home-category-heading{font-size:15px;font-weight:750;color:#fff;margin-bottom:9px}
+.home-category-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px 0 5px}
+.home-category-chips::-webkit-scrollbar{display:none}
+.home-category-chips button{white-space:nowrap;background:#1b1924;border:1px solid #302b3a;color:#d8d2e1;border-radius:999px;padding:9px 15px}
+.home-category-chips button.active{background:#8054ed;color:#fff;border-color:#8054ed}
+.hero{min-height:148px;margin:12px 0 18px;padding:20px 20px;border-radius:17px;border:1px solid #41316a;background:radial-gradient(circle at 88% 15%,#8656ed77,transparent 36%),linear-gradient(110deg,#292044,#5233a2 65%,#302052);display:flex;align-items:center}
+.hero-copy{max-width:78%}.hero .eyebrow{font-size:10px;letter-spacing:1px;color:#d9c9ff}
+.hero h2{font-size:clamp(23px,5vw,31px);line-height:1.08;margin:7px 0;color:#fff}
+.hero h2 span{color:#e0caff}.hero p{font-size:12px;color:#e1d9f2;margin:6px 0 11px}
+.hero .primary{background:#fff!important;color:#39216f!important;border-radius:9px!important;padding:9px 14px!important;font-size:12px;font-weight:800}
+.hero-mark{width:60px;height:60px;font-size:20px;border-radius:17px;background:#ffffff18;border:1px solid #ffffff38;color:#fff}
+.store-switch{margin:0 0 15px}
+.store-btn{background:#1b1924;border:1px solid #302b3a;color:#d9d3e3;border-radius:10px}
+.store-btn.active{background:#8054ed;border-color:#8054ed;color:#fff}
+.catalog-heading{margin:18px 0 10px;align-items:center}
+.catalog-heading h2{font-size:19px;color:#fff;margin:2px 0}
+.catalog-heading .eyebrow{color:#a98bfa}.catalog-heading .muted{font-size:11px}
+.view-all-products{color:#b69aff;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
+#products.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:#17151f;border:1px solid #2e2938;border-radius:14px;overflow:hidden}
+.card-image-wrap{background:#211d2b}.card img{height:128px;object-fit:contain;padding:8px}
+.cardbody{padding:10px}.card-category{font-size:10px}.name{font-size:12px;line-height:1.35;min-height:33px;color:#fff}
+.price{font-size:16px;color:#c0a5ff}.card-saving{font-size:10px}
+.product-actions{gap:6px}.product-actions button{font-size:10px;padding:8px 5px;border-radius:8px}
+.product-actions button:first-child{background:#8054ed}.product-actions button:last-child{background:#292437;border:1px solid #413751;color:#eee7fb}
+.home-floating-cart{position:fixed;z-index:48;left:12px;right:12px;bottom:79px;max-width:650px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#211a31;border:1px solid #59417e;border-radius:15px;box-shadow:0 8px 30px #0009;color:#fff}
+.floating-cart-icon{width:36px;height:36px;border-radius:11px;background:#8054ed;display:grid;place-items:center}
+.floating-cart-copy{display:flex;flex-direction:column;flex:1;line-height:1.25}.floating-cart-copy strong{font-size:12px}.floating-cart-copy small{font-size:10px;color:#b7adc7}
+.floating-cart-total{font-size:14px;font-weight:800;white-space:nowrap}
+.home-floating-cart button{background:#a47cff;color:#1a1029;font-weight:850;border-radius:9px;padding:10px 13px;font-size:11px}
+.home-floating-cart[hidden]{display:none!important}
+.mobile-bottom-nav{background:#09080e;border-top:1px solid #282330}
+.mobile-bottom-nav button{color:#a9a1b5}.mobile-bottom-nav button.active{background:#211a31;color:#c5a9ff}
+body{padding-bottom:155px}
+@media(min-width:700px){#products.grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}.home-floating-cart{bottom:82px}}
+@media(max-width:420px){.top-search .sort-control select{max-width:65px;font-size:10px}.hero-mark{display:none}.hero-copy{max-width:100%}.home-floating-cart{left:8px;right:8px;gap:7px}.home-floating-cart button{padding:9px}.card img{height:115px}}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
@@ -919,7 +973,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 </style>
 </head>
 <body class="auth-initializing">
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
+<header><div class="head"><div><h1>Discover</h1><div class="tag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
   <div class="auth-gate-card">
@@ -961,21 +1015,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 <section id="homePanel" class="tab-screen active">
 
 <div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 <div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
 <section id="homePromoHero" class="hero" aria-label="Akash Wholesale featured banner">
   <div class="hero-copy">
-    <span class="eyebrow">AKASH WHOLESALE • SMART SHOPPING</span>
-    <h2>Everything your store needs, <span>in one place.</span></h2>
-    <p>Explore everyday essentials, compare prices and place your wholesale order with ease.</p>
-    <a class="primary" href="#products" style="display:inline-flex;align-items:center;text-decoration:none;padding:11px 20px;border-radius:10px">Shop Products →</a>
+    <span class="eyebrow">LIMITED-TIME WHOLESALE DEALS</span>
+    <h2>Stock up & <span>save more.</span></h2>
+    <p>Discover great value on everyday essentials for your store.</p>
+    <a class="primary" href="#products" style="display:inline-flex;align-items:center;text-decoration:none;padding:11px 20px;border-radius:10px">Shop Now →</a>
   </div>
   <div class="hero-mark" aria-hidden="true">AW</div>
 </section>
 
 
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
-<div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
+<div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">HANDPICKED FOR YOUR STORE</span><h2 id="catalogTitle">Featured Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><a href="#products" class="view-all-products">View All →</a></div>
 
 <div id="products" class="grid"><p>Loading products...</p></div><section id="comparePanel" class="panel hidden"><div class="sectiontitle"><h3>Compare Products</h3><button type="button" class="light" id="clearCompare">Clear</button></div><div id="compareContent"></div></section>
 <div id="productDetailOverlay" class="product-detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="productDetailName"><div class="product-detail-box">
@@ -1021,7 +1075,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 
 </main>
 
-<nav class="mobile-bottom-nav" aria-label="Main navigation">
+<div id="homeFloatingCart" class="home-floating-cart" role="button" tabindex="0" aria-label="Open cart"><div class="floating-cart-icon">🛒</div><div class="floating-cart-copy"><strong><span id="homeCartItems">0</span> Items</strong><small>View your cart</small></div><div class="floating-cart-total">₹<span id="homeCartTotal">0.00</span></div><button type="button" id="homeCartCheckout">Checkout</button></div>\n<nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
   <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
@@ -1123,6 +1177,7 @@ const firebaseConfig = {
   }
   ($("refreshMyOrders")||{}).onclick=loadMyOrders;
   try{if(!history.state||!history.state.awTab)history.replaceState({awTab:"home"},"",location.pathname+location.search+location.hash);}catch(e){}
+  ($("homeCartCheckout")||{}).onclick=openCart;($("homeFloatingCart")||{}).onclick=e=>{if(e.target.id!=="homeCartCheckout")openCart();};($("homeFloatingCart")||{}).onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openCart();};
   ($("bottomHome")||{}).onclick=()=>switchTab("home");
   ($("bottomCategory")||{}).onclick=()=>{switchTab("category");renderCategoryTiles();};
   ($("bottomOrders")||{}).onclick=openOrders;
@@ -1210,7 +1265,7 @@ const firebaseConfig = {
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}${Number(p.bulkMinQty)>1&&q>=Number(p.bulkMinQty)?" · Bulk rate applied":""}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);$("upiPayAmount").textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;if($("headerCartCount"))$("headerCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
+    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);$("upiPayAmount").textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;if($("headerCartCount"))$("headerCartCount").textContent=cartCount;const homeBar=$("homeFloatingCart");if(homeBar){$("homeCartItems").textContent=cartCount;$("homeCartTotal").textContent=money(finalTotal);homeBar.hidden=cartCount===0;}$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
