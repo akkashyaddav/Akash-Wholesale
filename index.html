@@ -993,9 +993,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Categories</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
-  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
+  <button type="button" id="bottomWishlist"><span class="nav-icon" aria-hidden="true">☆</span><span>Wishlist</span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
 
@@ -1075,8 +1075,8 @@ const firebaseConfig = {
     const ids={home:"homePanel",category:"categoryPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel",adminLogin:"loginPanel",admin:"adminPanel"};
     if(!ids[tab])tab="home";
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomCategory"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomCategory",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];
+    ["bottomHome","bottomOrders","bottomSupport","bottomCategory","bottomWishlist"].forEach(id=>$(id).classList.remove("active"));
+    const activeId={home:"bottomHome",category:"bottomCategory",cart:null,orders:"bottomOrders",profile:"bottomSupport"}[tab];
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
@@ -1096,7 +1096,7 @@ const firebaseConfig = {
   ($("bottomHome")||{}).onclick=()=>switchTab("home");
   ($("bottomCategory")||{}).onclick=()=>{switchTab("category");renderCategoryTiles();};
   ($("bottomOrders")||{}).onclick=openOrders;
-  ($("bottomCart")||{}).onclick=openCart;
+  ($("bottomWishlist")||{}).onclick=()=>{openProfile();const list=$("wishlistItems");if(list)list.classList.remove("hidden");};
   ($("bottomSupport")||{}).onclick=openProfile;
   ($("closeProfile")||{}).onclick=()=>switchTab("home");
   ($("profileDetailsToggle")||{}).onclick=()=>{const box=$("profileDetailsContent"),opening=box.classList.contains("hidden");box.classList.toggle("hidden",!opening);$("profileDetailsToggle").setAttribute("aria-expanded",String(opening));if(opening&&currentUser&&!isAdmin)loadAndApplyCustomerProfile(currentUser);};
@@ -1502,6 +1502,11 @@ header .tag{color:#9a96a8!important}
 .aw-state-color{color:#9B96AC}
 .aw-state-color[aria-checked="true"],.aw-state-color[aria-selected="true"],.aw-state-color.active,.aw-state-color.selected,.aw-state-color:checked{color:#8C6BFF}
 .mobile-bottom-nav button.active,.bottom-nav button.active,.category-chip.active,.category-chip[aria-pressed="true"]{color:#8C6BFF!important}
+
+/* Bottom navigation follows the supplied five-item Android menu */
+.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mobile-bottom-nav #bottomWishlist{color:#8C6BFF}
+.mobile-bottom-nav #bottomWishlist.active{background:#241d38;color:#8C6BFF;border-color:#59427f}
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
