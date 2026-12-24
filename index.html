@@ -1243,11 +1243,11 @@ a{color:#c4a7ff!important}
 
 <div id="homeFloatingCart" class="home-floating-cart" role="button" tabindex="0" aria-label="Open cart"><div class="floating-cart-icon">🛒</div><div class="floating-cart-copy"><strong><span id="homeCartItems">0</span> Items</strong><small>View your cart</small></div><div class="floating-cart-total">₹<span id="homeCartTotal">0.00</span></div><button type="button" id="homeCartCheckout">Checkout</button></div>
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
-  <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomScan"><span class="nav-icon" aria-hidden="true">▣</span><span>Scan</span></button>
-  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
-  <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
+  <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+  <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 13h6M10 17h6"/></svg></span><span>Orders</span></button>
+  <button type="button" id="bottomScan" aria-label="UPI"><span class="upi-nav-icon" aria-hidden="true">UPI</span><span>UPI</span></button>
+  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></span><span>Cart <span id="floatingCartCount">0</span></span></button>
+  <button type="button" id="bottomSupport"><span class="nav-icon profile-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Profile</span></button>
 </nav>
 
 <script>
@@ -1656,6 +1656,26 @@ input:focus,select:focus,textarea:focus{outline-color:#8b5cf6;border-color:#8b5c
 .quick-access-grid button{border-color:#59427f}
 button:focus-visible,a:focus-visible{outline-color:#a78bfa}
 @media(max-width:650px){.top-search{border-color:#59427f}}
+
+/* Premium borderless bottom navigation refresh */
+.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(7,10,18,.97);border-top:1px solid #242036;box-shadow:0 -10px 30px #0009;backdrop-filter:blur(16px)}
+.mobile-bottom-nav button{position:relative;min-width:0;min-height:55px;padding:5px 2px 4px;gap:4px;border:0!important;outline:0!important;border-radius:14px;background:transparent!important;color:#9ba5ba;box-shadow:none!important;font-size:10px;font-weight:650;letter-spacing:.15px}
+.mobile-bottom-nav button:focus-visible{outline:2px solid #a78bfa!important;outline-offset:-3px}
+.mobile-bottom-nav button.active{background:linear-gradient(180deg,#241d38,#171526)!important;color:#d7c2ff!important}
+.mobile-bottom-nav .nav-icon{height:25px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:inherit}
+.mobile-bottom-nav .nav-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile-bottom-nav #bottomHome{color:#c8b6ff}
+.mobile-bottom-nav #bottomOrders{color:#b8a5f5}
+.mobile-bottom-nav #bottomCart{color:#c7b5ff}
+.mobile-bottom-nav #bottomSupport{color:#d2c6f5}
+.mobile-bottom-nav #bottomHome.active,.mobile-bottom-nav #bottomOrders.active,.mobile-bottom-nav #bottomCart.active,.mobile-bottom-nav #bottomSupport.active{color:#eadfff!important}
+.mobile-bottom-nav #floatingCartCount{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:2px;padding:0 4px;border-radius:99px;background:#8b5cf6;color:#fff;font-size:9px;font-weight:800;vertical-align:middle}
+.mobile-bottom-nav .upi-nav-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:0;background:linear-gradient(145deg,#a78bfa,#6d28d9);color:#fff;font-size:11px;font-weight:900;letter-spacing:.4px;box-shadow:0 3px 12px #7c3aed55,inset 0 1px 2px #ffffff55}
+.mobile-bottom-nav #bottomScan{color:#c4b5fd;gap:2px}
+.mobile-bottom-nav #bottomScan.active{background:linear-gradient(180deg,#241d38,#171526)!important;color:#fff!important}
+.mobile-bottom-nav #bottomScan.active .upi-nav-icon{box-shadow:0 0 0 3px #a78bfa2b,0 4px 15px #7c3aed77}
+.mobile-bottom-nav .profile-nav-icon svg{width:24px;height:24px;stroke-width:1.9}
+@media(max-width:380px){.mobile-bottom-nav{padding-left:5px;padding-right:5px}.mobile-bottom-nav button{font-size:9px}.mobile-bottom-nav .upi-nav-icon{width:32px;height:32px}}
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
