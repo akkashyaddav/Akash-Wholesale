@@ -1419,6 +1419,26 @@ header .tag{color:#9a96a8!important}
 @media(min-width:700px){#homePanel{max-width:1180px;margin:auto;padding-left:28px;padding-right:28px}.premium-promo{min-height:210px}.promo-copy h2{font-size:28px}.promo-art{width:38%}}
 @media(max-width:420px){.discover-heading h2{font-size:22px}.premium-promo{min-height:165px;padding:16px}.promo-copy{width:70%}.promo-copy h2{font-size:18px}.promo-art{width:38%}.promo-bag{width:70px;height:78px}}
 
+
+/* Android bg_card_dark drawable: #171620 / #2A2738 / 16dp */
+#homePanel .top-search input,
+#homePanel .top-search button:not(.voice-search),
+#homePanel .top-search .voice-search,
+#homePanel .home-category-chips button,
+#homePanel #products>.product-card,
+#homePanel #products>.product,
+#homePanel .panel,
+#homePanel .sort-control select,
+#homePanel .store-switch{
+  background-color:#171620!important;
+  border:1px solid #2A2738!important;
+  border-radius:16px!important;
+}
+#homePanel .delivery-location{background:#171620!important;border:1px solid #2A2738!important;border-radius:16px!important}
+#homePanel .top-search input{border-radius:16px!important}
+#homePanel .top-search button:not(.voice-search){background:linear-gradient(135deg,#6250dc,#267fd0)!important;border:0!important;border-radius:13px!important}
+#homePanel #products>.product-card,#homePanel #products>.product{overflow:hidden}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
