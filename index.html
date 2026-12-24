@@ -980,6 +980,51 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
  .sectiontitle{margin-top:24px}
 }
 </style>
+
+<style id="akash-purple-black-full-theme">
+:root{
+ --accent:#8b5cf6!important;--accent-2:#a78bfa!important;
+ --navy:#09070f!important;--green:#8b5cf6!important;
+ --ink:#f5f1ff!important;--muted:#b7abc9!important;
+ --line:#30223f!important;--bg:#050408!important;
+ --surface:#0b0812!important;--surface-2:#120d1c!important;--stroke:#493366!important;
+ color-scheme:dark;
+}
+html,body{background:#050408!important;color:#f5f1ff!important}
+body{background:radial-gradient(ellipse at 50% -18%,#1a1030 0,#09060f 44%,#030205 82%)!important;background-attachment:fixed!important}
+header,.header,.topbar,.app-header{background:linear-gradient(110deg,#08060d,#180e29)!important;border-color:#392452!important}
+main,.panel,.card,.modal,.drawer,.section,.product-detail-box,.cart-panel,.profile-card,.admin-panel,
+.checkout-card,.order-card,.category-tile,.quick-access-grid button,.home-category-strip{
+ background-color:#0d0915!important;color:#f5f1ff!important;border-color:#38264e!important
+}
+input,select,textarea,.top-search,.search-box,.sort-control{
+ background:#100b19!important;color:#f5f1ff!important;border-color:#493366!important
+}
+input::placeholder,textarea::placeholder{color:#9b8eaa!important}
+button,.btn,.admin-link,.order-open-btn,.address-choice button,.mobile-bottom-nav button{
+ background:#100b19!important;color:#eee6ff!important;border:1px solid #6945a0!important
+}
+button:not(:disabled):hover,.btn:hover,.admin-link:hover{
+ background:#211333!important;border-color:#a78bfa!important;color:#fff!important
+}
+button.primary,.primary,.top-search button,.store-btn.active,.admin-tab.active,
+.home-category-chips button.active,.mobile-bottom-nav button.active,
+.checkout-progress span.active,.voice-search.listening,[type=submit]{
+ background:linear-gradient(135deg,#7c3aed,#5b21b6)!important;
+ color:#fff!important;border-color:#a78bfa!important
+}
+button.danger,.danger{background:#211018!important;color:#ffb4c0!important;border-color:#8f3654!important}
+a,.price,.total,.stat-card strong,.order-detail-total,.eyebrow,.hero h2 span,
+.home-category-heading span,.detail-section h3{color:#c4a7ff!important}
+.hero{background:linear-gradient(115deg,#0c0814 0%,#211333 58%,#4c1d95 100%)!important;border-color:#7545b5!important}
+.hint,.order-detail-panel,.order-detail-card,.customer-table th{background:#1a1027!important;color:#eee6ff!important;border-color:#56377b!important}
+.card:hover,.quick-access-grid button:hover,.category-tile:hover{border-color:#9b72e8!important}
+button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{
+ outline-color:#a78bfa!important;border-color:#a78bfa!important
+}
+hr,.divider{border-color:#30223f!important}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Discover</h1><div class="tag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
