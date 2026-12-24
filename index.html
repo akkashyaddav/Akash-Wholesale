@@ -937,10 +937,13 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
   </div>
 </section>
 <section id="homePanel" class="tab-screen active">
+<div class="discover-heading"><div><span>DISCOVER</span><h2>Premium Products</h2></div><div class="discover-actions"><button type="button" id="homeWishlistShortcut" aria-label="Open wishlist" onclick="document.querySelector('[data-tab=\'profile\']')?.click()">♡</button><button type="button" id="homeCartShortcut" aria-label="Open cart" onclick="document.querySelector('[data-tab=\'cart\']')?.click()">🛒</button><button type="button" id="homeProfileShortcut" aria-label="Open profile" onclick="document.querySelector('[data-tab=\'profile\']')?.click()">●</button></div></div>
 <div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
 <div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
 <div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
 
+<section class="premium-promo" aria-label="Featured wholesale offer"><div class="promo-copy"><span class="promo-kicker">AKASH WHOLESALE • DAILY DEALS</span><h2>Everything you need.<br><em>Better wholesale value.</em></h2><p>Explore quality everyday essentials at great prices.</p><button type="button" id="premiumShopNow">Shop Now <span>→</span></button></div><div class="promo-art" aria-hidden="true"><div class="promo-orbit"></div><div class="promo-bag">AW</div><span class="promo-spark spark-one">✦</span><span class="promo-spark spark-two">✧</span><small>SMART<br>SHOPPING</small></div></section>
+<div class="featured-intro"><div><span>HANDPICKED FOR YOU</span><h2>Featured Products</h2></div><span class="featured-note">Explore our collection</span></div>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
 
@@ -1366,7 +1369,57 @@ const firebaseConfig = {
       th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
       th{background:#eef4fa}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}
       @media print{body{padding:0}}
-    </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
+     
+/* Android XML-inspired premium storefront home */
+body{background:#09080e!important;color:#fff!important}
+header{background:rgba(9,8,14,.94)!important;border-bottom:1px solid #242033!important;backdrop-filter:blur(18px)}
+header h1{color:#fff!important}
+header .tag{color:#9a96a8!important}
+#homePanel{background:#09080e;color:#fff;padding:18px 16px 145px}
+.discover-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px}
+.discover-heading span,.featured-intro>div>span{font-size:10px;letter-spacing:2px;font-weight:800;color:#9a96a8}
+.discover-heading h2{font-size:24px;line-height:1.2;margin:4px 0 0;color:#fff}
+.discover-actions{display:flex;gap:8px}
+.discover-actions button{width:38px;height:38px;border:1px solid #302b40;border-radius:50%;background:#171520;color:#fff;font-size:17px}
+#homePanel .delivery-location{background:#15131e;border:1px solid #292537;border-radius:14px;padding:11px 13px;margin-bottom:14px}
+#homePanel .top-search{display:flex;gap:9px;align-items:center;background:transparent;margin:0 0 12px}
+#homePanel .top-search input{min-width:0;background:#171520!important;border:1px solid #302b40!important;border-radius:13px!important;color:#fff!important;height:48px}
+#homePanel .top-search button:not(.voice-search){background:#6755df;border-radius:12px;padding:0 15px}
+#homePanel .voice-search{background:#171520;border:1px solid #302b40;border-radius:12px}
+#homePanel .home-category-strip{background:transparent;border:0;padding:6px 0 4px}
+#homePanel .home-category-heading{color:#fff;font-weight:750}
+#homePanel .home-category-chips{display:flex;overflow-x:auto;gap:9px;padding:10px 0;scrollbar-width:none}
+#homePanel .home-category-chips button{white-space:nowrap;background:#171520;border:1px solid #302b40;color:#d8d3e4;border-radius:999px;padding:9px 16px}
+.premium-promo{position:relative;overflow:hidden;display:flex;min-height:174px;margin:12px 0 22px;padding:19px;border-radius:22px;background:linear-gradient(115deg,#272052 0%,#4031a0 52%,#1776b8 100%);border:1px solid rgba(171,157,255,.28);box-shadow:0 16px 34px rgba(38,28,100,.24)}
+.promo-copy{position:relative;z-index:2;width:67%}
+.promo-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#d2ccff}
+.promo-copy h2{font-size:20px;line-height:1.2;margin:9px 0 6px;color:#fff}
+.promo-copy h2 em{font-style:normal;color:#b9e6ff}
+.promo-copy p{font-size:11px;line-height:1.5;color:#e0ddf4;margin:0;max-width:230px}
+#premiumShopNow{margin-top:12px;background:#fff;color:#29205d;border:0;border-radius:10px;padding:9px 14px;font-size:11px;font-weight:800}
+#premiumShopNow span{margin-left:7px}
+.promo-art{position:absolute;right:0;top:0;width:42%;height:100%;display:flex;align-items:center;justify-content:center}
+.promo-orbit{position:absolute;width:145px;height:145px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09)}
+.promo-bag{position:relative;display:grid;place-items:center;width:88px;height:92px;border-radius:18px 18px 25px 25px;background:linear-gradient(145deg,#fff,#d8d6ff);color:#5545ba;font-size:23px;font-weight:950;box-shadow:0 14px 25px #17104a66;transform:rotate(8deg)}
+.promo-bag:before{content:"";position:absolute;top:-13px;width:34px;height:22px;border:5px solid #e6e2ff;border-bottom:0;border-radius:18px 18px 0 0}
+.promo-art small{position:absolute;right:12px;bottom:14px;color:#d9d5ff;font-size:8px;letter-spacing:1px;font-weight:800}
+.promo-spark{position:absolute;color:#fff;font-size:22px}.spark-one{top:23px;right:30px}.spark-two{bottom:35px;left:8px}
+.featured-intro{display:flex;align-items:end;justify-content:space-between;margin:4px 0 13px}
+.featured-intro h2{font-size:18px;margin:4px 0 0;color:#fff}
+.featured-note{font-size:10px;color:#8f899f}
+#homePanel .store-switch{margin:10px 0 16px;background:#171520;border:1px solid #2c2739;border-radius:12px;padding:4px}
+#homePanel .store-switch button{border-radius:9px}
+#homePanel .catalog-heading{margin:18px 0 12px}
+#homePanel .catalog-heading h2{color:#fff}
+#homePanel .catalog-heading .muted{color:#9a96a8}
+#homePanel #products{display:flex;overflow-x:auto;gap:13px;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+#homePanel #products>.product-card,#homePanel #products>.product{flex:0 0 min(68vw,230px);max-width:230px;scroll-snap-align:start;background:#171520;border:1px solid #302b40;border-radius:17px;color:#fff}
+#homePanel .panel{background:#171520;border-color:#302b40;color:#fff}
+#homePanel .sort-control{color:#aaa4b8}
+@media(min-width:700px){#homePanel{max-width:1180px;margin:auto;padding-left:28px;padding-right:28px}.premium-promo{min-height:210px}.promo-copy h2{font-size:28px}.promo-art{width:38%}}
+@media(max-width:420px){.discover-heading h2{font-size:22px}.premium-promo{min-height:165px;padding:16px}.promo-copy{width:70%}.promo-copy h2{font-size:18px}.promo-art{width:38%}.promo-bag{width:70px;height:78px}}
+
+</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
       <p><b>Store:</b> ${safe(o.store||"—")} &nbsp; <b>Payment:</b> ${safe(o.paymentMethod||"—")}</p>
@@ -1712,6 +1765,8 @@ if (installButton) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error)));
 }
+</script>
+<script>document.getElementById("premiumShopNow")?.addEventListener("click",()=>{document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});});
 </script>
 </body>
 </html>
