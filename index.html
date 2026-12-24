@@ -1109,7 +1109,7 @@ const firebaseConfig = {
   function renderHomeCategoryChips(){
     const visibleCategories=STORE_CATEGORIES.filter(name=>name!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(name));
     const names=["सभी",...visibleCategories];
-    $("homeCategoryChips").innerHTML=names.map((name,i)=>'<button type="button" data-home-category="'+(i===0?"":safe(name))+'" class="'+((i===0&&!activeCategoryFilter)||(i>0&&activeCategoryFilter===name)?"active":"")+'">'+safe(name)+'</button>').join("");
+    $("homeCategoryChips").innerHTML=names.map((name,i)=>{const selected=(i===0&&!activeCategoryFilter)||(i>0&&activeCategoryFilter===name);return '<button type="button" data-home-category="'+(i===0?"":safe(name))+'" class="'+(selected?"active":"")+'" aria-pressed="'+(selected?"true":"false")+'" '+(selected?'aria-current="true"':"")+' >'+safe(name)+'</button>';}).join("");
     $("homeCategoryChips").querySelectorAll("[data-home-category]").forEach(button=>button.onclick=()=>{
       activeCategoryFilter=button.dataset.homeCategory||"";
       renderHomeCategoryChips();renderProducts();
