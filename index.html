@@ -944,6 +944,53 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
  .sectiontitle{margin-top:24px}
 }
 </style>
+
+<style id="android-home-reference">
+/* Homepage translated from the supplied Android XML */
+@media(min-width:651px){#homePanel{max-width:900px;margin:0 auto}}
+body:has(#homePanel.active)>header{display:none}
+#homePanel{padding:18px 16px 150px;background:#09080e;color:#fff;min-height:100vh}
+#homePanel .discover-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+#homePanel .discover-heading>div:first-child>span{display:block;color:#9a96a8;font-size:13px;text-transform:capitalize}
+#homePanel .discover-heading h2{margin:1px 0 0;color:#fff;font-size:22px;line-height:1.25}
+#homePanel .discover-actions{display:flex;gap:8px}
+#homePanel .discover-actions button{width:40px;height:40px;padding:0;border-radius:50%;background:#1b1926;border:1px solid #312e42;color:#fff;font-size:19px}
+#homePanel .top-search{max-width:none;margin:0;min-height:48px;gap:7px;padding:4px 6px 4px 12px;border-radius:12px;background:#171620;border:1px solid #312e42;box-shadow:none}
+#homePanel .top-search input{min-width:0;color:#fff;background:transparent;font-size:14px}
+#homePanel .top-search input::placeholder{color:#7b778a}
+#homePanel .top-search .search-icon{color:#a9a4b7}
+#homePanel .top-search button{padding:9px 11px}
+#homePanel #homeFilterButton{background:#1b1926;border:1px solid #312e42;color:#fff;min-width:42px}
+#homePanel .home-category-strip{margin:14px 0 16px;padding:0;border:0}
+#homePanel .home-category-heading{margin:0 2px 9px;color:#fff;font-size:14px}
+#homePanel .home-category-heading span{display:none}
+#homePanel .home-category-chips{gap:8px}
+#homePanel .premium-promo{margin:0 0 20px;min-height:148px;border-radius:18px;padding:18px;background:linear-gradient(115deg,#17132a,#273d87 58%,#5636a8);border:1px solid #51408c;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
+#homePanel .promo-copy{max-width:65%}
+#homePanel .promo-kicker{font-size:10px;letter-spacing:1px;color:#d0c5ff;font-weight:800}
+#homePanel .promo-copy h2{font-size:20px;line-height:1.2;margin:7px 0;color:#fff}
+#homePanel .promo-copy h2 em{font-style:normal;color:#c8b8ff}
+#homePanel .promo-copy p{font-size:12px;color:#d4cfea;margin:0 0 10px}
+#homePanel #premiumShopNow{background:linear-gradient(90deg,#3a6bff,#9b4dff);color:#fff;padding:9px 14px;font-size:12px;border-radius:9px}
+#homePanel .promo-art{width:32%;min-width:80px;transform:scale(.82);transform-origin:center}
+#homePanel .featured-intro{margin:18px 0 12px}
+#homePanel .featured-intro>div>span{font-size:10px;letter-spacing:1px;color:#9a96a8}
+#homePanel .featured-intro h2{font-size:17px;color:#fff;margin:2px 0}
+#homePanel .featured-note{font-size:12px;color:#8e899e}
+#homePanel .store-switch{margin:0 0 12px}
+#homePanel .catalog-heading{margin:10px 0}
+#homePanel #products{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;grid-template-columns:none}
+#homePanel #products>.card{flex:0 0 190px;max-width:190px;scroll-snap-align:start}
+#homePanel #products>.card .card-image-wrap{height:128px;min-height:128px}
+#homePanel .cardbody{padding:11px}
+#homePanel .card .name{font-size:13px;min-height:36px}
+#homePanel .card .price{font-size:16px}
+#homePanel .delivery-location{display:none}
+#homePanel .hero{display:none}
+#homePanel .sectiontitle.catalog-heading h2{font-size:17px}
+#homePanel .sort-control{font-size:11px}
+@media(max-width:650px){#homePanel{padding:18px 16px 145px}#homePanel .premium-promo{min-height:148px}#homePanel #products>.card{flex-basis:174px;max-width:174px}}
+</style>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
@@ -986,22 +1033,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
   </div>
 </section>
 <section id="homePanel" class="tab-screen active">
-<section id="homePromoHero" class="hero" aria-label="Akash Wholesale featured banner">
-  <div class="hero-copy">
-    <span class="eyebrow">AKASH WHOLESALE • SMART SHOPPING</span>
-    <h2>Everything your store needs, <span>in one place.</span></h2>
-    <p>Explore everyday essentials, compare prices and place your wholesale order with ease.</p>
-    <a class="primary" href="#products" style="display:inline-flex;align-items:center;text-decoration:none;padding:11px 20px;border-radius:10px">Shop Products →</a>
-  </div>
-  <div class="hero-mark" aria-hidden="true">AW</div>
-</section>
 <div class="discover-heading"><div><span>DISCOVER</span><h2>Premium Products</h2></div><div class="discover-actions"><button type="button" id="homeWishlistShortcut" aria-label="Open wishlist">♡</button><button type="button" id="homeCartShortcut" aria-label="Open cart">🛒</button><button type="button" id="homeProfileShortcut" aria-label="Open profile">●</button></div></div>
-<div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
-
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button><button type="button" id="homeFilterButton" aria-label="Filter products">☷</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="home-category-strip"><div class="home-category-heading">Categories <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
 <section class="premium-promo" aria-label="Featured wholesale offer"><div class="promo-copy"><span class="promo-kicker">AKASH WHOLESALE • DAILY DEALS</span><h2>Everything you need.<br><em>Better wholesale value.</em></h2><p>Explore quality everyday essentials at great prices.</p><button type="button" id="premiumShopNow">Shop Now <span>→</span></button></div><div class="promo-art" aria-hidden="true"><div class="promo-orbit"></div><div class="promo-bag">AW</div><span class="promo-spark spark-one">✦</span><span class="promo-spark spark-two">✧</span><small>SMART<br>SHOPPING</small></div></section>
-<div class="featured-intro"><div><span>HANDPICKED FOR YOU</span><h2>Featured Products</h2></div><span class="featured-note">Explore our collection</span></div>
+<div class="featured-intro"><div><span>HANDPICKED FOR YOU</span><h2>Featured Products</h2></div><span class="featured-note">View All</span></div>
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
 
