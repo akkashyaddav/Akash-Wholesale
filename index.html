@@ -1985,6 +1985,7 @@ button:focus-visible,a:focus-visible{outline-color:#a78bfa}
   if(cartPanel && cartPanel.parentElement!==martPanel) martPanel.insertBefore(cartPanel,martFooter||null);
   cartPanel?.classList.add("hidden");
   openCart=function(){switchTab("home");cartPanel?.classList.remove("hidden");showCheckoutStep(1);setTimeout(()=>cartPanel?.scrollIntoView({behavior:"smooth",block:"start"}),40);};
+  if($("profileCart"))$("profileCart").onclick=openCart;
   const cartBack=cartPanel?.querySelector("[data-page-back]");
   if(cartBack)cartBack.addEventListener("click",()=>{cartPanel.classList.add("hidden");switchTab("home");});
   const profileMainGroups=Array.from($("profilePanel").querySelectorAll(":scope > .profile-group"));
