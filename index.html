@@ -1976,6 +1976,68 @@ button:focus-visible,a:focus-visible{outline-color:#a78bfa}
 .ancivo-dock .dock-item--center:active .pay-circle{transform:scale(.95)}
 body{padding-bottom:105px!important}
 @media(max-width:380px){.ancivo-dock{width:96vw;height:70px;padding-left:5px!important;padding-right:5px!important}.ancivo-dock .dock-icon,.ancivo-dock .dock-icon svg{width:22px;height:22px}.ancivo-dock .dock-label{font-size:10px!important}.ancivo-dock .pay-circle{width:60px;height:60px}}
+
+/* Final dock override: isolate the floating dock from legacy bottom-nav rules */
+.mobile-bottom-nav.ancivo-dock{
+  position:fixed!important;left:50%!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;width:min(94vw,440px)!important;height:74px!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+  padding:0 8px!important;overflow:visible!important;z-index:9999!important;
+  border:1px solid rgba(183,125,255,.35)!important;border-radius:28px!important;
+  background:rgba(15,10,29,.96)!important;box-shadow:0 18px 40px #000b,inset 0 1px 0 #ffffff12,0 0 22px #7c3aed25!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item{
+  position:relative!important;display:flex!important;flex:initial!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;
+  min-width:0!important;min-height:0!important;height:100%!important;gap:4px!important;
+  padding:4px 1px!important;margin:0!important;border:0!important;border-radius:16px!important;
+  outline:0!important;background:transparent!important;box-shadow:none!important;
+  color:#aaa0bd!important;font-size:11px!important;font-weight:600!important;transform:none!important;
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item .dock-icon{
+  display:grid!important;place-items:center!important;width:25px!important;height:25px!important;color:inherit!important
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item .dock-icon svg{
+  display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item .dock-label{
+  display:block!important;margin:0!important;padding:0!important;color:inherit!important;
+  font-size:11px!important;font-weight:600!important;line-height:1!important;white-space:nowrap!important
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item.active:not(.dock-item--center){
+  color:#fff!important;background:linear-gradient(180deg,#35205266,#21133244)!important
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item.active:not(.dock-item--center)::after{
+  content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:2px!important;
+  transform:translateX(-50%)!important;width:30px!important;height:3px!important;border-radius:99px!important;
+  background:#b56cff!important;box-shadow:0 0 10px #a855f7,0 0 18px #9333ea!important
+}
+.mobile-bottom-nav.ancivo-dock>button.dock-item--center,
+.mobile-bottom-nav.ancivo-dock>button#bottomScan{
+  transform:translateY(-20px)!important;gap:5px!important;background:transparent!important;
+  color:#fff!important;border:0!important;outline:0!important;box-shadow:none!important
+}
+.mobile-bottom-nav.ancivo-dock>button#bottomScan::after{display:none!important;content:none!important}
+.mobile-bottom-nav.ancivo-dock .pay-circle{
+  display:grid!important;place-items:center!important;flex:0 0 66px!important;width:66px!important;height:66px!important;
+  min-width:66px!important;min-height:66px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 30% 25%,#bd79ff,#7628e8 68%,#4c159f)!important;
+  border:4px solid #090611!important;box-shadow:0 10px 26px #9333ea66,0 0 0 1px #ffffff30,0 0 24px #9333ea55!important
+}
+.mobile-bottom-nav.ancivo-dock .pay-wordmark{color:#fff!important;font-size:21px!important;font-weight:900!important;font-style:italic!important;letter-spacing:-1.2px!important;line-height:1!important}
+.mobile-bottom-nav.ancivo-dock>button#bottomScan .dock-label{color:#fff!important;font-size:11px!important;font-weight:700!important;margin-top:1px!important}
+.mobile-bottom-nav.ancivo-dock>button#bottomScan.active .pay-circle{box-shadow:0 10px 30px #9333ea88,0 0 0 1px #ffffff55,0 0 28px #a855f7aa!important}
+.mobile-bottom-nav.ancivo-dock>button.dock-item:active{filter:brightness(1.12)!important}
+body{padding-bottom:105px!important}
+@media(max-width:380px){
+ .mobile-bottom-nav.ancivo-dock{width:96vw!important;height:70px!important;padding:0 5px!important}
+ .mobile-bottom-nav.ancivo-dock>button.dock-item .dock-icon,
+ .mobile-bottom-nav.ancivo-dock>button.dock-item .dock-icon svg{width:22px!important;height:22px!important}
+ .mobile-bottom-nav.ancivo-dock>button.dock-item .dock-label{font-size:10px!important}
+ .mobile-bottom-nav.ancivo-dock .pay-circle{flex-basis:60px!important;width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important}
+}
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
