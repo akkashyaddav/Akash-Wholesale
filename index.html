@@ -89,7 +89,7 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 .home-category-chips{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:1px 1px 5px;scrollbar-width:none}
 .home-category-chips::-webkit-scrollbar{display:none}
 .home-category-chips button{flex:0 0 auto;min-width:70px;background:#131f31;border:1px solid #2b405d;color:#cbdcf2;border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
-.home-category-chips button.active{background:#2F6BFF!important;border:1px solid #2F6BFF!important;border-radius:18px!important;color:#fff!important}
+.home-category-chips button.active{background:#087cff;border-color:#087cff;color:white}
 @media(max-width:650px){.delivery-location{margin:10px 0 0;padding:9px 11px}.home-category-strip{margin:11px 0 14px}.home-category-chips button{padding:8px 12px}}
 /* App-style bottom navigation */
 .tab-screen{display:none!important}.tab-screen.active{display:block!important}
@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #1687ff;outline-offset:2p
 .mobile-bottom-nav #bottomCart.active{background:#12332f;color:#76e0d0;border-color:#236d62}
 .mobile-bottom-nav #bottomSupport.active{background:#152b3b;color:#9bd2f5;border-color:#315c7c}
 .mobile-bottom-nav #bottomHome.active{background:#172436;color:#fff;border-color:#344b68}
-.mobile-bottom-nav #floatingCartCount{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:50%;background:#7B5CFF;color:#fff;font-size:10px;font-weight:800;box-shadow:0 0 0 2px #09080E}
+.mobile-bottom-nav #floatingCartCount{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#0f9f8f;color:#fff;font-size:10px;font-weight:800}
 /* Quick-access shortcuts */
 .quick-access-grid #profileOrders{background:#14243a;border-color:#294f7b;color:#a9ceff}
 .quick-access-grid #profileWishlist{background:#2a1720!important;border-color:#713044!important;color:#ff9bad}
@@ -895,108 +895,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
  .sectiontitle{margin-top:24px}
 }
 </style>
-<style id="akash-premium-polish">
-/* Akash Wholesale — premium storefront polish (visual-only, existing features preserved) */
-:root{--accent:#1687ff;--accent-2:#55adff;--surface:#0d1420;--surface-2:#121c2b;--stroke:#263b57}
-body{background:radial-gradient(ellipse at 50% -18%,#10294b 0,#070c15 42%,#05070b 78%);background-attachment:fixed;letter-spacing:.01em}
-header{background:rgba(3,7,14,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #24446b;box-shadow:0 10px 35px #0009}
-.head h1{font-weight:850;letter-spacing:-.7px}
-.tag{color:#a9c9ee}
-main{max-width:1240px}
-.top-search{border-radius:16px;background:#101a2a;border-color:#29466a;box-shadow:0 10px 28px #0005}
-.top-search:focus-within{border-color:#1687ff;box-shadow:0 0 0 3px #1687ff25,0 10px 28px #0005}
-.top-search button,.primary{background:linear-gradient(135deg,#1687ff,#075ed0);box-shadow:0 5px 16px #087cff35}
-.hero{position:relative;overflow:hidden;border-radius:25px;background:radial-gradient(circle at 85% 25%,#1266c955,transparent 30%),linear-gradient(120deg,#080f1d,#0b2342 58%,#063b7b);border:1px solid #24558a;box-shadow:0 18px 44px #0008}
-.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #68b6ff22;border-radius:50%;right:7%;top:-34%;box-shadow:0 0 0 24px #68b6ff08,0 0 0 50px #68b6ff05;pointer-events:none}
-.hero-copy,.hero-mark{position:relative;z-index:1}
-.hero h2{font-weight:850;letter-spacing:-1.1px}
-.hero-mark{border:1px solid #68b6ff66;background:#1687ff12;box-shadow:inset 0 0 35px #1687ff18,0 0 35px #1687ff12}
-.sectiontitle{margin-top:30px}
-.sectiontitle h2{font-weight:800;letter-spacing:-.55px}
-.card,.panel{background:linear-gradient(160deg,#111b2a,#0b111b);border-color:#263b57;border-radius:18px;box-shadow:0 10px 28px #0005}
-.card{overflow:hidden}
-.card:hover{transform:translateY(-4px);border-color:#2679cb;box-shadow:0 18px 34px #0009,0 0 0 1px #1687ff18}
-.card img{background:linear-gradient(135deg,#17263a,#0d1522)}
-.cardbody{padding:15px}
-.name{font-weight:750;letter-spacing:-.15px}
-.price{color:#69b6ff;font-size:19px}
-.qtyrow button{border-radius:10px}
-.store-btn,.admin-tab{border-radius:12px}
-.store-btn.active,.admin-tab.active{background:linear-gradient(135deg,#1687ff,#075ed0);box-shadow:0 7px 18px #087cff35}
-.tools{background:#0d1522;border-color:#263b57;border-radius:16px}
-.panel{padding:22px}
-.profile-group{background:linear-gradient(145deg,#111d2e,#0b121e);border-color:#29466a;border-radius:16px}
-.stat-card{background:linear-gradient(145deg,#17263a,#101927);border-color:#2a4567;border-radius:14px}
-.stat-card strong{color:#75bbff}
-.mobile-bottom-nav{background:rgba(5,10,18,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #29466a;box-shadow:0 -10px 30px #000a}
-.mobile-bottom-nav button.active{background:linear-gradient(135deg,#102b4c,#123b68);color:#8bc8ff;outline-color:#1687ff}
-.delivery-location{border-radius:14px;background:#101a2a;border-color:#29466a}
-.home-category-strip{border-color:#203550}
-.home-category-chips button{border-radius:999px}
-footer{background:#03070e;border-top:1px solid #203550}
-button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
-button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3px}
-@media(max-width:650px){
- .hero{border-radius:19px}
- .hero-mark{width:68px;height:68px}
- .cardbody{padding:10px}
- .panel{padding:15px}
- .sectiontitle{margin-top:24px}
-}
-</style>
-
-<style id="android-home-reference">
-/* Homepage translated from the supplied Android XML */
-@media(min-width:651px){#homePanel{max-width:900px;margin:0 auto}}
-body:has(#homePanel.active)>header{display:none}
-#homePanel{padding:18px 16px 150px;background:#09080e;color:#fff;min-height:100vh}
-#homePanel .discover-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
-#homePanel .discover-heading>div:first-child>span{display:block;color:#9a96a8;font-size:13px;text-transform:capitalize}
-#homePanel .discover-heading h2{margin:1px 0 0;color:#fff;font-size:22px;line-height:1.25}
-#homePanel .discover-actions{display:flex;gap:8px}
-#homePanel .discover-actions button{width:40px;height:40px;padding:0;border-radius:50%;background:#1b1926;border:1px solid #312e42;color:#fff;font-size:19px}
-#homePanel .top-search{max-width:none;margin:0;min-height:48px;gap:7px;padding:4px 6px 4px 12px;border-radius:12px;background:#171620;border:1px solid #312e42;box-shadow:none}
-#homePanel .top-search input{min-width:0;color:#fff;background:transparent;font-size:14px}
-#homePanel .top-search input::placeholder{color:#7b778a}
-#homePanel .top-search .search-icon{color:#a9a4b7}
-#homePanel .top-search button{padding:9px 11px}
-#homePanel #homeFilterButton{background:#1b1926;border:1px solid #312e42;color:#fff;min-width:42px}
-#homePanel .home-category-strip{margin:14px 0 16px;padding:0;border:0}
-#homePanel .home-category-heading{margin:0 2px 9px;color:#fff;font-size:14px}
-#homePanel .home-category-heading span{display:none}
-#homePanel .home-category-chips{gap:8px}
-#homePanel .premium-promo{margin:0 0 20px;min-height:148px;border-radius:18px;padding:18px;background:linear-gradient(115deg,#17132a,#273d87 58%,#5636a8);border:1px solid #51408c;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
-#homePanel .promo-copy{max-width:65%}
-#homePanel .promo-kicker{font-size:10px;letter-spacing:1px;color:#d0c5ff;font-weight:800}
-#homePanel .promo-copy h2{font-size:20px;line-height:1.2;margin:7px 0;color:#fff}
-#homePanel .promo-copy h2 em{font-style:normal;color:#c8b8ff}
-#homePanel .promo-copy p{font-size:12px;color:#d4cfea;margin:0 0 10px}
-#homePanel #premiumShopNow{background:linear-gradient(90deg,#3a6bff,#9b4dff);color:#fff;padding:9px 14px;font-size:12px;border-radius:9px}
-#homePanel .promo-art{width:32%;min-width:80px;transform:scale(.82);transform-origin:center}
-#homePanel .featured-intro{margin:18px 0 12px}
-#homePanel .featured-intro>div>span{font-size:10px;letter-spacing:1px;color:#9a96a8}
-#homePanel .featured-intro h2{font-size:17px;color:#fff;margin:2px 0}
-#homePanel .featured-note{font-size:12px;color:#8e899e}
-#homePanel .store-switch{margin:0 0 12px}
-#homePanel .catalog-heading{margin:10px 0}
-#homePanel #products{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;grid-template-columns:none}
-#homePanel #products>.card{flex:0 0 190px;max-width:190px;scroll-snap-align:start}
-#homePanel #products>.card .card-image-wrap{height:128px;min-height:128px}
-#homePanel .cardbody{padding:11px}
-#homePanel .card .name{font-size:13px;min-height:36px}
-#homePanel .card .price{font-size:16px}
-#homePanel .delivery-location{display:none}
-#homePanel .hero{display:none}
-#homePanel .sectiontitle.catalog-heading h2{font-size:17px}
-#homePanel .sort-control{font-size:11px}
-@media(max-width:650px){#homePanel{padding:18px 16px 145px}#homePanel .premium-promo{min-height:148px}#homePanel #products>.card{flex-basis:174px;max-width:174px}}
-</style>
-
-<style id="android-floating-cart-style">
-.android-cart-bar{position:fixed;left:12px;right:12px;bottom:76px;z-index:49;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #493a72;border-radius:15px;background:rgba(27,24,42,.97);box-shadow:0 8px 26px #0009;color:#d4d0e2;backdrop-filter:blur(16px)}
-.android-cart-icon{font-size:20px}.android-cart-bar>span:nth-child(2){font-size:12px;white-space:nowrap}.android-cart-bar strong{flex:1;text-align:center;color:#fff;font-size:15px}.android-cart-bar button{background:linear-gradient(100deg,#3a6bff,#9b4dff);color:#fff;padding:9px 13px;font-size:12px;white-space:nowrap}
-@media(min-width:651px){.android-cart-bar{max-width:876px;left:50%;right:auto;width:calc(100% - 32px);transform:translateX(-50%);bottom:84px}}
-</style>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
@@ -1039,11 +937,19 @@ body:has(#homePanel.active)>header{display:none}
   </div>
 </section>
 <section id="homePanel" class="tab-screen active">
-<div class="discover-heading"><div><span>DISCOVER</span><h2>Premium Products</h2></div><div class="discover-actions"><button type="button" id="homeWishlistShortcut" aria-label="Open wishlist">♡</button><button type="button" id="homeCartShortcut" aria-label="Open cart">🛒</button><button type="button" id="homeProfileShortcut" aria-label="Open profile">●</button></div></div>
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button><button type="button" id="homeFilterButton" aria-label="Filter products">☷</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<div class="home-category-strip"><div class="home-category-heading">Categories <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
-<section class="premium-promo" aria-label="Featured wholesale offer"><div class="promo-copy"><span class="promo-kicker">AKASH WHOLESALE • DAILY DEALS</span><h2>Everything you need.<br><em>Better wholesale value.</em></h2><p>Explore quality everyday essentials at great prices.</p><button type="button" id="premiumShopNow">Shop Now <span>→</span></button></div><div class="promo-art" aria-hidden="true"><div class="promo-orbit"></div><div class="promo-bag">AW</div><span class="promo-spark spark-one">✦</span><span class="promo-spark spark-two">✧</span><small>SMART<br>SHOPPING</small></div></section>
-<div class="featured-intro"><div><span>HANDPICKED FOR YOU</span><h2>Featured Products</h2></div><span class="featured-note">View All</span></div>
+<section id="homePromoHero" class="hero" aria-label="Akash Wholesale featured banner">
+  <div class="hero-copy">
+    <span class="eyebrow">AKASH WHOLESALE • SMART SHOPPING</span>
+    <h2>Everything your store needs, <span>in one place.</span></h2>
+    <p>Explore everyday essentials, compare prices and place your wholesale order with ease.</p>
+    <a class="primary" href="#products" style="display:inline-flex;align-items:center;text-decoration:none;padding:11px 20px;border-radius:10px">Shop Products →</a>
+  </div>
+  <div class="hero-mark" aria-hidden="true">AW</div>
+</section>
+<div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
+
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
 
@@ -1089,15 +995,13 @@ body:has(#homePanel.active)>header{display:none}
 <section id="orderPanel" class="panel tab-screen app-page cart-page"><div class="page-hero cart-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">READY WHEN YOU ARE</span><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><p>Review your items, delivery details and payment before placing the order.</p></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><div class="formgrid" style="margin:12px 0"><input id="couponApplyCode" placeholder="Enter coupon code"><button type="button" class="primary" id="applyCouponBtn">Apply Coupon</button></div><p id="couponApplyStatus" class="muted" role="status"></p><p id="couponDiscountLine" class="muted"></p><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="Razorpay"><span><b>Pay Online with Razorpay</b><small>UPI, debit/credit card and supported payment methods.</small></span></label></div><p class="muted">Online payment opens secure Razorpay Checkout.</p></div></div>
 <p class="muted" id="orderSendHint">Review your order and continue to WhatsApp.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
 
-<div id="androidCartBar" class="android-cart-bar"><span class="android-cart-icon">🛒</span><span id="androidCartItems">0 Items</span><strong id="androidCartTotal">₹0.00</strong><button type="button" id="androidCartCheckout">Checkout →</button></div>
-
 </main>
 
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Categories</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomWishlist"><span class="nav-icon" aria-hidden="true">☆</span><span>Wishlist</span></button>
+  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
+  <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
 
@@ -1177,8 +1081,8 @@ const firebaseConfig = {
     const ids={home:"homePanel",category:"categoryPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel",adminLogin:"loginPanel",admin:"adminPanel"};
     if(!ids[tab])tab="home";
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomOrders","bottomSupport","bottomCategory","bottomWishlist"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomCategory",cart:null,orders:"bottomOrders",profile:"bottomSupport"}[tab];
+    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomCategory"].forEach(id=>$(id).classList.remove("active"));
+    const activeId={home:"bottomHome",category:"bottomCategory",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
@@ -1198,7 +1102,7 @@ const firebaseConfig = {
   ($("bottomHome")||{}).onclick=()=>switchTab("home");
   ($("bottomCategory")||{}).onclick=()=>{switchTab("category");renderCategoryTiles();};
   ($("bottomOrders")||{}).onclick=openOrders;
-  ($("bottomWishlist")||{}).onclick=()=>{openProfile();const list=$("wishlistItems");if(list)list.classList.remove("hidden");};
+  ($("bottomCart")||{}).onclick=openCart;
   ($("bottomSupport")||{}).onclick=openProfile;
   ($("closeProfile")||{}).onclick=()=>switchTab("home");
   ($("profileDetailsToggle")||{}).onclick=()=>{const box=$("profileDetailsContent"),opening=box.classList.contains("hidden");box.classList.toggle("hidden",!opening);$("profileDetailsToggle").setAttribute("aria-expanded",String(opening));if(opening&&currentUser&&!isAdmin)loadAndApplyCustomerProfile(currentUser);};
@@ -1211,7 +1115,7 @@ const firebaseConfig = {
   function renderHomeCategoryChips(){
     const visibleCategories=STORE_CATEGORIES.filter(name=>name!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(name));
     const names=["सभी",...visibleCategories];
-    $("homeCategoryChips").innerHTML=names.map((name,i)=>{const selected=(i===0&&!activeCategoryFilter)||(i>0&&activeCategoryFilter===name);return '<button type="button" data-home-category="'+(i===0?"":safe(name))+'" class="'+(selected?"active":"")+'" aria-pressed="'+(selected?"true":"false")+'" '+(selected?'aria-current="true"':"")+' >'+safe(name)+'</button>';}).join("");
+    $("homeCategoryChips").innerHTML=names.map((name,i)=>'<button type="button" data-home-category="'+(i===0?"":safe(name))+'" class="'+((i===0&&!activeCategoryFilter)||(i>0&&activeCategoryFilter===name)?"active":"")+'">'+safe(name)+'</button>').join("");
     $("homeCategoryChips").querySelectorAll("[data-home-category]").forEach(button=>button.onclick=()=>{
       activeCategoryFilter=button.dataset.homeCategory||"";
       renderHomeCategoryChips();renderProducts();
@@ -1230,8 +1134,7 @@ const firebaseConfig = {
   }
   const deliveryLocationText=$("deliveryLocationText");
   function loadDeliveryLocation(){try{const saved=localStorage.getItem("akashDeliveryLocation");if(saved&&deliveryLocationText)deliveryLocationText.textContent=saved;}catch(e){}}
-  const changeDeliveryLocation=$("changeDeliveryLocation");
-  if(changeDeliveryLocation)changeDeliveryLocation.onclick=()=>{if(!deliveryLocationText)return;const current=deliveryLocationText.textContent==="Select your location"?"":deliveryLocationText.textContent;const value=prompt("Enter your delivery area, city or PIN code:",current);if(value===null)return;const clean=value.trim();if(!clean)return alert("Please enter a delivery location.");deliveryLocationText.textContent=clean;try{localStorage.setItem("akashDeliveryLocation",clean);}catch(e){}};
+  $("changeDeliveryLocation").onclick=()=>{const current=deliveryLocationText.textContent==="Select your location"?"":deliveryLocationText.textContent;const value=prompt("Enter your delivery area, city or PIN code:",current);if(value===null)return;const clean=value.trim();if(!clean)return alert("Please enter a delivery location.");deliveryLocationText.textContent=clean;try{localStorage.setItem("akashDeliveryLocation",clean);}catch(e){}};
   loadDeliveryLocation();
   let wishlistIds=[];let compareIds=[];
   try{wishlistIds=JSON.parse(localStorage.getItem("akashWishlistV1")||"[]");if(!Array.isArray(wishlistIds))wishlistIds=[];}catch(e){wishlistIds=[];}
@@ -1242,10 +1145,10 @@ const firebaseConfig = {
   ($("clearCompare")||{}).onclick=()=>{compareIds=[];renderCompare();};
   function renderProducts(){
     const term=$("topSearch").value.trim().toLowerCase(),cat=activeCategoryFilter,sort=$("productSort")?.value||"name-asc";
-    let shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||[p.name,p.brand,p.category,p.unit,p.subtitle,p.description,p.specifications,...(Array.isArray(p.features)?p.features:[])].some(v=>String(v||"").toLowerCase().includes(term)))&&(!cat||(cat==="अन्य"?(!STORE_CATEGORIES.filter(c=>c!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(c)).includes(p.category||"")):p.category===cat)));
+    let shown=products.filter(p=>visibleIn(p,currentStore)&&(!term||[p.name,p.brand,p.category].some(v=>String(v||"").toLowerCase().includes(term)))&&(!cat||(cat==="अन्य"?(!STORE_CATEGORIES.filter(c=>c!=="अन्य"&&!HIDDEN_CUSTOM_CATEGORIES.has(c)).includes(p.category||"")):p.category===cat)));
     shown=[...shown].sort((a,b)=>{if(sort==="price-asc")return priceFor(a,currentStore)-priceFor(b,currentStore);if(sort==="price-desc")return priceFor(b,currentStore)-priceFor(a,currentStore);if(sort==="stock"){const av=a.stock===null||a.stock===undefined?1:Number(a.stock)>0?2:0,bv=b.stock===null||b.stock===undefined?1:Number(b.stock)>0?2:0;return bv-av;}return String(a.name||"").localeCompare(String(b.name||""));});
     $("catalogCount").textContent=shown.length+" product"+(shown.length===1?"":"s")+" available";
-    $("products").innerHTML=shown.length?shown.map(p=>{const price=priceFor(p,currentStore),mrp=Number(p.mrp??p.originalPrice??0),hasMrp=Number.isFinite(mrp)&&mrp>price,stockKnown=p.stock!==null&&p.stock!==undefined&&p.stock!=="",stock=stockKnown?Number(p.stock):null,out=stockKnown&&stock<=0,stockLabel=out?"Out of stock":stockKnown&&stock<=5?"Only "+stock+" left":stockKnown?"In stock":"Available";return `<article class="card" data-product-open="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details"><div class="card-image-wrap"><img src="${safe(p.image||"https://placehold.co/500x350?text=Product")}" alt="${safe(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/500x350?text=Product'"><button type="button" class="product-fav-btn ${wishlistIds.includes(p.id)?"is-favorite":""}" data-wish="${safe(p.id)}" aria-pressed="${wishlistIds.includes(p.id)?"true":"false"}" aria-label="${wishlistIds.includes(p.id)?"Remove":"Add"} ${safe(p.name)} ${wishlistIds.includes(p.id)?"from":"to"} wishlist">${wishlistIds.includes(p.id)?"♥":"♡"}</button><span class="card-stock ${out?"out":stockKnown&&stock<=5?"low":""}">${stockLabel}</span></div><div class="cardbody"><div class="name">${safe(p.name)}</div><div class="muted card-category">${safe(p.subtitle||([p.category,p.brand].filter(Boolean).join(" · ")||"Other"))}</div><div class="price">₹${money(price)} <span class="muted">/ ${safe(p.unit||"unit")}</span></div>${hasMrp?`<div class="card-saving"><s>₹${money(mrp)}</s><b>Save ₹${money(mrp-price)}</b></div>`:""}<div class="qtyrow product-actions"><button class="primary" data-buy="${safe(p.id)}" ${out?"disabled":""}>Buy Now</button><button class="light" data-add="${safe(p.id)}" ${out?"disabled":""}>Add to Cart</button></div></div></article>`}).join(""):"<p>No products match your search in this store.</p>";
+    $("products").innerHTML=shown.length?shown.map(p=>{const price=priceFor(p,currentStore),mrp=Number(p.mrp??p.originalPrice??0),hasMrp=Number.isFinite(mrp)&&mrp>price,stockKnown=p.stock!==null&&p.stock!==undefined&&p.stock!=="",stock=stockKnown?Number(p.stock):null,out=stockKnown&&stock<=0,stockLabel=out?"Out of stock":stockKnown&&stock<=5?"Only "+stock+" left":stockKnown?"In stock":"Available";return `<article class="card" data-product-open="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details"><div class="card-image-wrap"><img src="${safe(p.image||"https://placehold.co/500x350?text=Product")}" alt="${safe(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/500x350?text=Product'"><span class="card-stock ${out?"out":stockKnown&&stock<=5?"low":""}">${stockLabel}</span></div><div class="cardbody"><div class="muted card-category">${safe(p.category||"Other")}${p.brand?" · "+safe(p.brand):""}</div><div class="name">${safe(p.name)}</div><div class="price">₹${money(price)} <span class="muted">/ ${safe(p.unit||"unit")}</span></div>${hasMrp?`<div class="card-saving"><s>₹${money(mrp)}</s><b>Save ₹${money(mrp-price)}</b></div>`:""}<div class="qtyrow product-actions"><button class="primary" data-buy="${safe(p.id)}" ${out?"disabled":""}>Buy Now</button><button class="light" data-add="${safe(p.id)}" ${out?"disabled":""}>Add to Cart</button></div></div></article>`}).join(""):"<p>No products match your search in this store.</p>";
     document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));document.querySelectorAll("[data-wish]").forEach(b=>b.onclick=()=>toggleWishlist(b.dataset.wish));document.querySelectorAll("[data-compare]").forEach(b=>b.onclick=()=>toggleCompare(b.dataset.compare));document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buyNow(b.dataset.buy));
     ($("products")||{}).onclick=e=>{if(e.target.closest("[data-add],[data-buy],[data-wish],[data-compare]"))return;const card=e.target.closest("[data-product-open]");if(card)openProductDetails(card.dataset.productOpen)};
     $("products").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-product-open]")){e.preventDefault();openProductDetails(e.target.dataset.productOpen)}};
@@ -1283,7 +1186,7 @@ const firebaseConfig = {
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}${Number(p.bulkMinQty)>1&&q>=Number(p.bulkMinQty)?" · Bulk rate applied":""}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);const cartBarItems=$("androidCartItems"),cartBarTotal=$("androidCartTotal"),cartBar=$("androidCartBar");if(cartBarItems)cartBarItems.textContent=entries.reduce((n,[,q])=>n+Number(q||0),0)+" Items";if(cartBarTotal)cartBarTotal.textContent="₹"+money(finalTotal);if(cartBar)cartBar.classList.toggle("hidden",entries.length===0);$("grandTotal").textContent=money(finalTotal);const upiAmount=$("upiPayAmount");if(upiAmount)upiAmount.textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);const floatingCartCount=$("floatingCartCount");if(floatingCartCount)floatingCartCount.textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
+    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);const upiAmount=$("upiPayAmount");if(upiAmount)upiAmount.textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
@@ -1472,231 +1375,12 @@ const firebaseConfig = {
       th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
       th{background:#eef4fa}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}
       @media print{body{padding:0}}
-     
-/* Android XML-inspired premium storefront home */
-body{background:#09080e!important;color:#fff!important}
-header{background:rgba(9,8,14,.94)!important;border-bottom:1px solid #242033!important;backdrop-filter:blur(18px)}
-header h1{color:#fff!important}
-header .tag{color:#9a96a8!important}
-#homePanel{background:#09080e;color:#fff;padding:18px 16px 145px}
-.discover-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px}
-.discover-heading span,.featured-intro>div>span{font-size:10px;letter-spacing:2px;font-weight:800;color:#9a96a8}
-.discover-heading h2{font-size:24px;line-height:1.2;margin:4px 0 0;color:#fff}
-.discover-actions{display:flex;gap:8px}
-.discover-actions button{width:38px;height:38px;border:1px solid #302b40;border-radius:50%;background:#171520;color:#fff;font-size:17px}
-#homePanel .delivery-location{background:#15131e;border:1px solid #292537;border-radius:14px;padding:11px 13px;margin-bottom:14px}
-#homePanel .top-search{display:flex;gap:9px;align-items:center;background:transparent;margin:0 0 12px}
-#homePanel .top-search input{min-width:0;background:#171520!important;border:1px solid #302b40!important;border-radius:13px!important;color:#fff!important;height:48px}
-#homePanel .top-search button:not(.voice-search){background:#6755df;border-radius:12px;padding:0 15px}
-#homePanel .voice-search{background:#171520;border:1px solid #302b40;border-radius:12px}
-#homePanel .home-category-strip{background:transparent;border:0;padding:6px 0 4px}
-#homePanel .home-category-heading{color:#fff;font-weight:750}
-#homePanel .home-category-chips{display:flex;overflow-x:auto;gap:9px;padding:10px 0;scrollbar-width:none}
-#homePanel .home-category-chips button{white-space:nowrap;background:#171520;border:1px solid #302b40;color:#d8d3e4;border-radius:999px;padding:9px 16px}
-.premium-promo{position:relative;overflow:hidden;display:flex;min-height:174px;margin:12px 0 22px;padding:19px;border-radius:22px;background:linear-gradient(115deg,#272052 0%,#4031a0 52%,#1776b8 100%);border:1px solid rgba(171,157,255,.28);box-shadow:0 16px 34px rgba(38,28,100,.24)}
-.promo-copy{position:relative;z-index:2;width:67%}
-.promo-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#d2ccff}
-.promo-copy h2{font-size:20px;line-height:1.2;margin:9px 0 6px;color:#fff}
-.promo-copy h2 em{font-style:normal;color:#b9e6ff}
-.promo-copy p{font-size:11px;line-height:1.5;color:#e0ddf4;margin:0;max-width:230px}
-#premiumShopNow{margin-top:12px;background:#fff;color:#29205d;border:0;border-radius:10px;padding:9px 14px;font-size:11px;font-weight:800}
-#premiumShopNow span{margin-left:7px}
-.promo-art{position:absolute;right:0;top:0;width:42%;height:100%;display:flex;align-items:center;justify-content:center}
-.promo-orbit{position:absolute;width:145px;height:145px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09)}
-.promo-bag{position:relative;display:grid;place-items:center;width:88px;height:92px;border-radius:18px 18px 25px 25px;background:linear-gradient(145deg,#fff,#d8d6ff);color:#5545ba;font-size:23px;font-weight:950;box-shadow:0 14px 25px #17104a66;transform:rotate(8deg)}
-.promo-bag:before{content:"";position:absolute;top:-13px;width:34px;height:22px;border:5px solid #e6e2ff;border-bottom:0;border-radius:18px 18px 0 0}
-.promo-art small{position:absolute;right:12px;bottom:14px;color:#d9d5ff;font-size:8px;letter-spacing:1px;font-weight:800}
-.promo-spark{position:absolute;color:#fff;font-size:22px}.spark-one{top:23px;right:30px}.spark-two{bottom:35px;left:8px}
-.featured-intro{display:flex;align-items:end;justify-content:space-between;margin:4px 0 13px}
-.featured-intro h2{font-size:18px;margin:4px 0 0;color:#fff}
-.featured-note{font-size:10px;color:#8f899f}
-#homePanel .store-switch{margin:10px 0 16px;background:#171520;border:1px solid #2c2739;border-radius:12px;padding:4px}
-#homePanel .store-switch button{border-radius:9px}
-#homePanel .catalog-heading{margin:18px 0 12px}
-#homePanel .catalog-heading h2{color:#fff}
-#homePanel .catalog-heading .muted{color:#9a96a8}
-#homePanel #products{display:flex;overflow-x:auto;gap:13px;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-#homePanel #products>.product-card,#homePanel #products>.product{flex:0 0 min(68vw,230px);max-width:230px;scroll-snap-align:start;background:#171520;border:1px solid #302b40;border-radius:17px;color:#fff}
-#homePanel .panel{background:#171520;border-color:#302b40;color:#fff}
-#homePanel .sort-control{color:#aaa4b8}
-@media(min-width:700px){#homePanel{max-width:1180px;margin:auto;padding-left:28px;padding-right:28px}.premium-promo{min-height:210px}.promo-copy h2{font-size:28px}.promo-art{width:38%}}
-@media(max-width:420px){.discover-heading h2{font-size:22px}.premium-promo{min-height:165px;padding:16px}.promo-copy{width:70%}.promo-copy h2{font-size:18px}.promo-art{width:38%}.promo-bag{width:70px;height:78px}}
-
-
-/* Android bg_card_dark drawable: #171620 / #2A2738 / 16dp */
-#homePanel .top-search input,
-#homePanel .top-search button:not(.voice-search),
-#homePanel .top-search .voice-search,
-#homePanel .home-category-chips button,
-#homePanel #products>.product-card,
-#homePanel #products>.product,
-#homePanel .panel,
-#homePanel .sort-control select,
-#homePanel .store-switch{
-  background-color:#171620!important;
-  border:1px solid #2A2738!important;
-  border-radius:16px!important;
-}
-#homePanel .delivery-location{background:#171620!important;border:1px solid #2A2738!important;border-radius:16px!important}
-#homePanel .top-search input{border-radius:16px!important}
-#homePanel .top-search button:not(.voice-search){background:linear-gradient(135deg,#6250dc,#267fd0)!important;border:0!important;border-radius:13px!important}
-#homePanel #products>.product-card,#homePanel #products>.product{overflow:hidden}
-
-
-/* Android oval drawable: circular shortcut/action buttons */
-.discover-actions button{
-  width:44px!important;
-  height:44px!important;
-  min-width:44px!important;
-  padding:0!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  background:#181722!important;
-  border:1px solid #2B283A!important;
-  border-radius:50%!important;
-  color:#fff!important;
-  box-shadow:none!important;
-}
-
-
-/* Android blue-to-purple gradient drawable */
-.discover-heading .discover-actions button,
-#homePanel .primary-button,
-#homePanel .shop-now,
-#homePanel .promo-banner button,
-#homePanel .featured-action{
-  background:linear-gradient(90deg,#3A6BFF 0%,#9B4DFF 100%)!important;
-  border:0!important;
-  border-radius:20px!important;
-  color:#fff!important;
-}
-
-
-/* Secondary dark surface drawable: #16151F with subtle outline */
-#homePanel #products>.product-card,
-#homePanel #products>.product,
-#homePanel .panel,
-#homePanel .category-tile,
-#homePanel .delivery-location{
-  background:#16151F!important;
-  border:1px solid #282636!important;
-  border-radius:20px!important;
-}
-
-
-/* Premium purple promotional banner drawable */
-#homePanel .premium-promo{
-  background:linear-gradient(90deg,#12121D 0%,#1E1832 52%,#2D153B 100%)!important;
-  border:1px solid #342B4F!important;
-  border-radius:20px!important;
-  overflow:hidden;
-}
-
-
-/* Android drawable: elevated dark surface */
-.aw-elevated-surface{background:#1B1926!important;border:1px solid #312E42!important;border-radius:24px!important;color:#f4f1ff;box-shadow:0 10px 28px #0005}
-.home-featured,.home-promo,.floating-cart-summary,.cart-summary,.checkout-summary{border-radius:24px!important}
-
-/* Android drawable: secondary dark surface */
-.tools,.detail-section,.profile-group{background:#13121B!important;border:1px solid #272536!important;border-radius:24px!important}
-
-/* Android selector: checked and default states */
-.aw-state-color{color:#9B96AC}
-.aw-state-color[aria-checked="true"],.aw-state-color[aria-selected="true"],.aw-state-color.active,.aw-state-color.selected,.aw-state-color:checked{color:#8C6BFF}
-.mobile-bottom-nav button.active,.bottom-nav button.active,.category-chip.active,.category-chip[aria-pressed="true"]{color:#8C6BFF!important}
-
-/* Bottom navigation follows the supplied five-item Android menu */
-.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mobile-bottom-nav #bottomWishlist{color:#8C6BFF}
-.mobile-bottom-nav #bottomWishlist.active{background:#241d38;color:#8C6BFF;border-color:#59427f}
-
-/* Android tvCategory: unselected category chip */
-#homePanel .home-category-chips button{height:36px;min-height:36px;margin-right:8px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;background:#1B1926;border:1px solid #312E42;border-radius:18px;color:#D8D4E6;font-size:13px;font-weight:700;line-height:1;box-sizing:border-box}
-#homePanel .home-category-chips button.active{background:#2F6BFF!important;border-color:#2F6BFF!important;color:#fff!important}
-
-/* Android horizontal product-card visual language */
-#products .card{border:1px solid #2A2738!important;border-radius:16px!important;background:#171620!important;padding:12px;min-width:0;overflow:hidden;box-shadow:0 7px 22px #0005}
-#products .card-image-wrap{height:128px;min-height:128px;position:relative;background:transparent!important;border-radius:10px;overflow:hidden}
-#products .card-image-wrap>img{width:100%;height:100%;object-fit:contain;padding:0;background:transparent!important}
-#products .product-fav-btn{position:absolute;right:7px;top:7px;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;background:#181722;border:1px solid #2B283A;color:#E6E2F5;font-size:19px;line-height:1}
-#products .cardbody{padding:10px 0 0}
-#products .card .name{color:#fff;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0;margin:0}
-#products .card-category{color:#918CA3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-#products .card .price{color:#fff;font-size:15px;font-weight:700;margin:12px 0 8px}
-#products .card .product-actions{margin-top:8px;gap:6px}
-#products .card .product-actions button{min-height:32px;padding:7px 9px;font-size:12px;border-radius:10px}
-@media(max-width:650px){#products.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#products .card{padding:10px}}
-
-/* Android ProductAdapter favorite state */
-#products .product-fav-btn{color:#E6E2F5;cursor:pointer}
-#products .product-fav-btn.is-favorite{color:#FF5C8A!important}
-#products .product-fav-btn:active{transform:scale(.92)}
-
-/* Akash Wholesale: Android drawable-inspired premium theme */
-:root{
-  --navy:#13121B;--green:#2F6BFF;--ink:#F4F1FF;--muted:#9B96AC;
-  --line:#282636;--bg:#0D0C14;--accent:#8C6BFF;
-}
-body{background:#0D0C14;color:#F4F1FF}
-header{background:#13121B;border-bottom:1px solid #282636}
-.top-search,.tools,.card,.panel{
-  background:#16151F;border:1px solid #282636;border-radius:20px;
-  color:#F4F1FF;box-shadow:0 8px 24px #0006
-}
-.card{overflow:hidden}
-.card:hover{border-color:#514276;box-shadow:0 12px 30px #0009}
-.card img{background:#1B1926}
-.hero{
-  background:linear-gradient(90deg,#12121D 0%,#1E1832 52%,#2D153B 100%);
-  border:1px solid #342B4F;border-radius:20px
-}
-.primary,.top-search button,.checkout-nav #checkoutNext,
-.product-detail-actions button:first-child,.qtyrow button:first-child{
-  background:linear-gradient(90deg,#3A6BFF 0%,#9B4DFF 100%);
-  color:#fff;border:0;border-radius:20px
-}
-.light,.admin-link,.store-btn,.admin-tab,.address-choice button{
-  background:#1B1926;color:#EAE5FF;border:1px solid #312E42
-}
-.store-btn.active,.admin-tab.active{
-  background:#2F6BFF;color:#fff;border-color:#2F6BFF
-}
-input,select,textarea{
-  background:#13121B;color:#F4F1FF;border:1px solid #282636;border-radius:14px
-}
-input:focus,select:focus,textarea:focus{outline:2px solid #8C6BFF;border-color:#8C6BFF}
-.price,.total,.stat-card strong{color:#8C6BFF}
-.mobile-bottom-nav{
-  background:#13121B;border-top:1px solid #282636;
-  box-shadow:0 -8px 24px #0009
-}
-.mobile-bottom-nav button{color:#9B96AC}
-.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{
-  background:#241B3A;color:#8C6BFF;border:1px solid #4B3974;outline:none
-}
-.home-category-chips button.active{background:#2F6BFF!important;border-color:#2F6BFF!important;color:#fff!important}
-.category-tile,.profile-group,.stat-card,.order-detail-card{
-  background:#16151F;border:1px solid #282636;border-radius:20px
-}
-.order-detail-panel,.product-detail-box{background:#13121B;border-color:#342B4F}
-button{border-radius:18px}
-
-</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
+    </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
       <p><b>Store:</b> ${safe(o.store||"—")} &nbsp; <b>Payment:</b> ${safe(o.paymentMethod||"—")}</p>
       <table><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>${rows}</table>
-      <p class="total">Grand Total: ₹${money(o.total)}</p><p>Thank you for shopping with Akash Wholesale.</p>
-<script id="android-home-reference-actions">
-document.addEventListener("DOMContentLoaded",function(){
- const filter=document.getElementById("homeFilterButton");
- if(filter)filter.addEventListener("click",function(){const sort=document.getElementById("productSort");if(sort){sort.scrollIntoView({behavior:"smooth",block:"center"});sort.focus();}});
- const checkout=document.getElementById("androidCartCheckout");
- if(checkout)checkout.addEventListener("click",function(){const shortcut=document.getElementById("homeCartShortcut");if(shortcut)shortcut.click();else{const panel=document.getElementById("orderPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});}});
-});
-</script>
-</body></html>`);
+      <p class="total">Grand Total: ₹${money(o.total)}</p><p>Thank you for shopping with Akash Wholesale.</p></body></html>`);
     w.document.close();w.focus();w.print();
   }
   function renderOrderDetails(orderId){
@@ -2037,11 +1721,6 @@ if (installButton) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error)));
 }
-</script>
-<script>document.getElementById("premiumShopNow")?.addEventListener("click",()=>{document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});document.getElementById("topSearch")?.focus({preventScroll:true});});
-document.getElementById("homeWishlistShortcut")?.addEventListener("click",()=>{if(typeof openProfile==="function")openProfile();document.getElementById("wishlistItems")?.classList.remove("hidden");});
-document.getElementById("homeProfileShortcut")?.addEventListener("click",()=>{if(typeof openProfile==="function")openProfile();});
-document.getElementById("homeCartShortcut")?.addEventListener("click",()=>{if(typeof openCart==="function")openCart();});
 </script>
 </body>
 </html>
