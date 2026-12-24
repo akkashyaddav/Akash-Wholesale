@@ -1,18 +1,32 @@
 {
+  "id": "/Akash-Wholesale/",
   "name": "Akash Wholesale",
   "short_name": "Akash",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Akash-Wholesale/",
+  "scope": "/Akash-Wholesale/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#05070b",
-  "theme_color": "#05070b",
+  "theme_color": "#6d16ff",
   "description": "Akash Wholesale mobile app",
+  "categories": ["shopping", "business"],
   "icons": [
     {
-      "src": "./icons/icon.svg",
+      "src": "/Akash-Wholesale/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/Akash-Wholesale/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Akash-Wholesale/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
