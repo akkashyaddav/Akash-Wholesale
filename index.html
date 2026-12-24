@@ -1025,6 +1025,48 @@ button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{
 hr,.divider{border-color:#30223f!important}
 </style>
 
+
+<style id="akash-homepage-blue-to-purple">
+/* Homepage: replace every blue accent/surface with purple while retaining black base */
+:root{--navy:#10091b!important;--green:#8b5cf6!important;--accent:#8b5cf6!important;--accent-2:#a78bfa!important}
+body{background:#050408!important;color:#f5f1ff!important}
+header{background:linear-gradient(110deg,#050408,#180d27)!important;border-bottom:1px solid #493064!important}
+.top-search,.top-search input{background:#100b19!important;color:#fff!important;border-color:#6945a0!important}
+.top-search .search-icon{color:#c4a7ff!important}
+.top-search button,.primary{background:linear-gradient(135deg,#8b5cf6,#5b21b6)!important;color:#fff!important;border-color:#a78bfa!important}
+.delivery-location{background:#100b19!important;border-color:#6945a0!important;color:#f3eaff!important}
+.delivery-copy small,.location-change{color:#c4a7ff!important}
+.location-change{background:#241238!important;border-color:#8055b5!important}
+.hero{background:linear-gradient(115deg,#08050e 0%,#1b1030 58%,#4c1d95 100%)!important;border-color:#7545b5!important}
+.hero .eyebrow,.hero h2 span,.hero-mark{color:#d8c5ff!important}
+.hero-mark{border-color:#a78bfa80!important;background:#8b5cf622!important}
+.hero p{color:#e4d8f5!important}
+.store-switch .store-btn{background:#100b19!important;color:#e8def8!important;border-color:#493366!important}
+.store-switch .store-btn.active{background:#6d28d9!important;color:#fff!important;border-color:#a78bfa!important}
+.home-category-strip{background:#09060f!important;border-color:#493064!important}
+.home-category-heading{color:#f5f1ff!important}
+.home-category-heading span{color:#c4a7ff!important}
+.home-category-chips button{background:#150d21!important;color:#e6d9f8!important;border-color:#493366!important}
+.home-category-chips button.active{background:#7c3aed!important;color:#fff!important;border-color:#a78bfa!important}
+.sectiontitle,.sectiontitle h2,.name{color:#f5f1ff!important}
+.eyebrow,.eyebrow.dark{color:#c4a7ff!important}
+.tools,.card,.panel{background:#0d0915!important;color:#f5f1ff!important;border-color:#38264e!important}
+.card:hover{border-color:#a78bfa!important;box-shadow:0 12px 28px #000b!important}
+.card img{background:#171020!important}
+.price,.total{color:#c4a7ff!important}
+.qtyrow button,.feature-actions button{background:#211333!important;color:#eee6ff!important;border-color:#6945a0!important}
+.qtyrow button.primary,.feature-actions button.primary{background:#7c3aed!important;color:#fff!important}
+.category-tile{background:#100b19!important;color:#f3eaff!important;border-color:#493366!important}
+.category-tile:active,.category-tile:hover{background:#241238!important;border-color:#a78bfa!important}
+.mobile-bottom-nav{background:#08050d!important;border-color:#493064!important}
+.mobile-bottom-nav button{background:transparent!important;color:#b9a9cc!important}
+.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#241238!important;color:#d8c5ff!important;outline-color:#a78bfa!important}
+.mobile-bottom-nav .nav-cart{color:#c4a7ff!important}
+footer{background:#08050d!important;color:#c8bad9!important;border-top:1px solid #493064!important}
+input:focus,select:focus,textarea:focus{outline-color:#a78bfa!important;border-color:#a78bfa!important}
+a{color:#c4a7ff!important}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Discover</h1><div class="tag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
