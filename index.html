@@ -1497,6 +1497,11 @@ header .tag{color:#9a96a8!important}
 
 /* Android drawable: secondary dark surface */
 .tools,.detail-section,.profile-group{background:#13121B!important;border:1px solid #272536!important;border-radius:24px!important}
+
+/* Android selector: checked and default states */
+.aw-state-color{color:#9B96AC}
+.aw-state-color[aria-checked="true"],.aw-state-color[aria-selected="true"],.aw-state-color.active,.aw-state-color.selected,.aw-state-color:checked{color:#8C6BFF}
+.mobile-bottom-nav button.active,.bottom-nav button.active,.category-chip.active,.category-chip[aria-pressed="true"]{color:#8C6BFF!important}
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
