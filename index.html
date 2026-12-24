@@ -1453,7 +1453,7 @@ const firebaseConfig = {
     };
     const saveOrder=async(extra={})=>{
       const saved=await addDoc(collection(db,"orders"),{...orderData,...extra});
-      const msg="*New "+(currentStore==="wholesale"?"Wholesale":"Retail")+" Order*\nName: "+name+"\nBusiness: "+(shop||"Not provided")+"\nMobile: "+phone+"\nAddress: "+delivery.address+"+"\n\n"+lines.join("\n")+"\n\n*Order Total: ₹"+money(total)+"*\n*Payment Type: "+(chosenPayment==="COD"?"CASH ON DELIVERY":"RAZORPAY ONLINE")+"*\n"+(chosenPayment==="COD"?"Payment has NOT been received yet. Collect cash from the customer at delivery.":"Razorpay payment verified successfully.")+"\nNotes: "+$("buyerNote").value.trim()+"\nOrder ID: "+saved.id;
+      const msg="*New "+(currentStore==="wholesale"?"Wholesale":"Retail")+" Order*\nName: "+name+"\nBusiness: "+(shop||"Not provided")+"\nMobile: "+phone+"\nAddress: "+delivery.address+"\n\n"+lines.join("\n")+"\n\n*Order Total: ₹"+money(total)+"*\n*Payment Type: "+(chosenPayment==="COD"?"CASH ON DELIVERY":"RAZORPAY ONLINE")+"*\n"+(chosenPayment==="COD"?"Payment has NOT been received yet. Collect cash from the customer at delivery.":"Razorpay payment verified successfully.")+"\nNotes: "+$("buyerNote").value.trim()+"\nOrder ID: "+saved.id;
       if(appliedCoupon){try{await updateDoc(doc(db,"coupons",appliedCoupon.id),{usedCount:increment(1)});}catch(e){console.warn("Coupon usage counter could not be updated",e);}}
       appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";
       Object.keys(cart).forEach(id=>delete cart[id]);renderCart();
