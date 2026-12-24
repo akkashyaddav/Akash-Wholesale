@@ -1851,6 +1851,81 @@ button:focus-visible,a:focus-visible{outline-color:#a78bfa}
  .mobile-bottom-nav{gap:2px;padding-left:5px!important;padding-right:5px!important}
  .mobile-bottom-nav button{font-size:10px!important;min-height:58px!important}
 }
+
+/* Final Ancivo bottom bar polish: clean, borderless, premium */
+.mobile-bottom-nav{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+  background:rgba(10,7,18,.96)!important;
+  border:0!important;border-top:0!important;
+  box-shadow:0 -10px 30px rgba(0,0,0,.38)!important;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.mobile-bottom-nav>button{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;max-width:none!important;
+  min-height:58px!important;gap:5px!important;padding:5px 1px!important;
+  border:0!important;outline:0!important;border-radius:13px!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#a99bbd!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:.2px!important;transform:none!important
+}
+.mobile-bottom-nav>button::before{content:none!important;display:none!important}
+.mobile-bottom-nav>button .nav-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:30px!important;height:29px!important;color:inherit!important;
+  filter:none!important
+}
+.mobile-bottom-nav>button .nav-icon svg{
+  width:26px!important;height:26px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.85!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important
+}
+.mobile-bottom-nav>button>span:last-child{
+  font-size:10px!important;line-height:1.15!important;color:inherit!important
+}
+.mobile-bottom-nav>button.active{
+  border:0!important;outline:0!important;border-radius:13px!important;
+  background:transparent!important;color:#f2eaff!important;
+  box-shadow:none!important
+}
+.mobile-bottom-nav>button.active::after{
+  content:"";position:absolute;bottom:1px;left:calc(50% - 11px);
+  width:22px;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,#a78bfa,#7c3aed);
+  box-shadow:0 0 10px rgba(167,139,250,.65)
+}
+.mobile-bottom-nav>button.active .nav-icon{
+  color:#d9c2ff!important;filter:drop-shadow(0 0 7px rgba(167,139,250,.42))!important
+}
+.mobile-bottom-nav #bottomScan{
+  gap:4px!important;color:#bda9e6!important
+}
+.mobile-bottom-nav #bottomScan .upi-wordmark{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;height:29px!important;padding:0 8px!important;
+  border:0!important;border-radius:8px!important;
+  background:linear-gradient(120deg,rgba(167,139,250,.18),rgba(124,58,237,.10))!important;
+  color:#e6d9ff!important;font-size:21px!important;font-weight:950!important;
+  font-family:Arial,sans-serif!important;letter-spacing:-1.1px!important;
+  line-height:1!important;text-shadow:0 0 12px rgba(167,139,250,.25)!important;
+  box-shadow:none!important
+}
+.mobile-bottom-nav #bottomScan.active .upi-wordmark{
+  color:#fff!important;background:linear-gradient(120deg,rgba(167,139,250,.28),rgba(124,58,237,.18))!important
+}
+.mobile-bottom-nav #bottomJobs .nav-icon svg{width:27px!important;height:27px!important}
+.mobile-bottom-nav .profile-nav-icon svg{width:27px!important;height:27px!important}
+.mobile-bottom-nav #floatingCartCount{background:#8b5cf6!important;color:#fff!important}
+.mobile-bottom-nav>button:active{transform:scale(.96)!important}
+@media(max-width:380px){
+  .mobile-bottom-nav{gap:0!important;padding-left:4px!important;padding-right:4px!important}
+  .mobile-bottom-nav>button{min-height:56px!important;font-size:9px!important}
+  .mobile-bottom-nav>button>span:last-child{font-size:9px!important}
+  .mobile-bottom-nav #bottomScan .upi-wordmark{font-size:19px!important}
+}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
