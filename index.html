@@ -859,6 +859,15 @@ body{padding-bottom:155px}
 @media(min-width:700px){#products.grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}.home-floating-cart{bottom:82px}}
 @media(max-width:420px){.top-search .sort-control select{max-width:65px;font-size:10px}.hero-mark{display:none}.hero-copy{max-width:100%}.home-floating-cart{left:8px;right:8px;gap:7px}.home-floating-cart button{padding:9px}.card img{height:115px}}
 
+
+/* Horizontal featured-product rail like the supplied Android screen */
+#products.grid{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:12px;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+#products.grid::-webkit-scrollbar{display:none}
+#products.grid>.card{flex:0 0 174px;min-width:0;scroll-snap-align:start}
+.top-search .sort-control select{appearance:none;background:#282238 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8c7ff' stroke-width='2'%3E%3Cpath d='M4 7h16M7 12h10m-7 5h4'/%3E%3C/svg%3E") no-repeat center;background-size:17px;color:transparent;width:39px;height:39px;padding:0;border-radius:10px;border:1px solid #483b5d}
+.top-search .sort-control select option{color:#fff;background:#211a31}
+@media(min-width:700px){#products.grid>.card{flex-basis:205px}}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
@@ -1075,7 +1084,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 
 </main>
 
-<div id="homeFloatingCart" class="home-floating-cart" role="button" tabindex="0" aria-label="Open cart"><div class="floating-cart-icon">🛒</div><div class="floating-cart-copy"><strong><span id="homeCartItems">0</span> Items</strong><small>View your cart</small></div><div class="floating-cart-total">₹<span id="homeCartTotal">0.00</span></div><button type="button" id="homeCartCheckout">Checkout</button></div>\n<nav class="mobile-bottom-nav" aria-label="Main navigation">
+<div id="homeFloatingCart" class="home-floating-cart" role="button" tabindex="0" aria-label="Open cart"><div class="floating-cart-icon">🛒</div><div class="floating-cart-copy"><strong><span id="homeCartItems">0</span> Items</strong><small>View your cart</small></div><div class="floating-cart-total">₹<span id="homeCartTotal">0.00</span></div><button type="button" id="homeCartCheckout">Checkout</button></div>
+<nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
   <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
