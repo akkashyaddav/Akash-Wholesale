@@ -1315,7 +1315,7 @@ const firebaseConfig = {
     if(!ids[tab])tab="home";
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
     ["bottomHome","bottomOrders","bottomSupport","bottomScan"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomScan",scan:"bottomScan",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];
+    const activeId={home:"bottomHome",category:"bottomScan",scan:"bottomScan",orders:"bottomOrders",profile:"bottomSupport"}[tab];
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
