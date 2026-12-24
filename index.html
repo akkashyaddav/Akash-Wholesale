@@ -991,6 +991,12 @@ body:has(#homePanel.active)>header{display:none}
 #homePanel .sort-control{font-size:11px}
 @media(max-width:650px){#homePanel{padding:18px 16px 145px}#homePanel .premium-promo{min-height:148px}#homePanel #products>.card{flex-basis:174px;max-width:174px}}
 </style>
+
+<style id="android-floating-cart-style">
+.android-cart-bar{position:fixed;left:12px;right:12px;bottom:76px;z-index:49;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #493a72;border-radius:15px;background:rgba(27,24,42,.97);box-shadow:0 8px 26px #0009;color:#d4d0e2;backdrop-filter:blur(16px)}
+.android-cart-icon{font-size:20px}.android-cart-bar>span:nth-child(2){font-size:12px;white-space:nowrap}.android-cart-bar strong{flex:1;text-align:center;color:#fff;font-size:15px}.android-cart-bar button{background:linear-gradient(100deg,#3a6bff,#9b4dff);color:#fff;padding:9px 13px;font-size:12px;white-space:nowrap}
+@media(min-width:651px){.android-cart-bar{max-width:876px;left:50%;right:auto;width:calc(100% - 32px);transform:translateX(-50%);bottom:84px}}
+</style>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
@@ -1082,6 +1088,8 @@ body:has(#homePanel.active)>header{display:none}
 <section id="myOrdersPanel" class="panel tab-screen app-page orders-page"><div class="page-hero orders-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">YOUR PURCHASES</span><h2>My Orders</h2><p>अपने ऑर्डर और डिलीवरी की प्रगति यहाँ देखें।</p></div><div class="sectiontitle"><h2>Order History</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
 <section id="orderPanel" class="panel tab-screen app-page cart-page"><div class="page-hero cart-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">READY WHEN YOU ARE</span><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><p>Review your items, delivery details and payment before placing the order.</p></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><div class="formgrid" style="margin:12px 0"><input id="couponApplyCode" placeholder="Enter coupon code"><button type="button" class="primary" id="applyCouponBtn">Apply Coupon</button></div><p id="couponApplyStatus" class="muted" role="status"></p><p id="couponDiscountLine" class="muted"></p><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="Razorpay"><span><b>Pay Online with Razorpay</b><small>UPI, debit/credit card and supported payment methods.</small></span></label></div><p class="muted">Online payment opens secure Razorpay Checkout.</p></div></div>
 <p class="muted" id="orderSendHint">Review your order and continue to WhatsApp.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
+
+<div id="androidCartBar" class="android-cart-bar"><span class="android-cart-icon">🛒</span><span id="androidCartItems">0 Items</span><strong id="androidCartTotal">₹0.00</strong><button type="button" id="androidCartCheckout">Checkout →</button></div>
 
 </main>
 
@@ -1274,7 +1282,7 @@ const firebaseConfig = {
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}${Number(p.bulkMinQty)>1&&q>=Number(p.bulkMinQty)?" · Bulk rate applied":""}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);const upiAmount=$("upiPayAmount");if(upiAmount)upiAmount.textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
+    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);const cartBarItems=$("androidCartItems"),cartBarTotal=$("androidCartTotal"),cartBar=$("androidCartBar");if(cartBarItems)cartBarItems.textContent=entries.reduce((n,[,q])=>n+Number(q||0),0)+" Items";if(cartBarTotal)cartBarTotal.textContent="₹"+money(finalTotal);if(cartBar)cartBar.classList.toggle("hidden",entries.length===0);$("grandTotal").textContent=money(finalTotal);const upiAmount=$("upiPayAmount");if(upiAmount)upiAmount.textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
@@ -1628,7 +1636,16 @@ header .tag{color:#9a96a8!important}
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
       <p><b>Store:</b> ${safe(o.store||"—")} &nbsp; <b>Payment:</b> ${safe(o.paymentMethod||"—")}</p>
       <table><tr><th>#</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>${rows}</table>
-      <p class="total">Grand Total: ₹${money(o.total)}</p><p>Thank you for shopping with Akash Wholesale.</p></body></html>`);
+      <p class="total">Grand Total: ₹${money(o.total)}</p><p>Thank you for shopping with Akash Wholesale.</p>
+<script id="android-home-reference-actions">
+document.addEventListener("DOMContentLoaded",function(){
+ const filter=document.getElementById("homeFilterButton");
+ if(filter)filter.addEventListener("click",function(){const sort=document.getElementById("productSort");if(sort){sort.scrollIntoView({behavior:"smooth",block:"center"});sort.focus();}});
+ const checkout=document.getElementById("androidCartCheckout");
+ if(checkout)checkout.addEventListener("click",function(){const shortcut=document.getElementById("homeCartShortcut");if(shortcut)shortcut.click();else{const panel=document.getElementById("orderPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});}});
+});
+</script>
+</body></html>`);
     w.document.close();w.focus();w.print();
   }
   function renderOrderDetails(orderId){
