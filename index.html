@@ -1067,6 +1067,62 @@ input:focus,select:focus,textarea:focus{outline-color:#a78bfa!important;border-c
 a{color:#c4a7ff!important}
 </style>
 
+
+<style id="akash-home-blue-details-final">
+/* Exact homepage blue remnants: search, microphone, focus glow and product-card edges */
+#homePanel .top-search,
+#homePanel .top-search:focus-within{
+ border-color:#7044a5!important;
+ box-shadow:0 0 0 1px #6d28d933,0 10px 26px #0007!important;
+}
+#homePanel .top-search .search-icon{
+ background:#28143d!important;color:#d8c5ff!important;
+ border:1px solid #7044a5!important;
+}
+#homePanel .top-search button:not(.voice-search){
+ background:linear-gradient(135deg,#8b5cf6,#5b21b6)!important;
+ border:1px solid #a78bfa!important;
+ box-shadow:0 5px 14px #7c3aed30!important;color:#fff!important;
+}
+#homePanel .top-search .voice-search,
+#homePanel .top-search .voice-search:not(.listening){
+ background:#241238!important;border:1px solid #8055b5!important;
+ color:#d8c5ff!important;box-shadow:0 3px 12px #0005!important;
+}
+#homePanel .top-search .voice-search svg,
+#homePanel .top-search .voice-search svg *{
+ stroke:#d8c5ff!important;fill:none;
+}
+#homePanel .top-search .voice-search.listening{
+ background:#7c3aed!important;border-color:#c4a7ff!important;
+ color:#fff!important;box-shadow:0 0 0 4px #8b5cf644,0 0 18px #8b5cf655!important;
+}
+#homePanel .voice-search-status{color:#c4a7ff!important}
+#homePanel #products .card{
+ border:1px solid #563775!important;
+ background:linear-gradient(155deg,#170f22 0%,#0b0812 78%)!important;
+ box-shadow:0 8px 23px #0006!important;
+}
+#homePanel #products .card:hover,
+#homePanel #products .card:active{
+ border-color:#a78bfa!important;
+ box-shadow:0 12px 28px #8b5cf622,0 8px 23px #0007!important;
+}
+#homePanel #products .card-image-wrap{
+ background:radial-gradient(ellipse at center,#2a1740 0%,#100a18 72%)!important;
+ border-color:#563775!important;
+}
+#homePanel #products .card:focus-visible{outline:2px solid #a78bfa!important}
+#homePanel #products .card-stock{border-color:#8055b5!important;background:#241238!important;color:#e0ceff!important}
+#homePanel #products .card-category{color:#c4a7ff!important}
+#homePanel #products .price{color:#d2b8ff!important}
+#homePanel #products .qtyrow button,
+#homePanel #products .feature-actions button{border-color:#8055b5!important}
+#homePanel #products .qtyrow button.primary,
+#homePanel #products .feature-actions button.primary{background:#7c3aed!important;color:#fff!important}
+#homePanel button:focus-visible,#homePanel a:focus-visible{outline-color:#c4a7ff!important}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Discover</h1><div class="tag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
