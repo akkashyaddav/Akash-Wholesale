@@ -783,6 +783,28 @@ body.auth-required{overflow:hidden}body.auth-required .mobile-bottom-nav{display
 @media(max-width:520px){.auth-gate{padding:12px}.auth-gate-card{padding:23px 16px;border-radius:23px}.auth-benefits{gap:6px;margin:15px 0 17px}.auth-benefits span{padding:7px 8px;font-size:9px}.auth-gate-card #customerAuthPanel{padding:15px}.auth-gate-card #customerAuthPanel input{min-height:47px}}
 @media(prefers-reduced-motion:reduce){.auth-gate-card *{transition:none!important}}
 
+
+/* Premium app storefront home refresh */
+header{background:linear-gradient(110deg,#080b14 0%,#111a2d 65%,#1b1740 100%);border-bottom:1px solid #293754;padding:13px 16px}
+.head h1{font-size:21px;font-weight:850;letter-spacing:-.65px}.tag{color:#9eb4d4;font-size:11px}
+.header-actions{display:flex;align-items:center;gap:7px}.header-icon{min-width:39px;height:39px;padding:7px 9px;border:1px solid #344565;background:#151e30;color:#dceaff;border-radius:12px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.header-cart{font-size:15px;color:#91c5ff}.header-cart span{font-size:11px;font-weight:800}.header-avatar{border-radius:50%;background:linear-gradient(135deg,#087cff,#8055e9);border:0;color:white}
+.delivery-location{margin-top:12px;background:linear-gradient(100deg,#111b2c,#17182d);border-color:#344565;border-radius:13px}
+.top-search{margin-top:12px;border-radius:14px;background:#111a29;border-color:#344565;padding:5px 7px 5px 13px}.top-search button:last-child{background:linear-gradient(110deg,#087cff,#7655ef);border-radius:10px}
+.home-category-strip{margin:14px 0 12px;padding:12px 0 10px;border:0}.home-category-heading{font-size:14px;letter-spacing:.1px}
+.home-category-chips button{background:#151f31;border-color:#344765;padding:9px 15px}.home-category-chips button.active{background:linear-gradient(110deg,#087cff,#7655ef);border-color:transparent}
+.hero{margin:12px 0 16px;min-height:196px;padding:25px;border-radius:20px;background:radial-gradient(circle at 85% 15%,#533ca4 0,transparent 34%),linear-gradient(115deg,#07152c,#102f61 65%,#25205a);border:1px solid #344b82}
+.hero .eyebrow{color:#a9cfff}.hero h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.8px}.hero h2 span{color:#83baff}
+.hero-mark{background:linear-gradient(135deg,#087cff55,#9b65ff33);border:1px solid #8b9cff66;color:#d7e7ff;box-shadow:0 0 45px #5c66ff22}
+.store-switch{margin:15px 0 17px;gap:8px}.store-btn{border-radius:12px;background:#111a29;border-color:#344765}.store-btn.active{background:linear-gradient(110deg,#087cff,#7655ef);border-color:transparent}
+.catalog-heading{margin:19px 0 12px}.sectiontitle h2{font-size:22px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border-radius:15px;border-color:#293a55;background:linear-gradient(160deg,#141d2b,#0e141f)}
+.card-image-wrap{background:#151f30}.card img{height:145px;object-fit:contain;padding:9px}.cardbody{padding:11px}.name{font-size:13px;line-height:1.35;min-height:36px}.price{font-size:17px;color:#8abfff}
+.qtyrow button{border-radius:9px}.product-actions button:first-child{background:linear-gradient(110deg,#087cff,#7655ef)}.product-actions button:last-child{background:#1a2940;border:1px solid #344f76;color:#c8e0ff}
+.mobile-bottom-nav{background:#080d18;border-top-color:#2b3d5c;padding-top:8px}.mobile-bottom-nav button.active{background:#122b4d;color:#8dc5ff}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}.hero{padding:32px 36px}}
+@media(max-width:420px){.head h1{font-size:17px}.header-actions{gap:5px}.header-icon{min-width:34px;height:35px;padding:6px;font-size:16px}.hero-mark{width:62px;height:62px}.card img{height:125px}}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
@@ -897,7 +919,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
 </style>
 </head>
 <body class="auth-initializing">
-<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
+<header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
   <div class="auth-gate-card">
@@ -937,6 +959,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
   </div>
 </section>
 <section id="homePanel" class="tab-screen active">
+
+<div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
+<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
+<div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
 <section id="homePromoHero" class="hero" aria-label="Akash Wholesale featured banner">
   <div class="hero-copy">
     <span class="eyebrow">AKASH WHOLESALE • SMART SHOPPING</span>
@@ -946,9 +972,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #55adff;outline-offset:3p
   </div>
   <div class="hero-mark" aria-hidden="true">AW</div>
 </section>
-<div class="delivery-location" role="group" aria-label="Delivery location"><span class="delivery-pin" aria-hidden="true">📍</span><div class="delivery-copy"><small>DELIVER TO</small><strong id="deliveryLocationText">Select your location</strong></div><button type="button" id="changeDeliveryLocation" class="location-change">Change</button></div>
-<div class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="topSearch" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"><button type="button" id="voiceSearchBtn" class="voice-search" aria-label="Search by voice" title="Speak product name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" id="topSearchBtn">Search</button></div><p id="voiceSearchStatus" class="voice-search-status" role="status" aria-live="polite"></p>
-<div class="home-category-strip"><div class="home-category-heading">Shop by Category <span>›</span></div><div id="homeCategoryChips" class="home-category-chips" aria-label="Browse product categories"><button type="button" data-home-category="">All</button></div></div>
+
 
 <div class="store-switch" aria-label="Choose store"><button class="store-btn active" id="wholesaleBtn">Wholesale Store</button><button class="store-btn" id="retailBtn">Retail Store</button></div>
 <div class="sectiontitle catalog-heading"><div><span class="eyebrow dark">DISCOVER & SHOP</span><h2 id="catalogTitle">Wholesale Products</h2><p id="catalogCount" class="muted">Browse available products</p></div><label class="sort-control"><span>Sort by</span><select id="productSort" aria-label="Sort products"><option value="name-asc">Name: A to Z</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="stock">Availability</option></select></label></div>
@@ -1186,7 +1210,7 @@ const firebaseConfig = {
     try{localStorage.setItem("akashWholesaleCartV1",JSON.stringify(carts));}catch(err){console.warn("Cart could not be saved on this device.",err);}
     const cart=carts[currentStore],entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(p=>p.id===id&&visibleIn(p,currentStore)));let total=0;
     $("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;total+=sub;return `<div class="cartitem"><div><b>${safe(p.name)}</b><div class="muted">₹${money(price)} × ${q} ${safe(p.unit||"")}${Number(p.bulkMinQty)>1&&q>=Number(p.bulkMinQty)?" · Bulk rate applied":""}</div></div><div><b>₹${money(sub)}</b><br><button data-minus="${safe(id)}">−</button> <button data-plus="${safe(id)}">+</button> <button class="danger" data-remove="${safe(id)}">×</button></div></div>`}).join(""):"Your cart is empty.";
-    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);$("upiPayAmount").textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
+    const discount=appliedCoupon?Math.round(total*appliedCoupon.discount)/100:0;const finalTotal=Math.max(0,total-discount);$("grandTotal").textContent=money(finalTotal);$("upiPayAmount").textContent=money(finalTotal);$("couponDiscountLine").textContent=discount?"Coupon "+appliedCoupon.code+" discount: -₹"+money(discount)+" • Subtotal ₹"+money(total):"";const cartCount=Object.values(carts).reduce((sum,c)=>sum+Object.values(c).reduce((a,q)=>a+q,0),0);$("floatingCartCount").textContent=cartCount;if($("headerCartCount"))$("headerCartCount").textContent=cartCount;$("cartItems").classList.toggle("cart-empty",!entries.length);$("orderPanel").classList.toggle("cart-has-items",!!entries.length);
     document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(cart[b.dataset.minus]<=0)delete cart[b.dataset.minus];renderCart()});
     document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{cart[b.dataset.plus]++;renderCart()});
     document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart()});
