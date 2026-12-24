@@ -1464,7 +1464,44 @@ const firebaseConfig = {
       th,td{border:1px solid #ccd5e0;padding:9px;text-align:left}
       th{background:#eef4fa}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:18px}
       @media print{body{padding:0}}
-    </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
+    
+/* Purple accent override: replace blue highlights throughout the storefront */
+:root{--green:#8b5cf6}
+header{border-bottom-color:#4c2b82}
+.top-search .search-icon,.voice-search-status{color:#c4a7ff}
+.top-search button,.primary,.store-btn.active,.admin-tab.active{background:#7c3aed;border-color:#8b5cf6}
+.hero{background:linear-gradient(115deg,#10091f 0%,#241044 58%,#4c1d95 100%);border-color:#6d28d9}
+.eyebrow,.eyebrow.dark,.hero h2 span,.hero-mark,.detail-section h3{color:#c4a7ff}
+.hero-mark{border-color:#a78bfa80;background:#8b5cf612}
+.light{border-color:#59427f}
+.admin-link{color:#c4a7ff;border-color:#59427f}
+input:focus,select:focus,textarea:focus{outline-color:#8b5cf6;border-color:#8b5cf6}
+.card:hover{border-color:#8b5cf6}
+.price,.total,.stat-card strong,.order-detail-total{color:#c4a7ff}
+.order-detail-panel,.order-detail-card{border-color:#59427f}
+.order-detail-card h4{color:#c4a7ff}
+.order-open-btn{background:#241044;color:#d8c5ff;border-color:#6d28d9}
+.customer-table th{background:#241044;color:#d8c5ff}
+.address-choice button.active{border-color:#8b5cf6;background:#241044;color:#d8c5ff}
+.hint{background:#241044;border-color:#6d28d9;color:#e2d5ff}
+.delivery-location{border-color:#59427f}
+.home-category-strip{border-color:#4c2b82}
+.home-category-heading span{color:#c4a7ff}
+.home-category-chips button.active{background:#7c3aed;border-color:#8b5cf6}
+.category-tile:active{background:#2e1852}
+.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{background:#241044;color:#d8c5ff;outline-color:#8b5cf6}
+.mobile-bottom-nav .nav-cart{color:#c4a7ff}
+.voice-search{background:#241044!important;color:#d8c5ff!important;border-color:#6d28d9!important}
+.voice-search.listening{background:#7c3aed!important;box-shadow:0 0 0 3px #8b5cf644}
+.checkout-progress span.active{background:#8b5cf6}
+.profile-photo-editor img{border-color:#8b5cf6}
+.product-detail-box{border-color:#59427f}
+.product-gallery-main,.product-thumbs img{border-color:#59427f}
+.social-links>a:hover,.quick-access-grid button:hover{border-color:#8b5cf6}
+.quick-access-grid button{border-color:#59427f}
+button:focus-visible,a:focus-visible{outline-color:#a78bfa}
+@media(max-width:650px){.top-search{border-color:#59427f}}
+</style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
       <p><b>Store:</b> ${safe(o.store||"—")} &nbsp; <b>Payment:</b> ${safe(o.paymentMethod||"—")}</p>
