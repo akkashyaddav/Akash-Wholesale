@@ -1129,7 +1129,7 @@ a{color:#c4a7ff!important}
 
 </head>
 <body class="auth-initializing">
-<header><div class="head"><div><h1>Ancivo Mart</h1><div class="tag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
+<header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon" aria-label="Wishlist" onclick="document.getElementById('bottomSupport').click();setTimeout(()=>document.getElementById('profileWishlist')?.click(),80)">♡</button><button type="button" class="header-icon header-cart" aria-label="Cart" onclick="document.getElementById('bottomCart').click()">🛒 <span id="headerCartCount">0</span></button><button type="button" class="header-icon header-avatar" aria-label="Profile" onclick="document.getElementById('bottomSupport').click()">◉</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
   <div class="auth-gate-card">
@@ -1331,6 +1331,11 @@ const firebaseConfig = {
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
+    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Pay","UPI Payments"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Go","Orders & Delivery"],profile:["Ancivo Profile","Your Account"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
+    const headerInfo=headerNames[tab]||headerNames.home;
+    const headerTitle=$("appHeaderTitle"),headerTag=$("appHeaderTag");
+    if(headerTitle)headerTitle.textContent=headerInfo[0];
+    if(headerTag)headerTag.textContent=headerInfo[1];
     window.scrollTo({top:0,behavior:"instant"});
     if(tab==="orders")loadMyOrders();
   }
