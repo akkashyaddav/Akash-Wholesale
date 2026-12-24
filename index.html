@@ -1481,6 +1481,15 @@ header .tag{color:#9a96a8!important}
   border-radius:20px!important;
 }
 
+
+/* Premium purple promotional banner drawable */
+#homePanel .premium-promo{
+  background:linear-gradient(90deg,#12121D 0%,#1E1832 52%,#2D153B 100%)!important;
+  border:1px solid #342B4F!important;
+  border-radius:20px!important;
+  overflow:hidden;
+}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
