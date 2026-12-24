@@ -1635,7 +1635,6 @@ button:focus-visible,a:focus-visible{outline-color:#a78bfa}
     }).join(""):"<p class='muted'>No product items were saved with this order.</p>";
     const paymentMethod=o.paymentMethod==="UPI"?"UPI Payment":o.paymentMethod==="COD"?"Cash on Delivery":(o.paymentMethod||"Not recorded");
     const paymentStatus=o.paymentStatus==="pending_verification"?"Pending verification":o.paymentStatus==="cash_on_delivery"?"Cash on delivery":(o.paymentStatus||"Not recorded");
-    const location=o.mapUrl?"<a href='"+safe(o.mapUrl)+"' target='_blank' rel='noopener'>Open delivery location</a>":(o.latitude&&o.longitude?"Location coordinates saved":"No map location saved");
     $("orderDetailTitle").textContent="Order #"+o.id.slice(0,8);
     $("orderDetailContent").innerHTML=
       "<div class='order-detail-card' style='margin-bottom:12px'><h4>WhatsApp Order Update</h4><p class='muted'>Send the customer their current order status manually.</p><button type='button' class='primary' data-send-status-whatsapp='" + safe(o.id) + "'>Send Status on WhatsApp</button></div>"+"<div class='order-detail-grid'>"+
