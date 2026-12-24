@@ -1346,7 +1346,7 @@ const firebaseConfig = {
   try{if(!history.state||!history.state.awTab)history.replaceState({awTab:"home"},"",location.pathname+location.search+location.hash);}catch(e){}
   ($("homeCartCheckout")||{}).onclick=openCart;($("homeFloatingCart")||{}).onclick=e=>{if(e.target.id!=="homeCartCheckout")openCart();};($("homeFloatingCart")||{}).onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openCart();};
   ($("bottomHome")||{}).onclick=()=>switchTab("home");
-  ($("bottomScan")||{}).onclick=()=>{switchTab("scan");renderCategoryTiles();};
+  ($("bottomScan")||{}).onclick=()=>switchTab("scan");
   let scanStream=null,scanFrame=null,scanDetector=null,scanActive=false;
   async function stopScanner(){
     scanActive=false;
