@@ -1344,13 +1344,13 @@ a{color:#c4a7ff!important}
   <svg class="ancivo-dock-bg" viewBox="0 0 420 108" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="dockFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="rgba(30,32,38,.94)"/><stop offset="100%" stop-color="rgba(12,13,17,.97)"/>
+        <stop offset="0%" stop-color="rgba(88,28,235,.72)"/><stop offset="48%" stop-color="rgba(24,7,58,.97)"/><stop offset="100%" stop-color="rgba(6,2,18,.99)"/>
       </linearGradient>
       <linearGradient id="dockStroke" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="rgba(255,255,255,.22)"/><stop offset="45%" stop-color="rgba(255,255,255,.08)"/><stop offset="100%" stop-color="rgba(255,255,255,.04)"/>
+        <stop offset="0%" stop-color="rgba(216,180,254,.98)"/><stop offset="45%" stop-color="rgba(168,85,247,.55)"/><stop offset="100%" stop-color="rgba(109,40,217,.78)"/>
       </linearGradient>
       <radialGradient id="blueAmbient" cx="50%" cy="38%" r="32%">
-        <stop offset="0%" stop-color="rgba(47,107,255,.32)"/><stop offset="100%" stop-color="rgba(47,107,255,0)"/>
+        <stop offset="0%" stop-color="rgba(168,85,247,.72)"/><stop offset="100%" stop-color="rgba(168,85,247,0)"/>
       </radialGradient>
     </defs>
     <path d="M34 24 L142 24 C162 24 170 2 210 2 C250 2 258 24 278 24 L386 24 A30 30 0 0 1 416 54 L416 74 A30 30 0 0 1 386 104 L34 104 A30 30 0 0 1 4 74 L4 54 A30 30 0 0 1 34 24 Z" fill="url(#dockFill)" stroke="url(#dockStroke)" stroke-width="1.2"/>
@@ -1364,7 +1364,7 @@ a{color:#c4a7ff!important}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 14.5 9.5l1.8 6.8-1.6 1.6-3.2-5.4-3.3 3.3.5 2.4-1.3 1.3-1.4-2.8-2.8-1.4 1.3-1.3 2.4.5 3.3-3.3-5.4-3.2 1.6-1.6 6.8 1.8L21 3z"/></svg><span class="dock-label label">Go</span>
     </button>
     <button type="button" id="bottomScan" class="dock-item ancivo-tab dock-item--center ancivo-tab--pay" data-tab="pay" aria-label="Pay">
-      <span class="pay-orb pay-circle"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="14" cy="21" r="6.8" fill="#fff"/><circle cx="21" cy="15" r="5.5" fill="rgba(255,255,255,.48)"/><path d="M9 11 L13 11 L10 15 Z" fill="#fff"/><path d="M23 25 L27 25 L26 21 Z" fill="#fff"/></svg></span><span class="dock-label label">Pay</span>
+      <span class="pay-orb pay-circle"><span class="upi-wordmark">UPI<span class="upi-arrows"><i></i><b></b></span></span><span class="pay-text">Pay</span></span>
     </button>
     <button type="button" id="bottomJobs" class="dock-item ancivo-tab" data-tab="job" aria-label="Job">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h2A1.5 1.5 0 0 1 13 5.5V7"/><circle cx="17.5" cy="17.5" r="3" fill="#121318" stroke="currentColor" stroke-width="1.8"/><path d="m19.8 19.8 1.9 1.9"/></svg><span class="dock-label label">Job</span>
@@ -2089,6 +2089,30 @@ body{padding-bottom:110px!important}
 .ancivo-dock-wrap .ancivo-tab--pay span.label{color:#fff!important;font-weight:600!important;margin-top:2px!important}
 body{padding-bottom:140px!important}
 @media(max-width:380px){.ancivo-dock-wrap.dock-wrapper{width:96vw!important}.ancivo-dock-wrap .ancivo-dock-nav{padding-left:8px!important;padding-right:8px!important}.ancivo-dock-wrap .ancivo-tab span.label{font-size:11px!important}}
+
+
+/* Premium purple UPI neon dock — visual-only override; existing navigation IDs and handlers stay intact */
+.ancivo-dock-wrap.dock-wrapper{width:min(95vw,480px)!important;height:102px!important;bottom:max(18px,env(safe-area-inset-bottom))!important}
+.ancivo-dock-bg{filter:drop-shadow(0 12px 22px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(168,85,247,.42))!important}
+.ancivo-dock-wrap .ancivo-dock-nav{grid-template-columns:1fr 1fr 1.15fr 1fr 1fr!important;align-items:center!important;padding:22px 12px 0!important}
+.ancivo-dock-wrap .ancivo-tab{height:76px!important;justify-content:center!important;gap:5px!important;color:#f5eaff!important}
+.ancivo-dock-wrap .ancivo-tab svg{width:28px!important;height:28px!important;stroke:#f5eaff!important;stroke-width:1.9!important}
+.ancivo-dock-wrap .ancivo-tab span.label{font-size:13px!important;font-weight:750!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.65)!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay),.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay){height:74px!important;border-radius:17px 17px 9px 9px!important;background:linear-gradient(180deg,rgba(168,85,247,.48),rgba(76,29,149,.58))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay)::after,.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay)::after{bottom:1px!important;width:68%!important;height:4px!important;background:#22ff66!important;box-shadow:0 0 8px rgba(34,255,102,.9),0 0 18px rgba(34,255,102,.9),0 0 28px rgba(34,255,102,.55)!important}
+.ancivo-dock-wrap .ancivo-tab--pay{height:100%!important;justify-content:flex-start!important;padding:0!important;gap:0!important}
+.ancivo-dock-wrap .pay-orb{position:absolute!important;top:-19px!important;left:50%!important;transform:translateX(-50%)!important;width:90px!important;height:90px!important;min-width:90px!important;padding:5px!important;border:0!important;border-radius:50%!important;background:linear-gradient(180deg,#d8b4fe,#7e22ce 58%,#4c1d95)!important;box-shadow:0 0 22px rgba(168,85,247,.95),0 0 42px rgba(109,40,217,.72),0 10px 25px rgba(0,0,0,.8)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important}
+.ancivo-dock-wrap .pay-orb:before{content:""!important;position:absolute!important;inset:5px!important;border-radius:50%!important;border:1.5px solid rgba(255,255,255,.62)!important;background:radial-gradient(circle at 50% 16%,rgba(255,255,255,.6),transparent 43%),radial-gradient(circle at 50% 65%,#7c3aed 0%,#3b0764 78%,#1e0336 100%)!important;box-shadow:inset 0 5px 12px rgba(255,255,255,.28),inset 0 -7px 14px rgba(124,58,237,.7)!important}
+.ancivo-dock-wrap .upi-wordmark,.ancivo-dock-wrap .pay-text{position:relative!important;z-index:1!important;color:#fff!important;line-height:1!important;text-shadow:0 2px 6px rgba(0,0,0,.5)!important}
+.ancivo-dock-wrap .upi-wordmark{font-size:24px!important;font-weight:900!important;font-style:italic!important;letter-spacing:-1px!important;display:flex!important;align-items:center!important}
+.ancivo-dock-wrap .upi-arrows{display:inline-flex!important;gap:0!important;margin-left:2px!important;transform:skew(-15deg)!important}
+.ancivo-dock-wrap .upi-arrows i,.ancivo-dock-wrap .upi-arrows b{display:block!important;width:5px!important;height:18px!important;transform:skew(-18deg)!important}
+.ancivo-dock-wrap .upi-arrows i{background:#f97316!important}.ancivo-dock-wrap .upi-arrows b{background:#22c55e!important}
+.ancivo-dock-wrap .pay-text{font-size:16px!important;font-weight:850!important;letter-spacing:.3px!important}
+.ancivo-dock-wrap .ancivo-tab--pay.active .pay-orb,.ancivo-dock-wrap .ancivo-tab--pay.is-active .pay-orb{box-shadow:0 0 28px rgba(34,255,102,.48),0 0 44px rgba(168,85,247,.95),0 10px 25px rgba(0,0,0,.8)!important}
+.ancivo-dock-wrap .ancivo-tab--pay:active .pay-orb{transform:translateX(-50%) scale(.95)!important}
+.ancivo-dock-wrap .ancivo-tab--pay span.label{display:none!important}
+@media(max-width:390px){.ancivo-dock-wrap.dock-wrapper{width:96vw!important}.ancivo-dock-wrap .ancivo-tab span.label{font-size:11px!important}.ancivo-dock-wrap .pay-orb{width:82px!important;height:82px!important;min-width:82px!important;top:-14px!important}}
 
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
