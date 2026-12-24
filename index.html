@@ -91,6 +91,10 @@ footer{background:#020409;color:#aabbd2;border-top:1px solid #1d2c43}
 .home-category-chips button{flex:0 0 auto;min-width:70px;background:#131f31;border:1px solid #2b405d;color:#cbdcf2;border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
 .home-category-chips button.active{background:#087cff;border-color:#087cff;color:white}
 @media(max-width:650px){.delivery-location{margin:10px 0 0;padding:9px 11px}.home-category-strip{margin:11px 0 14px}.home-category-chips button{padding:8px 12px}}
+/* Bottom navigation Scan destination */
+#bottomScan{color:#c9adff}
+#bottomScan.active{background:#241d38;color:#d8c4ff;border-color:#59427f}
+#scanVideo{display:block}
 /* App-style bottom navigation */
 .tab-screen{display:none!important}.tab-screen.active{display:block!important}
 .category-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin:16px 0 28px}
@@ -1220,6 +1224,17 @@ a{color:#c4a7ff!important}
 <div class="profile-group about-owner"><span class="eyebrow dark">ABOUT</span><h3>About Owner</h3><p class="muted">Akash Yadav</p><div class="social-area"><b>Connect with me</b><p class="muted">Follow or contact me on social media.</p><div class="social-links"><a href="https://www.instagram.com/akkashyaddav?gwpx=d3FxMnNnMzc1NGVy" target="_blank" rel="noopener" class="social-link-whatsapp social-instagram"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram <small>Follow me</small></a><a href="https://www.facebook.com/share/1HHWNAwEJf/" target="_blank" rel="noopener" class="social-link-whatsapp social-facebook"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8z"/></svg>Facebook <small>Visit my profile</small></a><a href="https://wa.me/918765638427" target="_blank" rel="noopener" class="social-link-whatsapp social-whatsapp"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.1 1.4 1.9 1.8.3.2.5.2.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.4-.8-3.7-2-1.1-1.1-1.9-2.5-2-3.4-.1-.7.2-1.4.6-1.7Z" fill="currentColor"/></svg>WhatsApp <small>Message me</small></a><a id="aboutEmailSupport" href="mailto:akkashyaddav@gmail.com" class="social-link-whatsapp admin-social-link hidden"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Support <small>Contact us by email</small></a></div></div></div>
 </section>
 <section id="categoryPanel" class="panel tab-screen app-page category-page"><div class="page-hero category-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">EXPLORE THE STORE</span><h2>Categories</h2><p>अपनी जरूरत की कैटेगरी चुनें और सभी संबंधित प्रोडक्ट देखें।</p></div><div class="sectiontitle"><div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>सभी कैटेगरी</h2></div></div><p class="muted">अपनी जरूरत की कैटेगरी चुनें और उस कैटेगरी के सभी प्रोडक्ट देखें।</p><div id="categoryTiles" class="category-tiles"></div></section>
+<section id="scanPanel" class="panel tab-screen app-page scan-page">
+  <div class="page-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">QUICK PRODUCT LOOKUP</span><h2>Scan Product</h2><p>Product का barcode या QR code कैमरे के सामने रखें।</p></div>
+  <div class="scan-camera-wrap" style="position:relative;max-width:520px;margin:16px auto;background:#05070b;border:1px solid #41365f;border-radius:16px;overflow:hidden;min-height:220px;display:grid;place-items:center">
+    <video id="scanVideo" playsinline muted style="width:100%;max-height:360px;object-fit:cover;display:none"></video>
+    <div id="scanPlaceholder" style="padding:35px 18px;text-align:center;color:#c9adff">▣<br><b>Camera Scanner</b><br><small>Start camera to scan a product barcode or QR code.</small></div>
+    <div aria-hidden="true" style="position:absolute;left:12%;right:12%;top:50%;border-top:2px solid #a78bfa;box-shadow:0 0 12px #a78bfa"></div>
+  </div>
+  <p id="scanStatus" class="muted" role="status" style="text-align:center">Camera बंद है।</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="primary" id="startScanner">Start Scanner</button><button type="button" class="light" id="stopScanner" disabled>Stop</button></div>
+  <p class="muted" style="text-align:center;margin-top:12px">स्कैन किया गया कोड प्रोडक्ट सर्च में खोजा जाएगा। Camera permission आवश्यक है।</p>
+</section>
 <section id="myOrdersPanel" class="panel tab-screen app-page orders-page"><div class="page-hero orders-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">YOUR PURCHASES</span><h2>My Orders</h2><p>अपने ऑर्डर और डिलीवरी की प्रगति यहाँ देखें।</p></div><div class="sectiontitle"><h2>Order History</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
 <section id="orderPanel" class="panel tab-screen app-page cart-page"><div class="page-hero cart-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">READY WHEN YOU ARE</span><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><p>Review your items, delivery details and payment before placing the order.</p></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><div class="formgrid" style="margin:12px 0"><input id="couponApplyCode" placeholder="Enter coupon code"><button type="button" class="primary" id="applyCouponBtn">Apply Coupon</button></div><p id="couponApplyStatus" class="muted" role="status"></p><p id="couponDiscountLine" class="muted"></p><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div id="manualAddressFields" class="formgrid"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="Razorpay"><span><b>Pay Online with Razorpay</b><small>UPI, debit/credit card and supported payment methods.</small></span></label></div><p class="muted">Online payment opens secure Razorpay Checkout.</p></div></div>
 <p class="muted" id="orderSendHint">Review your order and continue to WhatsApp.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
@@ -1230,7 +1245,7 @@ a{color:#c4a7ff!important}
 <nav class="mobile-bottom-nav" aria-label="Main navigation">
   <button type="button" id="bottomHome" class="active"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
   <button type="button" id="bottomOrders"><span class="nav-icon" aria-hidden="true">▤</span><span>Orders</span></button>
-  <button type="button" id="bottomCategory"><span class="nav-icon" aria-hidden="true">▦</span><span>Category</span></button>
+  <button type="button" id="bottomScan"><span class="nav-icon" aria-hidden="true">▣</span><span>Scan</span></button>
   <button type="button" id="bottomCart" class="nav-cart"><span class="nav-icon" aria-hidden="true">🛒</span><span>Cart <span id="floatingCartCount">0</span></span></button>
   <button type="button" id="bottomSupport"><span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span></button>
 </nav>
@@ -1308,11 +1323,11 @@ const firebaseConfig = {
   }
   ($("wholesaleBtn")||{}).onclick=()=>setStore("wholesale");($("retailBtn")||{}).onclick=()=>setStore("retail");
   function switchTab(tab,options={}){
-    const ids={home:"homePanel",category:"categoryPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel",adminLogin:"loginPanel",admin:"adminPanel"};
+    const ids={home:"homePanel",category:"categoryPanel",scan:"scanPanel",cart:"orderPanel",orders:"myOrdersPanel",profile:"profilePanel",adminLogin:"loginPanel",admin:"adminPanel"};
     if(!ids[tab])tab="home";
     Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomCategory"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomCategory",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];
+    ["bottomHome","bottomCart","bottomOrders","bottomSupport","bottomScan"].forEach(id=>$(id).classList.remove("active"));
+    const activeId={home:"bottomHome",category:"bottomScan",scan:"bottomScan",cart:"bottomCart",orders:"bottomOrders",profile:"bottomSupport"}[tab];
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
@@ -1331,7 +1346,34 @@ const firebaseConfig = {
   try{if(!history.state||!history.state.awTab)history.replaceState({awTab:"home"},"",location.pathname+location.search+location.hash);}catch(e){}
   ($("homeCartCheckout")||{}).onclick=openCart;($("homeFloatingCart")||{}).onclick=e=>{if(e.target.id!=="homeCartCheckout")openCart();};($("homeFloatingCart")||{}).onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openCart();};
   ($("bottomHome")||{}).onclick=()=>switchTab("home");
-  ($("bottomCategory")||{}).onclick=()=>{switchTab("category");renderCategoryTiles();};
+  ($("bottomScan")||{}).onclick=()=>{switchTab("scan");renderCategoryTiles();};
+  let scanStream=null,scanFrame=null,scanDetector=null,scanActive=false;
+  async function stopScanner(){
+    scanActive=false;
+    if(scanFrame)cancelAnimationFrame(scanFrame);
+    scanFrame=null;
+    if(scanStream)scanStream.getTracks().forEach(track=>track.stop());
+    scanStream=null;
+    const video=$("scanVideo");if(video){video.pause();video.srcObject=null;video.style.display="none";}
+    $("scanPlaceholder").style.display="block";
+    $("stopScanner").disabled=true;
+    $("startScanner").disabled=false;
+  }
+  async function startScanner(){
+    if(!("BarcodeDetector" in window)){ $("scanStatus").textContent="इस browser में built-in barcode scanner उपलब्ध नहीं है। Chrome का latest version इस्तेमाल करें।";return; }
+    try{
+      scanDetector=new BarcodeDetector({formats:["qr_code","ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","codabar"]});
+      scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+      const video=$("scanVideo");video.srcObject=scanStream;video.style.display="block";$("scanPlaceholder").style.display="none";
+      await video.play();scanActive=true;$("scanStatus").textContent="Camera चालू है — barcode या QR code को frame में रखें।";$("stopScanner").disabled=false;$("startScanner").disabled=true;
+      const detect=async()=>{if(!scanActive)return;try{const codes=await scanDetector.detect(video);if(codes&&codes.length){const value=String(codes[0].rawValue||"").trim();if(value){await stopScanner();$("topSearch").value=value;switchTab("home");renderProducts();$("scanStatus").textContent="Scanned: "+value;return;}}}catch(err){$("scanStatus").textContent="Scan नहीं हो पाया। Code को साफ़ रोशनी में रखें।";}if(scanActive)scanFrame=requestAnimationFrame(detect);};
+      scanFrame=requestAnimationFrame(detect);
+    }catch(err){await stopScanner();$("scanStatus").textContent=err.name==="NotAllowedError"?"Camera permission दें और फिर कोशिश करें।":"Camera शुरू नहीं हो पाया: "+(err.message||"Unknown error");}
+  }
+  $("startScanner").onclick=startScanner;
+  $("stopScanner").onclick=stopScanner;
+  const scanObserver=new MutationObserver(()=>{if(!$("scanPanel").classList.contains("active")&&scanActive)stopScanner();});
+  scanObserver.observe($("scanPanel"),{attributes:true,attributeFilter:["class"]});
   ($("bottomOrders")||{}).onclick=openOrders;
   ($("bottomCart")||{}).onclick=openCart;
   ($("bottomSupport")||{}).onclick=openProfile;
