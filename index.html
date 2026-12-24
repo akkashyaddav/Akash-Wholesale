@@ -1631,6 +1631,56 @@ header .tag{color:#9a96a8!important}
 #products .product-fav-btn{color:#E6E2F5;cursor:pointer}
 #products .product-fav-btn.is-favorite{color:#FF5C8A!important}
 #products .product-fav-btn:active{transform:scale(.92)}
+
+/* Akash Wholesale: Android drawable-inspired premium theme */
+:root{
+  --navy:#13121B;--green:#2F6BFF;--ink:#F4F1FF;--muted:#9B96AC;
+  --line:#282636;--bg:#0D0C14;--accent:#8C6BFF;
+}
+body{background:#0D0C14;color:#F4F1FF}
+header{background:#13121B;border-bottom:1px solid #282636}
+.top-search,.tools,.card,.panel{
+  background:#16151F;border:1px solid #282636;border-radius:20px;
+  color:#F4F1FF;box-shadow:0 8px 24px #0006
+}
+.card{overflow:hidden}
+.card:hover{border-color:#514276;box-shadow:0 12px 30px #0009}
+.card img{background:#1B1926}
+.hero{
+  background:linear-gradient(90deg,#12121D 0%,#1E1832 52%,#2D153B 100%);
+  border:1px solid #342B4F;border-radius:20px
+}
+.primary,.top-search button,.checkout-nav #checkoutNext,
+.product-detail-actions button:first-child,.qtyrow button:first-child{
+  background:linear-gradient(90deg,#3A6BFF 0%,#9B4DFF 100%);
+  color:#fff;border:0;border-radius:20px
+}
+.light,.admin-link,.store-btn,.admin-tab,.address-choice button{
+  background:#1B1926;color:#EAE5FF;border:1px solid #312E42
+}
+.store-btn.active,.admin-tab.active{
+  background:#2F6BFF;color:#fff;border-color:#2F6BFF
+}
+input,select,textarea{
+  background:#13121B;color:#F4F1FF;border:1px solid #282636;border-radius:14px
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #8C6BFF;border-color:#8C6BFF}
+.price,.total,.stat-card strong{color:#8C6BFF}
+.mobile-bottom-nav{
+  background:#13121B;border-top:1px solid #282636;
+  box-shadow:0 -8px 24px #0009
+}
+.mobile-bottom-nav button{color:#9B96AC}
+.mobile-bottom-nav button.active,.mobile-bottom-nav button:focus-visible{
+  background:#241B3A;color:#8C6BFF;border:1px solid #4B3974;outline:none
+}
+.home-category-chips button.active{background:#2F6BFF!important;border-color:#2F6BFF!important;color:#fff!important}
+.category-tile,.profile-group,.stat-card,.order-detail-card{
+  background:#16151F;border:1px solid #282636;border-radius:20px
+}
+.order-detail-panel,.product-detail-box{background:#13121B;border-color:#342B4F}
+button{border-radius:18px}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
