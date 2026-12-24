@@ -845,6 +845,7 @@ button.danger,.danger{
 
 
 </style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Your Trusted Wholesale Store</div></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
@@ -933,7 +934,7 @@ button.danger,.danger{
 </section>
 <section id="categoryPanel" class="panel tab-screen app-page category-page"><div class="page-hero category-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">EXPLORE THE STORE</span><h2>Categories</h2><p>अपनी जरूरत की कैटेगरी चुनें और सभी संबंधित प्रोडक्ट देखें।</p></div><div class="sectiontitle"><div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>सभी कैटेगरी</h2></div></div><p class="muted">अपनी जरूरत की कैटेगरी चुनें और उस कैटेगरी के सभी प्रोडक्ट देखें।</p><div id="categoryTiles" class="category-tiles"></div></section>
 <section id="myOrdersPanel" class="panel tab-screen app-page orders-page"><div class="page-hero orders-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">YOUR PURCHASES</span><h2>My Orders</h2><p>अपने ऑर्डर और डिलीवरी की प्रगति यहाँ देखें।</p></div><div class="sectiontitle"><h2>Order History</h2><button type="button" class="light" id="refreshMyOrders">Refresh</button></div><p id="myOrdersStatus" class="muted">Sign in to view your order history.</p><div id="myOrdersList"></div></section>
-<section id="orderPanel" class="panel tab-screen app-page cart-page"><div class="page-hero cart-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">READY WHEN YOU ARE</span><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><p>Review your items, delivery details and payment before placing the order.</p></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><div class="formgrid" style="margin:12px 0"><input id="couponApplyCode" placeholder="Enter coupon code"><button type="button" class="primary" id="applyCouponBtn">Apply Coupon</button></div><p id="couponApplyStatus" class="muted" role="status"></p><p id="couponDiscountLine" class="muted"></p><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label></div><p class="muted">Cash on Delivery is currently available.</p></div></div>
+<section id="orderPanel" class="panel tab-screen app-page cart-page"><div class="page-hero cart-hero"><button type="button" class="page-back" data-page-back aria-label="Back to home">← Home</button><span class="page-kicker">READY WHEN YOU ARE</span><h2>Your <span id="cartStoreName">Wholesale</span> Cart</h2><p>Review your items, delivery details and payment before placing the order.</p></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="total">Total: ₹<span id="grandTotal">0.00</span></div><div class="formgrid" style="margin:12px 0"><input id="couponApplyCode" placeholder="Enter coupon code"><button type="button" class="primary" id="applyCouponBtn">Apply Coupon</button></div><p id="couponApplyStatus" class="muted" role="status"></p><p id="couponDiscountLine" class="muted"></p><h3>Customer Details</h3><div class="formgrid"><input id="buyerName" placeholder="Full Name *"><input id="shopName" placeholder="Business Name"><input id="buyerPhone" placeholder="Mobile Number *" inputmode="numeric"><div class="full"><h3 style="margin:5px 0">Delivery Address</h3><div class="address-choice"><button type="button" id="useCurrentLocation">📍 Use Current Location</button><button type="button" id="enterManualAddress">✎ Enter Address Manually</button></div><p id="locationStatus" class="location-status" role="status">Choose one option to add your delivery address.</p><div id="manualAddressFields" class="formgrid hidden"><input id="addressHouse" placeholder="House / Shop / Building No. *"><input id="addressArea" placeholder="Street / Area / Landmark *"><input id="addressCity" placeholder="City *"><input id="addressState" placeholder="State *"><input id="addressPin" placeholder="PIN Code *" inputmode="numeric" maxlength="6"><textarea id="addressExtra" class="full" rows="2" placeholder="Nearby landmark or delivery instructions (optional)"></textarea></div><input id="buyerAddress" type="hidden"><input id="deliveryLatitude" type="hidden"><input id="deliveryLongitude" type="hidden"><input id="deliveryMethod" type="hidden"></div><textarea id="buyerNote" class="full" rows="2" placeholder="Order notes (optional)"></textarea><div class="full"><h3 style="margin:8px 0">Payment Method</h3><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order is delivered.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="Razorpay"><span><b>Pay Online with Razorpay</b><small>UPI, debit/credit card and supported payment methods.</small></span></label></div><p class="muted">Online payment opens secure Razorpay Checkout.</p></div></div>
 <p class="muted" id="orderSendHint">Review your order and continue to WhatsApp.</p><button class="primary" style="width:100%" id="sendOrder">Place Order on WhatsApp</button></section>
 
 </main>
@@ -1174,47 +1175,68 @@ const firebaseConfig = {
     const delivery=collectDeliveryAddress();
     if(!delivery)return alert("Choose a delivery option and complete House/Shop, Area, City, State and 6-digit PIN Code.");
     if(!/^91\d{10}$/.test(WHATSAPP_NUMBER))return alert("Please check the WhatsApp number in the website settings.");
-    let subtotal=0;const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;subtotal+=sub;return `• ${p.name} — ${q} ${p.unit||"unit"} × ₹${money(price)} = ₹${money(sub)}`});const discount=appliedCoupon?Math.round(subtotal*appliedCoupon.discount)/100:0;const total=Math.max(0,subtotal-discount);
+    let subtotal=0;
+    const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id===id),price=priceForQty(p,currentStore,q),sub=price*q;subtotal+=sub;return "• "+p.name+" — "+q+" "+(p.unit||"unit")+" × ₹"+money(price)+" = ₹"+money(sub)});
+    const discount=appliedCoupon?Math.round(subtotal*appliedCoupon.discount)/100:0,total=Math.max(0,subtotal-discount);
     const chosenPayment=document.querySelector('input[name="paymentMethod"]:checked')?.value||"";
-    if(chosenPayment!=="COD")return alert("Cash on Delivery is currently the available payment method.");
-    const msgBase=`*New ${currentStore==="wholesale"?"Wholesale":"Retail"} Order*
-Name: ${name}
-Business: ${shop||"Not provided"}
-Mobile: ${phone}
-Address: ${delivery.address}
-Location type: ${delivery.mode==="gps"?"Current GPS Location":"Manual Address"}
-Map: ${delivery.mapUrl||"Not provided"}
-
-${lines.join("\n")}
-
-*Order Total: ₹${money(total)}*
-*Payment Type: CASH ON DELIVERY*\nPayment has NOT been received yet. Collect cash from the customer at delivery.
-Notes: ${$("buyerNote").value.trim()}`;
-    const button=$("sendOrder");button.disabled=true;
-    const originalLabel=button.textContent;button.textContent="Saving your order...";
-    try{
-      const orderData={
-        customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
-        deliveryAddress:delivery.address,deliveryMethod:delivery.mode,latitude:delivery.latitude,longitude:delivery.longitude,mapUrl:delivery.mapUrl,
-        store:currentStore,
-        items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:p?.purchaseCost===null||p?.purchaseCost===undefined?null:Number(p.purchaseCost)}}),
-        subtotal,discount,couponCode:appliedCoupon?.code||"",total,paymentMethod:chosenPayment,
-        paymentStatus:"cash_on_delivery",
-        status:"Pending",notes:$("buyerNote").value.trim(),
-        createdAt:serverTimestamp()
-      };
-      orderData.statusHistory=[{status:"Pending",updatedAt:new Date().toISOString()}];
-      const savedOrder=await addDoc(collection(db,"orders"),orderData);
-      const msg=msgBase+`\nOrder ID: ${savedOrder.id}`;
-      if(appliedCoupon){try{await updateDoc(doc(db,"coupons",appliedCoupon.id),{usedCount:increment(1)});}catch(e){console.warn("Coupon usage counter could not be updated",e);}}appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";Object.keys(cart).forEach(id=>delete cart[id]);
-      renderCart();
-      alert("Your COD order has been saved. WhatsApp will open; tap Send to share the order.");
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+    if(chosenPayment!=="COD"&&chosenPayment!=="Razorpay")return alert("Please select a valid payment method.");
+    const button=$("sendOrder"),originalLabel=button.textContent;
+    const orderData={
+      customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
+      deliveryAddress:delivery.address,deliveryMethod:delivery.mode,latitude:delivery.latitude,longitude:delivery.longitude,mapUrl:delivery.mapUrl,
+      store:currentStore,
+      items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:p?.purchaseCost===null||p?.purchaseCost===undefined?null:Number(p.purchaseCost)}}),
+      subtotal,discount,couponCode:appliedCoupon?.code||"",total,paymentMethod:chosenPayment,
+      paymentStatus:chosenPayment==="COD"?"cash_on_delivery":"pending",
+      status:"Pending",notes:$("buyerNote").value.trim(),createdAt:serverTimestamp(),
+      statusHistory:[{status:"Pending",updatedAt:new Date().toISOString()}]
+    };
+    const saveOrder=async(extra={})=>{
+      const saved=await addDoc(collection(db,"orders"),{...orderData,...extra});
+      const msg="*New "+(currentStore==="wholesale"?"Wholesale":"Retail")+" Order*\nName: "+name+"\nBusiness: "+(shop||"Not provided")+"\nMobile: "+phone+"\nAddress: "+delivery.address+"\nLocation type: "+(delivery.mode==="gps"?"Current GPS Location":"Manual Address")+"\nMap: "+(delivery.mapUrl||"Not provided")+"\n\n"+lines.join("\n")+"\n\n*Order Total: ₹"+money(total)+"*\n*Payment Type: "+(chosenPayment==="COD"?"CASH ON DELIVERY":"RAZORPAY ONLINE")+"*\n"+(chosenPayment==="COD"?"Payment has NOT been received yet. Collect cash from the customer at delivery.":"Razorpay payment verified successfully.")+"\nNotes: "+$("buyerNote").value.trim()+"\nOrder ID: "+saved.id;
+      if(appliedCoupon){try{await updateDoc(doc(db,"coupons",appliedCoupon.id),{usedCount:increment(1)});}catch(e){console.warn("Coupon usage counter could not be updated",e);}}
+      appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";
+      Object.keys(cart).forEach(id=>delete cart[id]);renderCart();
+      alert(chosenPayment==="COD"?"Your COD order has been saved. WhatsApp will open; tap Send to share the order.":"Payment verified and order saved. WhatsApp will open; tap Send to share the order.");
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
       loadMyOrders();
-    }catch(err){
-      console.error("Order record save failed:",err);
-      alert("Your order could not be saved. Nothing was sent to WhatsApp. Please try again. Error: "+(err.code||err.message));
-    }finally{button.disabled=false;button.textContent=originalLabel;}
+    };
+    button.disabled=true;
+    try{
+      if(chosenPayment==="COD"){
+        button.textContent="Saving your order...";
+        await saveOrder();
+      }else{
+        if(!window.Razorpay)throw new Error("Razorpay Checkout did not load. Refresh the page and try again.");
+        button.textContent="Creating payment...";
+        const workerUrl="https://wild-hat-577aakash-wholesale-payment.akkashyaddav.workers.dev";
+        const createResponse=await fetch(workerUrl+"/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:Math.round(total*100),currency:"INR",receipt:"AW-"+Date.now()})});
+        const created=await createResponse.json();
+        if(!createResponse.ok||!created.orderId||!created.keyId)throw new Error(created.error||"Razorpay order creation failed. Check Worker deployment.");
+        button.textContent="Opening Razorpay...";
+        const options={
+          key:created.keyId,amount:created.amount||Math.round(total*100),currency:created.currency||"INR",
+          name:"Akash Wholesale",description:"Akash Wholesale order",order_id:created.orderId,
+          prefill:{name:name,email:currentUser.email||"",contact:phone},theme:{color:"#087cff"},
+          handler:async function(payment){
+            try{
+              button.disabled=true;button.textContent="Verifying payment...";
+              const vr=await fetch(workerUrl+"/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({razorpay_order_id:payment.razorpay_order_id,razorpay_payment_id:payment.razorpay_payment_id,razorpay_signature:payment.razorpay_signature})});
+              const verified=await vr.json();
+              if(!vr.ok||verified.verified!==true)throw new Error(verified.error||"Payment verification failed.");
+              await saveOrder({paymentStatus:"verified",razorpayOrderId:payment.razorpay_order_id,razorpayPaymentId:payment.razorpay_payment_id,paidAt:serverTimestamp()});
+            }catch(err){console.error("Payment verification/order save failed:",err);alert("Payment was made but order confirmation failed. Contact WhatsApp support with Payment ID: "+payment.razorpay_payment_id+". Error: "+(err.message||err));}
+            finally{button.disabled=false;button.textContent=originalLabel;}
+          },
+          modal:{ondismiss:function(){button.disabled=false;button.textContent=originalLabel;}},
+          notes:{customer_uid:currentUser.uid,store:currentStore}
+        };
+        const checkout=new Razorpay(options);
+        checkout.on("payment.failed",function(response){button.disabled=false;button.textContent=originalLabel;alert("Payment failed: "+(response.error?.description||"Please try again."));});
+        checkout.open();
+      }
+    }catch(err){console.error("Order/payment failed:",err);alert("Could not continue: "+(err.message||err));button.disabled=false;button.textContent=originalLabel;}
+    finally{if(chosenPayment==="COD"){button.disabled=false;button.textContent=originalLabel;}}
   };
   $("topSearch").addEventListener("input",renderProducts);$("topSearchBtn").addEventListener("click",()=>{renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});$("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});}});
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
