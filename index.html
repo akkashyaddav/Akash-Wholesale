@@ -1456,6 +1456,19 @@ header .tag{color:#9a96a8!important}
   box-shadow:none!important;
 }
 
+
+/* Android blue-to-purple gradient drawable */
+.discover-heading .discover-actions button,
+#homePanel .primary-button,
+#homePanel .shop-now,
+#homePanel .promo-banner button,
+#homePanel .featured-action{
+  background:linear-gradient(90deg,#3A6BFF 0%,#9B4DFF 100%)!important;
+  border:0!important;
+  border-radius:20px!important;
+  color:#fff!important;
+}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
