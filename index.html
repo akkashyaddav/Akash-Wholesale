@@ -2098,7 +2098,7 @@ body{padding-bottom:140px!important}
 .ancivo-dock-wrap .ancivo-tab{height:76px!important;justify-content:center!important;gap:5px!important;color:#f5eaff!important}
 .ancivo-dock-wrap .ancivo-tab svg{width:28px!important;height:28px!important;stroke:#f5eaff!important;stroke-width:1.9!important}
 .ancivo-dock-wrap .ancivo-tab span.label{font-size:13px!important;font-weight:750!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.65)!important}
-.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay),.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay){height:74px!important;border-radius:17px 17px 9px 9px!important;background:linear-gradient(180deg,rgba(168,85,247,.48),rgba(76,29,149,.58))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay),.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay){height:76px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
 .ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay)::after,.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay)::after{bottom:1px!important;width:68%!important;height:4px!important;background:#22ff66!important;box-shadow:0 0 8px rgba(34,255,102,.9),0 0 18px rgba(34,255,102,.9),0 0 28px rgba(34,255,102,.55)!important}
 .ancivo-dock-wrap .ancivo-tab--pay{height:100%!important;justify-content:flex-start!important;padding:0!important;gap:0!important}
 .ancivo-dock-wrap .pay-orb{position:absolute!important;top:-19px!important;left:50%!important;transform:translateX(-50%)!important;width:90px!important;height:90px!important;min-width:90px!important;padding:5px!important;border:0!important;border-radius:50%!important;background:linear-gradient(180deg,#d8b4fe,#7e22ce 58%,#4c1d95)!important;box-shadow:0 0 22px rgba(168,85,247,.95),0 0 42px rgba(109,40,217,.72),0 10px 25px rgba(0,0,0,.8)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important}
@@ -2113,6 +2113,16 @@ body{padding-bottom:140px!important}
 .ancivo-dock-wrap .ancivo-tab--pay:active .pay-orb{transform:translateX(-50%) scale(.95)!important}
 .ancivo-dock-wrap .ancivo-tab--pay span.label{display:none!important}
 @media(max-width:390px){.ancivo-dock-wrap.dock-wrapper{width:96vw!important}.ancivo-dock-wrap .ancivo-tab span.label{font-size:11px!important}.ancivo-dock-wrap .pay-orb{width:82px!important;height:82px!important;min-width:82px!important;top:-14px!important}}
+/* Final dock polish: five clear destinations, bold icon accents, no individual button borders */
+.ancivo-dock-wrap .ancivo-tab{border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
+.ancivo-dock-wrap #bottomHome svg{stroke:#ff9f1c!important}
+.ancivo-dock-wrap #bottomOrders svg{stroke:#35b8ff!important}
+.ancivo-dock-wrap #bottomJobs svg{stroke:#39df91!important}
+.ancivo-dock-wrap #bottomSupport svg{stroke:#c5a0ff!important}
+.ancivo-dock-wrap .ancivo-tab span.label{color:#fff!important;font-weight:800!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay)::after,.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay)::after{bottom:0!important;height:3px!important;width:54%!important}
+.ancivo-dock-wrap .pay-orb{background:linear-gradient(155deg,#a855f7 0%,#6d28d9 52%,#3b0764 100%)!important}
+
 
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
