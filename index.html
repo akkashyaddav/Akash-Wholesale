@@ -1648,9 +1648,9 @@ a{color:#c4a7ff!important}
  <button type="button" class="go-search-btn" id="goSearchTrips">Search Trips <span>→</span></button><p id="goSearchStatus" role="status" aria-live="polite">Choose your route and travel date to get started.</p></div>
  <div class="go-section-heading go-services-heading"><div><small>BOOK IN A FEW TAPS</small><h3>Popular Services</h3></div><button type="button" data-go-action="allservices">See all →</button></div>
  <div class="go-service-grid">
- <button type="button" class="go-service-tile" data-travel-service="Flight Booking"><span>✈</span><b>Flights</b><small>Domestic & international</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Train Booking"><span>🚆</span><b>Trains</b><small>Rail tickets</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Bus Booking"><span>🚌</span><b>Buses</b><small>AC & sleeper</small></button>
+ <button type="button" class="go-service-tile" data-travel-service="Flight Booking"><span>✈</span><b>Flights</b><small>Domestic & international</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Hotel Booking"><span>🏨</span><b>Hotels</b><small>Stay your way</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Cab Booking"><span>🚕</span><b>Cabs</b><small>Local & outstation</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Holiday Packages"><span>🏝</span><b>Holidays</b><small>Curated getaways</small></button>
@@ -2581,6 +2581,37 @@ body{padding-bottom:140px!important}
 #myOrdersPanel.ancivo-go-page *{box-sizing:border-box}
 #myOrdersPanel.ancivo-go-page .go-topbar,#myOrdersPanel.ancivo-go-page .go-hero,#myOrdersPanel.ancivo-go-page .go-booking-card,#myOrdersPanel.ancivo-go-page .go-service-grid,#myOrdersPanel.ancivo-go-page .go-promo,#myOrdersPanel.ancivo-go-page .go-trip-tools,#myOrdersPanel.ancivo-go-page .go-essentials,#myOrdersPanel.ancivo-go-page .go-status{visibility:visible}
 @media(max-width:650px){#myOrdersPanel.ancivo-go-page{margin:8px 0 18px!important;padding:11px!important;border-radius:16px!important}}
+
+/* Ancivo Go: true edge-to-edge page, no purple bleed */
+#myOrdersPanel.ancivo-go-page{
+ width:calc(100% + 36px)!important;max-width:none!important;
+ margin:0 -18px 0!important;padding:18px 18px 30px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:#070b09!important;min-height:calc(100vh - 70px)!important;
+}
+@media(max-width:650px){
+ #myOrdersPanel.ancivo-go-page{width:calc(100% + 26px)!important;margin:0 -13px 0!important;padding:14px 13px calc(28px + env(safe-area-inset-bottom))!important}
+}
+body[data-active-page="orders"]{background:#070b09!important}
+body[data-active-page="orders"]>header{background:#070b09!important;border:0!important;box-shadow:none!important}
+body[data-active-page="orders"] .mobile-bottom-nav{
+ background:#070b09!important;border-top:1px solid #163d28!important;
+ box-shadow:0 -8px 24px #0009!important
+}
+body[data-active-page="orders"] .mobile-bottom-nav>button{color:#a7b8ac!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+body[data-active-page="orders"] .mobile-bottom-nav>button.active{
+ color:#65e69a!important;background:#102b1b!important;border:1px solid #236b43!important;
+ box-shadow:0 0 14px #20bd6822!important
+}
+body[data-active-page="orders"] .mobile-bottom-nav #bottomOrders{color:#65e69a!important}
+#myOrdersPanel.ancivo-go-page .go-hero,
+#myOrdersPanel.ancivo-go-page .go-booking-card,
+#myOrdersPanel.ancivo-go-page .go-promo,
+#myOrdersPanel.ancivo-go-page .go-service-tile,
+#myOrdersPanel.ancivo-go-page .go-trip-tools button,
+#myOrdersPanel.ancivo-go-page .go-essentials button,
+#myOrdersPanel.ancivo-go-page .go-status{border-color:#203b2a!important}
+
 </style>
 </head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
