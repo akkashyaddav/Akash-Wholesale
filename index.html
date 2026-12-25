@@ -1261,6 +1261,30 @@ a{color:#c4a7ff!important}
 .ancivo-dock-wrap .upi-wordmark{font-size:13px!important}.ancivo-dock-wrap .pay-text{font-size:8px!important}
 .ancivo-dock-wrap .ancivo-tab--pay:active .pay-orb{transform:scale(.95)!important}
 @media(max-width:380px){.ancivo-dock-wrap.dock-wrapper{width:94vw!important;height:54px!important}.ancivo-dock-wrap .ancivo-tab svg{width:18px!important;height:18px!important}.ancivo-dock-wrap .ancivo-tab span.label{font-size:8px!important}.ancivo-dock-wrap .pay-orb{width:37px!important;height:37px!important;min-width:37px!important}}
+
+/* Final viewport fit for compact bottom navigation */
+.ancivo-dock-wrap.dock-wrapper{
+ left:50%!important;right:auto!important;
+ width:calc(100vw - 20px)!important;max-width:420px!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+.ancivo-dock-wrap .ancivo-dock-nav{
+ width:100%!important;min-width:0!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ padding-left:3px!important;padding-right:3px!important;
+}
+.ancivo-dock-wrap .ancivo-tab{
+ min-width:0!important;max-width:100%!important;overflow:visible!important;
+}
+.ancivo-dock-wrap .ancivo-tab span.label{
+ max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+@media(max-width:360px){
+ .ancivo-dock-wrap.dock-wrapper{width:calc(100vw - 14px)!important;height:52px!important}
+ .ancivo-dock-wrap .ancivo-tab svg{width:17px!important;height:17px!important}
+ .ancivo-dock-wrap .ancivo-tab span.label{font-size:8px!important}
+ .ancivo-dock-wrap .pay-orb{width:35px!important;height:35px!important;min-width:35px!important}
+}
 </style>
 
 </head>
