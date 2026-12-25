@@ -1853,7 +1853,7 @@ const firebaseConfig = {
     }catch(err){console.error("Order/payment failed:",err);alert("Could not continue: "+(err.message||err));button.disabled=false;button.textContent=originalLabel;}
     finally{if(chosenPayment==="COD"){button.disabled=false;button.textContent=originalLabel;}}
   };
-  $("topSearch").addEventListener("input",renderProducts);$("topSearchBtn").addEventListener("click",()=>{renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});});$("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"});}});
+  $("topSearch")?.addEventListener("input",renderProducts);$("topSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products")?.scrollIntoView({behavior:"smooth",block:"start"});}});
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   ($("voiceSearchBtn")||{}).onclick=()=>{
     if(!SpeechRecognition){$("voiceSearchStatus").textContent="आपके ब्राउज़र में Voice Search उपलब्ध नहीं है। Chrome में खोलकर कोशिश करें।";return;}
