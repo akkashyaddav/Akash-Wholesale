@@ -1762,7 +1762,7 @@ const firebaseConfig = {
   $("payBalanceAction")?.addEventListener("click",()=>{const s=$("payQuickStatus");if(s)s.textContent="For security, bank balance is not fetched inside Ancivo. Open your bank's UPI app, choose Check Balance and enter your UPI PIN only in that app.";});
   $("paySendAction")?.addEventListener("click",()=>{document.querySelector('input[name="ancivoPayMethod"][value="upi"]')?.click();const s=$("payQuickStatus");if(s)s.textContent="Enter the recipient's verified UPI ID and amount below. You will continue in your UPI app."; $("ancivoPayForm")?.scrollIntoView({behavior:"smooth",block:"start"});$("ancivoPayUpi")?.focus({preventScroll:true});});
   $("ancivoPayContinue").onclick=()=>{const method=document.querySelector('input[name="ancivoPayMethod"]:checked')?.value||"mobile",upi=$("ancivoPayUpi").value.trim(),mobile=$("ancivoPayMobile").value.trim(),amount=Number($("ancivoPayAmount").value);if(!Number.isFinite(amount)||amount<=0){$("ancivoPayStatus").textContent="कृपया सही राशि भरें।";return;}if(!upi){$("ancivoPayStatus").textContent=method==="mobile"&&/^\\d{10}$/.test(mobile)?"इस मोबाइल नंबर का UPI ऐप में सत्यापन करें और प्राप्तकर्ता का UPI ID भरें। हर ऐप में मोबाइल नंबर से सीधे भुगतान उपलब्ध नहीं है।":"भुगतान के लिए प्राप्तकर्ता का UPI ID भरें।";return;}location.href="upi://pay?pa="+encodeURIComponent(upi)+"&am="+encodeURIComponent(amount.toFixed(2))+"&cu=INR";};
-  ($("bottomOrders")||{}).onclick=openOrders;
+  ($("bottomOrders")||{}).onclick=()=>{switchTab("orders");const go=$("myOrdersPanel");if(go){go.classList.add("active");go.classList.remove("hidden");go.style.display="block";}};
   
   ($("bottomSupport")||{}).onclick=openProfile;
   ($("closeProfile")||{}).onclick=()=>switchTab("home");
@@ -2467,6 +2467,13 @@ body{padding-bottom:140px!important}
 .ancivo-go-page .go-essentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ancivo-go-page .go-essentials button{padding:11px 8px;border:1px solid #253c56;border-radius:11px;background:#0d1724;color:#dcecff;text-align:left;font-size:11px}
 .ancivo-go-page .go-status{margin:17px 2px 4px;padding:12px;border:1px solid #25374d;border-radius:12px;background:#0a111b;color:#91a8c1;font-size:10px;line-height:1.5}
 @media(max-width:370px){.ancivo-go-page{padding:9px!important}.ancivo-go-page .go-hero h3{font-size:21px}.ancivo-go-page .go-service-grid{gap:6px}.ancivo-go-page .go-service-tile{padding:9px;min-height:102px}.ancivo-go-page .go-service-tile small{font-size:8px}}
+
+/* Ancivo Go visibility safeguard: keep the Go tab visible when selected */
+#myOrdersPanel.tab-screen.active,#myOrdersPanel.active{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:60vh!important}
+#myOrdersPanel.ancivo-go-page{width:100%!important;max-width:1080px!important;margin:10px auto 24px!important;padding:12px!important;box-sizing:border-box!important}
+#myOrdersPanel.ancivo-go-page *{box-sizing:border-box}
+#myOrdersPanel.ancivo-go-page .go-topbar,#myOrdersPanel.ancivo-go-page .go-hero,#myOrdersPanel.ancivo-go-page .go-booking-card,#myOrdersPanel.ancivo-go-page .go-service-grid,#myOrdersPanel.ancivo-go-page .go-promo,#myOrdersPanel.ancivo-go-page .go-trip-tools,#myOrdersPanel.ancivo-go-page .go-essentials,#myOrdersPanel.ancivo-go-page .go-status{visibility:visible}
+@media(max-width:650px){#myOrdersPanel.ancivo-go-page{margin:8px 0 18px!important;padding:11px!important;border-radius:16px!important}}
 </style>
 </head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
