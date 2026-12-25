@@ -1287,6 +1287,45 @@ a{color:#c4a7ff!important}
 }
 </style>
 
+
+<style id="ancivo-dock-gentle-enlarge">
+/* Slightly larger dock and icons while keeping all five buttons inside mobile width */
+.ancivo-dock-wrap.dock-wrapper{
+  height:64px!important;
+  width:calc(100vw - 18px)!important;
+  max-width:430px!important;
+  border-radius:18px!important;
+}
+.ancivo-dock-wrap .ancivo-dock-nav{
+  padding-left:4px!important;
+  padding-right:4px!important;
+}
+.ancivo-dock-wrap .ancivo-tab{
+  gap:4px!important;
+}
+.ancivo-dock-wrap .ancivo-tab svg{
+  width:22px!important;
+  height:22px!important;
+  stroke-width:2!important;
+}
+.ancivo-dock-wrap .ancivo-tab span.label{
+  font-size:9.5px!important;
+  font-weight:650!important;
+}
+.ancivo-dock-wrap .pay-orb{
+  width:43px!important;
+  height:43px!important;
+  min-width:43px!important;
+  border-radius:13px!important;
+}
+@media(max-width:380px){
+  .ancivo-dock-wrap.dock-wrapper{height:60px!important;width:calc(100vw - 14px)!important}
+  .ancivo-dock-wrap .ancivo-tab svg{width:20px!important;height:20px!important}
+  .ancivo-dock-wrap .ancivo-tab span.label{font-size:9px!important}
+  .ancivo-dock-wrap .pay-orb{width:40px!important;height:40px!important;min-width:40px!important}
+}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
