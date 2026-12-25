@@ -2124,6 +2124,63 @@ body{padding-bottom:140px!important}
 .ancivo-dock-wrap .pay-orb{background:linear-gradient(155deg,#a855f7 0%,#6d28d9 52%,#3b0764 100%)!important}
 
 
+
+/* Ancivo premium dark floating dock — visual-only; keep existing tab IDs and handlers */
+.ancivo-dock-wrap.dock-wrapper{
+  position:fixed!important;left:50%!important;right:auto!important;bottom:max(16px,env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;width:min(94vw,460px)!important;height:90px!important;
+  z-index:9999!important;pointer-events:none!important;filter:none!important;
+}
+.ancivo-dock-wrap .ancivo-dock-bg{display:none!important}
+.ancivo-dock-wrap .ancivo-dock-nav{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end!important;
+  height:74px!important;padding:0 8px 8px!important;gap:0!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:28px!important;
+  background:rgba(20,22,26,.92)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.65)!important;pointer-events:auto!important;overflow:visible!important;
+}
+.ancivo-dock-wrap .ancivo-tab{
+  position:relative!important;height:100%!important;min-height:0!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+  gap:4px!important;padding:0 1px 1px!important;border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;box-shadow:none!important;
+  color:#9aa0a6!important;transform:none!important;-webkit-tap-highlight-color:transparent!important;
+}
+.ancivo-dock-wrap .ancivo-tab svg{width:24px!important;height:24px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+.ancivo-dock-wrap .ancivo-tab span.label{display:block!important;color:inherit!important;font-size:12px!important;font-weight:600!important;line-height:1!important;text-shadow:none!important;margin:0!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay),
+.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay){color:#fff!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.ancivo-dock-wrap .ancivo-tab.active:not(.ancivo-tab--pay)::after,
+.ancivo-dock-wrap .ancivo-tab.is-active:not(.ancivo-tab--pay)::after{
+  content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:-7px!important;
+  transform:translateX(-50%)!important;width:44px!important;height:5px!important;border-radius:999px!important;
+  background:#22c55e!important;box-shadow:0 0 12px rgba(34,197,94,.65)!important;
+}
+.ancivo-dock-wrap .ancivo-tab--pay{height:100%!important;justify-content:flex-end!important;align-items:center!important;padding:0 0 0!important;gap:0!important;color:#fff!important}
+.ancivo-dock-wrap .pay-orb{
+  position:relative!important;top:auto!important;left:auto!important;transform:none!important;
+  display:grid!important;place-items:center!important;align-content:center!important;gap:2px!important;
+  width:66px!important;height:66px!important;min-width:66px!important;margin:0 0 2px!important;padding:0!important;
+  border-radius:50%!important;border:4px solid #090a0d!important;
+  background:radial-gradient(circle at 30% 25%,#4f86ff,#2d6bff 70%)!important;
+  box-shadow:0 10px 26px rgba(45,107,255,.45)!important;
+}
+.ancivo-dock-wrap .pay-orb:before{display:none!important;content:none!important}
+.ancivo-dock-wrap .upi-wordmark{font-size:20px!important;font-weight:900!important;line-height:1!important;color:#fff!important;text-shadow:none!important}
+.ancivo-dock-wrap .upi-arrows i{background:#f97316!important}
+.ancivo-dock-wrap .upi-arrows b{background:#22c55e!important}
+.ancivo-dock-wrap .pay-text{font-size:12px!important;font-weight:800!important;line-height:1!important;color:#fff!important;text-shadow:none!important}
+.ancivo-dock-wrap .ancivo-tab--pay:active .pay-orb{transform:scale(.94)!important}
+.ancivo-dock-wrap .ancivo-tab--pay.active:after,.ancivo-dock-wrap .ancivo-tab--pay.is-active:after{display:none!important;content:none!important}
+.ancivo-dock-wrap #bottomHome svg,.ancivo-dock-wrap #bottomOrders svg,.ancivo-dock-wrap #bottomJobs svg,.ancivo-dock-wrap #bottomSupport svg{stroke:currentColor!important}
+@media(max-width:380px){
+ .ancivo-dock-wrap.dock-wrapper{width:94vw!important;height:88px!important}
+ .ancivo-dock-wrap .ancivo-tab span.label{font-size:11px!important}
+ .ancivo-dock-wrap .pay-orb{width:62px!important;height:62px!important;min-width:62px!important}
+}
+
 </style></head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
