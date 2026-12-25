@@ -1644,6 +1644,35 @@ body[data-active-page="orders"] .mobile-bottom-nav>button.active{
  #myOrdersPanel.ancivo-go-page .go-hero-art{font-size:74px!important;right:1%!important}
 }
 </style>
+<style id="ancivo-go-reference-layout">
+/* Refined to match the requested premium travel home screen */
+#myOrdersPanel.ancivo-go-page .go-hero{min-height:218px!important;padding:19px 17px!important;margin-bottom:15px!important;border-radius:18px!important;background:radial-gradient(ellipse at 78% 48%,#17633a 0,transparent 43%),linear-gradient(112deg,#07120b,#10291a 60%,#08130c)!important}
+#myOrdersPanel.ancivo-go-page .go-hero-copy{max-width:72%!important}
+#myOrdersPanel.ancivo-go-page .go-hero h3{font-size:clamp(28px,6.7vw,38px)!important;line-height:1.07!important}
+#myOrdersPanel.ancivo-go-page .go-hero-art{font-size:clamp(72px,18vw,112px)!important;right:3%!important;top:26%!important;opacity:.82!important}
+#myOrdersPanel.ancivo-go-page .go-booking-card{padding:13px!important;border-radius:20px!important}
+#myOrdersPanel.ancivo-go-page .go-booking-services{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:0 0 14px!important;padding:0!important}
+#myOrdersPanel.ancivo-go-page .go-booking-services button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;padding:9px 3px!important;border:1px solid transparent!important;border-radius:999px!important;background:transparent!important;color:#e9f5ed!important;font-size:11px!important;box-shadow:none!important}
+#myOrdersPanel.ancivo-go-page .go-booking-services button span{font-size:22px!important;line-height:1.1!important}
+#myOrdersPanel.ancivo-go-page .go-booking-services button.active{background:linear-gradient(135deg,#20d66c,#07883f)!important;color:#04170b!important;border-color:#27e77a!important}
+#myOrdersPanel.ancivo-go-page .go-trip-type{margin-top:0!important}
+#myOrdersPanel.ancivo-go-page .go-promo{min-height:126px!important;padding:16px!important;border-radius:18px!important;background:radial-gradient(circle at 88% 48%,#167d3d 0,transparent 40%),linear-gradient(110deg,#07170d,#0d351d 58%,#061109)!important;border:1px solid #1c9a50!important}
+#myOrdersPanel.ancivo-go-page .go-promo h3{font-size:28px!important;margin:5px 0 2px!important}
+#myOrdersPanel.ancivo-go-page .go-promo h3 b{color:#43ec82!important}
+#myOrdersPanel.ancivo-go-page .go-promo p{font-size:12px!important;margin:0!important}
+#myOrdersPanel.ancivo-go-page .go-offer-cta{display:inline-block!important;margin-top:7px!important;padding:6px 12px!important;border-radius:99px!important;background:#22d66e!important;color:#04170b!important;font-size:11px!important;font-weight:850!important}
+#myOrdersPanel.ancivo-go-page .go-service-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#myOrdersPanel.ancivo-go-page .go-service-tile[data-travel-service="Holiday Packages"]{display:none!important}
+#myOrdersPanel.ancivo-go-page .go-destination-card{min-height:118px!important;border-radius:13px!important;box-shadow:inset 0 -35px 24px #0008!important}
+#myOrdersPanel.ancivo-go-page .go-destination-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:380px){
+ #myOrdersPanel.ancivo-go-page .go-hero{min-height:198px!important}
+ #myOrdersPanel.ancivo-go-page .go-hero-copy{max-width:76%!important}
+ #myOrdersPanel.ancivo-go-page .go-hero-art{font-size:72px!important}
+ #myOrdersPanel.ancivo-go-page .go-service-tile{min-height:91px!important}
+ #myOrdersPanel.ancivo-go-page .go-destination-card{min-height:94px!important}
+}
+</style>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
@@ -1778,8 +1807,14 @@ body[data-active-page="orders"] .mobile-bottom-nav>button.active{
 <div class="pay-fields"><label class="pay-field"><span>RECIPIENT MOBILE</span><input id="ancivoPayMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label><label class="pay-field"><span>RECIPIENT UPI ID</span><input id="ancivoPayUpi" placeholder="name@bank"></label><label class="pay-field"><span>AMOUNT (INR)</span><input id="ancivoPayAmount" type="number" min="1" step="0.01" placeholder="₹ Enter amount"></label><button type="button" class="primary full pay-continue" id="ancivoPayContinue">Continue to UPI App <span>→</span></button></div><p id="ancivoPayStatus" class="muted pay-status" role="status">Choose a payment method. Your UPI app will handle the payment.</p></div>
 <div id="ancivoMyQrPanel" class="ancivo-myqr-panel hidden" role="dialog" aria-modal="true" aria-labelledby="ancivoMyQrTitle"><div class="myqr-top"><div><span class="pay-kicker">YOUR PAYMENT QR</span><h3 id="ancivoMyQrTitle">My QR</h3></div><button type="button" id="closeAncivoMyQr" aria-label="Close My QR">✕</button></div><div class="myqr-card"><div class="myqr-brand">◆ Ancivo <b>Pay</b></div><p>Scan & Pay</p><img id="ancivoMyQrImage" alt="Your UPI payment QR code" class="hidden"><div id="ancivoMyQrEmpty" class="myqr-empty">पहले Ancivo Pay Profile में अपनी सही UPI ID सेव करें। उसके बाद आपका payment QR यहाँ दिखाई देगा।</div><strong>Ancivo Pay</strong><span id="ancivoMyQrUpi" class="muted"></span><button type="button" class="primary full" id="shareAncivoMyQr">Share QR / UPI</button></div><p class="muted myqr-note">पेमेंट सीधे आपके UPI ऐप में होगा। UPI PIN कभी साझा न करें।</p></div><div class="pay-footnote">✦ Ancivo does not collect or store your UPI PIN. Recharge and bill services will appear when enabled.</div></section><section id="myOrdersPanel" class="panel tab-screen app-page orders-page ancivo-go-page">
  <div class="go-topbar"><div class="go-brand"><span class="go-brand-mark">➤</span><div><h2>Ancivo <b>Go</b></h2><small>TRAVEL · BOOK · EXPLORE</small></div></div><button type="button" class="go-icon-btn" data-go-action="notifications" aria-label="Notifications">♧</button><button type="button" class="go-icon-btn" data-go-action="support" aria-label="Travel support">☰</button></div>
- <div class="go-hero"><div class="go-hero-copy"><span>TRAVEL SMART, GO EASY</span><h3>Explore More.<br>Travel Better.</h3><p>Flights · Trains · Buses · Hotels<br>All in one place</p><button type="button" data-go-action="explore">Explore Now <span>→</span></button></div><div class="go-hero-art" aria-hidden="true">✈</div><div class="go-hero-destination" aria-hidden="true">✦</div></div>
+ <div class="go-hero"><div class="go-hero-copy"><span>TRAVEL SMART, GO EASY</span><h3>Book Your<br>Next Journey</h3><p>Flights · Trains · Buses · Hotels<br>All in one place</p><button type="button" data-go-action="explore">Explore Now <span>→</span></button></div><div class="go-hero-art" aria-hidden="true">✈</div><div class="go-hero-destination" aria-hidden="true">✦</div></div>
  <div class="go-booking-card"><div class="go-section-heading"><div><small>PLAN YOUR NEXT TRIP</small><h3>Where to?</h3></div><span class="go-live-tag">TRAVEL</span></div>
+ <div class="go-booking-services" aria-label="Choose travel service">
+ <button type="button" class="active" data-travel-service="Flight Booking"><span>✈</span>Flights</button>
+ <button type="button" data-travel-service="Train Booking"><span>🚆</span>Trains</button>
+ <button type="button" data-travel-service="Bus Booking"><span>🚌</span>Buses</button>
+ <button type="button" data-travel-service="Hotel Booking"><span>▰</span>Hotels</button>
+ </div>
  <div class="go-trip-type"><button type="button" class="active" data-trip-type="oneway">One Way</button><button type="button" data-trip-type="round">Round Trip</button><button type="button" data-trip-type="multicity">Multi-city</button></div>
  <div class="go-route-fields"><label>FROM<input id="goFrom" placeholder="Departure city" autocomplete="off"></label><button type="button" id="goSwapRoute" aria-label="Swap cities">⇅</button><label>TO<input id="goTo" placeholder="Destination city" autocomplete="off"></label></div>
  <div class="go-date-fields"><label>DEPARTURE<input id="goDepartDate" type="date"></label><label id="goReturnWrap" class="hidden">RETURN<input id="goReturnDate" type="date"></label><label>TRAVELLERS<select id="goTravellers"><option>1 Adult</option><option>2 Adults</option><option>3 Adults</option><option>4 Adults</option><option>5+ Adults</option></select></label></div>
@@ -1793,7 +1828,7 @@ body[data-active-page="orders"] .mobile-bottom-nav>button.active{
  <button type="button" class="go-service-tile" data-travel-service="Cab Booking"><span>🚕</span><b>Cabs</b><small>Local & outstation</small></button>
  <button type="button" class="go-service-tile" data-travel-service="Holiday Packages"><span>🏝</span><b>Holidays</b><small>Curated getaways</small></button>
  </div>
- <div class="go-promo"><div><small>ANCIVO GO EXCLUSIVE</small><h3>Make every trip<br>more memorable.</h3><p>Discover destinations and travel inspiration.</p></div><span class="go-promo-art">🌍</span></div>
+ <div class="go-promo"><div><small>SPECIAL TRAVEL OFFER</small><h3>Flat <b>10% OFF</b></h3><p>on Flights &amp; Hotels</p><span class="go-offer-cta">Explore offers →</span></div><span class="go-promo-art">🌍</span></div>
  <div class="go-section-heading go-destinations-heading"><div><small>EXPLORE THE WORLD</small><h3>Popular Destinations</h3></div><button type="button" data-go-action="destinations">View all →</button></div>
  <div class="go-destination-grid">
   <div class="go-destination-card go-destination-delhi" aria-label="Delhi"><span>🇮🇳</span><b>Delhi</b></div>
