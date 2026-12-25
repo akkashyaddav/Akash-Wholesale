@@ -1399,7 +1399,54 @@ a{color:#c4a7ff!important}
 .ancivo-pay-premium .ap-info{display:flex;align-items:center;gap:12px;margin:17px 0;padding:12px;border:1px solid #285d91;border-radius:15px;background:#101b29}.ancivo-pay-premium .ap-info>i{font-size:25px;color:#4dbaff}.ancivo-pay-premium .ap-info div{display:grid;gap:3px}.ancivo-pay-premium .ap-info b{font-size:12px}.ancivo-pay-premium .ap-info small{font-size:10px;color:#adbbcd}
 .ancivo-pay-premium .pay-details-card{background:#0d131d!important;border:1px solid #334256!important;border-radius:18px!important;padding:14px!important;margin-top:16px}.ancivo-pay-premium .pay-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.ancivo-pay-premium .pay-method-card{padding:9px!important;background:#141d29!important;border-color:#34465b!important;border-radius:12px!important}.ancivo-pay-premium .pay-method-copy b{font-size:10px}.ancivo-pay-premium .pay-method-copy small{font-size:9px}.ancivo-pay-premium .pay-fields{display:grid;gap:10px}.ancivo-pay-premium .pay-field input{background:#080d14!important;color:white!important;border:1px solid #3b4a5d!important;border-radius:10px!important}.ancivo-pay-premium .pay-continue{min-height:46px;border-radius:12px!important;background:linear-gradient(90deg,#0877df,#24aaff)!important}.ancivo-pay-premium .pay-footnote{font-size:10px;color:#a4b2c4;margin:13px 2px;line-height:1.5}
 @media(max-width:380px){.ancivo-pay-premium{padding:10px!important}.ancivo-pay-premium .ap-card{flex-basis:88px;min-height:112px}.ancivo-pay-premium .ap-hero h3{font-size:21px}.ancivo-pay-premium .ap-actions,.ancivo-pay-premium .ap-services{gap:5px}}
-</style></head>
+</style>
+<style id="ancivo-pay-profile-edge-polish">
+/* Ancivo Pay: remove the purple glow and keep the same metallic-black canvas */
+#scanPanel.ancivo-pay-premium{
+  background:#090b0e!important;
+  background-image:linear-gradient(180deg,#101317 0%,#090b0e 42%,#07090c 100%)!important;
+}
+#scanPanel .ap-hero{background:linear-gradient(120deg,#20252b 0%,#11151a 58%,#090c10 100%)!important;border-color:#30363e!important}
+#scanPanel .ap-title,#scanPanel .ap-services{color:#f1f3f5}
+#scanPanel .ap-services>div{background:linear-gradient(145deg,#1b2026,#0d1115)!important;border-color:#30363e!important}
+/* Profile screen: full-width sections without enclosing card borders */
+#profilePanel.profile-page{
+  width:calc(100% + 36px)!important;max-width:none!important;
+  margin:0 -18px!important;padding:0 18px 30px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#090b0e!important;
+}
+#profilePanel .profile-group,
+#profilePanel .service-profile-view,
+#profilePanel .admin-access-card{
+  width:calc(100% + 36px)!important;margin-left:-18px!important;margin-right:-18px!important;
+  padding:18px!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:#101419!important;
+}
+#profilePanel .profile-group+.profile-group{border-top:1px solid #ffffff12!important}
+#payServiceProfile .pay-profile-identity,
+#payServiceProfile #payProfileDetails{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  margin-left:-18px!important;margin-right:-18px!important;padding:18px!important;
+}
+#payServiceProfile .pay-profile-grid{gap:0!important}
+#payServiceProfile .pay-profile-grid button{
+  min-height:78px!important;border:0!important;border-radius:0!important;
+  border-bottom:1px solid #ffffff12!important;box-shadow:none!important;
+  background:transparent!important;padding:12px 8px!important;
+}
+#payServiceProfile .pay-profile-grid button:nth-child(odd){border-right:1px solid #ffffff12!important}
+@media(max-width:650px){
+  #scanPanel.ancivo-pay-premium{width:calc(100% + 30px)!important;margin-left:-15px!important;margin-right:-15px!important;padding:14px 15px 24px!important}
+  #scanPanel .pay-front-actions{margin-left:-15px!important;margin-right:-15px!important}
+  #profilePanel.profile-page{width:calc(100% + 30px)!important;margin-left:-15px!important;margin-right:-15px!important;padding:0 15px 28px!important}
+  #profilePanel .profile-group,#profilePanel .service-profile-view,#profilePanel .admin-access-card{
+    width:calc(100% + 30px)!important;margin-left:-15px!important;margin-right:-15px!important;padding:16px 15px!important
+  }
+  #payServiceProfile .pay-profile-identity,#payServiceProfile #payProfileDetails{margin-left:-15px!important;margin-right:-15px!important;padding:16px 15px!important}
+}
+</style>
+</head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
