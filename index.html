@@ -2174,7 +2174,7 @@ const firebaseConfig = {
       if(appliedCoupon){try{await updateDoc(doc(db,"coupons",appliedCoupon.id),{usedCount:increment(1)});}catch(e){console.warn("Coupon usage counter could not be updated",e);}}
       appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";
       Object.keys(cart).forEach(id=>delete cart[id]);renderCart();
-      alert(chosenPayment==="COD"?"Your COD order has been saved. WhatsApp will open; tap Send to share the order.":"Payment verified and order saved. WhatsApp will open; tap Send to share the order.");
+      alert(chosenPayment==="COD"?"Your COD order has been saved. WhatsApp will open; tap Send to share the order.":chosenPayment==="UPI"?"Your order is saved as UPI payment pending verification. Admin will confirm only after checking the merchant account.":"Payment verified and order saved. WhatsApp will open; tap Send to share the order.");
       window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
       loadMyOrders();
     };
@@ -2186,9 +2186,10 @@ const firebaseConfig = {
       }else if(chosenPayment==="UPI"){
         const merchantUpi="akashyadav777575.rzp@rxairtel";
         const upiUrl="upi://pay?pa="+encodeURIComponent(merchantUpi)+"&pn="+encodeURIComponent("Aakash Yadav")+"&am="+encodeURIComponent(total.toFixed(2))+"&cu=INR&tn="+encodeURIComponent("Ancivo Order");
+        button.textContent="Saving UPI order...";
+        await saveOrder({paymentMethod:"UPI",paymentStatus:"pending_verification",paymentGateway:"Razorpay Merchant UPI",paymentReference:""});
         button.textContent="Opening UPI app...";
         window.location.href=upiUrl;
-        await saveOrder({paymentMethod:"UPI",paymentStatus:"pending_verification",paymentGateway:"Razorpay Merchant UPI",paymentReference:""});
       }else{
         if(!window.Razorpay)throw new Error("Razorpay Checkout did not load. Refresh the page and try again.");
         button.textContent="Creating payment...";
