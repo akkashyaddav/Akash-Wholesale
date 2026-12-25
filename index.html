@@ -1326,6 +1326,40 @@ a{color:#c4a7ff!important}
 }
 </style>
 
+
+<style id="ancivo-dock-edge-fit">
+/* Dock fills the remaining side and bottom gaps; slightly larger navigation icons */
+.ancivo-dock-wrap.dock-wrapper{
+  left:0!important;right:0!important;
+  bottom:0!important;
+  transform:none!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  height:calc(68px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  box-sizing:border-box!important;
+  border-radius:18px 18px 0 0!important;
+}
+.ancivo-dock-wrap .ancivo-dock-nav{
+  width:100%!important;height:100%!important;
+  min-width:0!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  padding-left:6px!important;padding-right:6px!important;
+  box-sizing:border-box!important;
+}
+.ancivo-dock-wrap .ancivo-tab svg{
+  width:24px!important;height:24px!important;
+  stroke-width:2.05!important;
+}
+.ancivo-dock-wrap .pay-orb{
+  width:45px!important;height:45px!important;min-width:45px!important;
+}
+@media(max-width:380px){
+  .ancivo-dock-wrap.dock-wrapper{height:calc(64px + env(safe-area-inset-bottom,0px))!important}
+  .ancivo-dock-wrap .ancivo-tab svg{width:22px!important;height:22px!important}
+  .ancivo-dock-wrap .pay-orb{width:42px!important;height:42px!important;min-width:42px!important}
+}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
