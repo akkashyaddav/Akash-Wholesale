@@ -2559,7 +2559,7 @@ const firebaseConfig = {
 
   const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??p.retailPrice??0):(p.retailPrice??p.price??p.wholesalePrice??0));
   const priceForQty=(p,store,qty=1)=>{const base=priceFor(p,store),min=Number(p.bulkMinQty||0),bulk=Number(store==="wholesale"?p.wholesaleBulkPrice:p.retailBulkPrice);return min>1&&qty>=min&&Number.isFinite(bulk)&&bulk>0?bulk:base;};
-  const visibleIn=(p,store)=>true;
+  const visibleIn=(p,store)=>{const visibility=String(p?.visibility||"both").toLowerCase();return visibility==="both"||visibility===store;};
   $("year").textContent=new Date().getFullYear();
   function setStore(store){
     currentStore=store;
