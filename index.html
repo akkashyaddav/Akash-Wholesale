@@ -2040,7 +2040,7 @@ const firebaseConfig = {
     if(activeId)$(activeId).classList.add("active");
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
-    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Wholesale Partner Hub"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Go","Orders & Delivery"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
+    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Go","Orders & Delivery"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
     const headerInfo=headerNames[tab]||headerNames.home;
     const headerTitle=$("appHeaderTitle"),headerTag=$("appHeaderTag");
     if(headerTitle)headerTitle.textContent=headerInfo[0];
@@ -2059,7 +2059,7 @@ const firebaseConfig = {
   
   try{if(!history.state||!history.state.awTab)history.replaceState({awTab:"home"},"",location.pathname+location.search+location.hash);}catch(e){}
   ($("homeCartCheckout")||{}).onclick=openCart;($("homeFloatingCart")||{}).onclick=e=>{if(e.target.id!=="homeCartCheckout")openCart();};($("homeFloatingCart")||{}).onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openCart();};
-  ($("bottomHome")||{}).onclick=()=>switchTab("home");
+  ($("bottomHome")||{}).onclick=()=>{setStore("retail");switchTab("home");};
   ($("bottomScan")||{}).onclick=()=>switchTab("scan");
   let scanStream=null,scanFrame=null,scanDetector=null,scanActive=false;
   async function stopScanner(){
