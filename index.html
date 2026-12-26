@@ -1955,6 +1955,21 @@ main > #scanPanel.wholesale-page .wh-page{
   main > #scanPanel.wholesale-page .wh-page{padding:18px 18px 36px!important}
 }
 
+
+/* Final mobile fit: Wholesale uses the same usable viewport width as Shop */
+@media(max-width:700px){
+  main > #scanPanel.wholesale-page{
+    width:100vw!important;max-width:100vw!important;
+    margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+    padding:0!important;border-left:0!important;border-right:0!important;
+    border-radius:0!important;box-sizing:border-box!important;overflow-x:clip!important;
+  }
+  main > #scanPanel.wholesale-page .wh-page{
+    width:100%!important;max-width:none!important;margin:0!important;
+    padding:14px 20px 34px!important;box-sizing:border-box!important;
+  }
+}
+
 </style>
 </head>
 <body class="auth-initializing">
@@ -2262,20 +2277,26 @@ const firebaseConfig = {
   $("year").textContent=new Date().getFullYear();
   function setStore(store){
     currentStore=store;
-    $("wholesaleBtn").classList.toggle("active",store==="wholesale");$("retailBtn").classList.toggle("active",store==="retail");
-    $("catalogTitle").textContent=store==="wholesale"?"Wholesale Partner Products":"Featured Products";
-    if($("cartStoreName"))$("cartStoreName").textContent=store==="wholesale"?"Wholesale Partner":"Shopping";
-    $("topSearch").value="";activeCategoryFilter="";renderHomeCategoryChips();renderProducts();renderCart();
+    const wholesaleToggle=$("wholesaleBtn"),retailToggle=$("retailBtn");
+    if(wholesaleToggle)wholesaleToggle.classList.toggle("active",store==="wholesale");
+    if(retailToggle)retailToggle.classList.toggle("active",store==="retail");
+    const catalogTitle=$("catalogTitle");if(catalogTitle)catalogTitle.textContent=store==="wholesale"?"Wholesale Partner Products":"Featured Products";
+    const cartStoreName=$("cartStoreName");if(cartStoreName)cartStoreName.textContent=store==="wholesale"?"Wholesale Partner":"Shopping";
+    const topSearch=$("topSearch");if(topSearch)topSearch.value="";
+    activeCategoryFilter="";
+    if(typeof renderHomeCategoryChips==="function")renderHomeCategoryChips();
+    if(typeof renderProducts==="function")renderProducts();
+    if(typeof renderCart==="function")renderCart();
   }
   ($("wholesaleBtn")||{}).onclick=()=>setStore("wholesale");($("retailBtn")||{}).onclick=()=>setStore("retail");
   function switchTab(tab,options={}){
     const ids={home:"homePanel",category:"categoryPanel",scan:"scanPanel",cart:"orderPanel",orders:"myOrdersPanel",jobs:"jobsPanel",profile:"profilePanel",adminLogin:"loginPanel",admin:"adminPanel"};
     if(!ids[tab])tab="home";
     if(tab==="scan"){currentStore="wholesale";renderWholesaleCatalog();}
-    Object.entries(ids).forEach(([key,id])=>$(id).classList.toggle("active",key===tab));
-    ["bottomHome","bottomOrders","bottomSupport","bottomScan","bottomJobs"].forEach(id=>$(id).classList.remove("active"));
-    const activeId={home:"bottomHome",category:"bottomScan",scan:"bottomScan",orders:"bottomOrders",jobs:"bottomJobs",profile:"bottomSupport"}[tab];
-    if(activeId)$(activeId).classList.add("active");
+    Object.entries(ids).forEach(([key,id])=>{const panel=$(id);if(panel){panel.classList.toggle("active",key===tab);if(key===tab)panel.classList.remove("hidden");}});
+    ["bottomHome","bottomOrders","bottomSupport","bottomScan","bottomJobs"].forEach(id=>{const button=$(id);if(button)button.classList.remove("active","is-active");});
+    const activeId={home:"bottomHome",category:"bottomHome",scan:"bottomScan",orders:"bottomOrders",jobs:"bottomJobs",profile:"bottomSupport"}[tab];
+    if(activeId){const button=$(activeId);if(button){button.classList.add("active","is-active");}}
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
     const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Go","Orders & Delivery"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
