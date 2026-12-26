@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Shop everyday essentials and wholesale products at Akash Wholesale. Easy ordering and customer support.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Shop everyday essentials, wholesale products, travel, jobs and payments with Ancivo.">
 <meta name="theme-color" content="#05070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ancivo"><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg"><link rel="apple-touch-icon" href="./icons/icon.svg"><title>Ancivo</title>
 <style>
 :root{--navy:#102a43;--green:#087e5b;--ink:#172b3a;--muted:#687887;--line:#e6ebf2;--bg:#f5f7fb}
@@ -3600,7 +3600,7 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
     if(!isAdmin)return;
     const saveMode=e.target.closest("[data-save-invoice-mode]");if(saveMode){const id=saveMode.dataset.saveInvoiceMode,mode=$("[data-invoice-mode='"+CSS.escape(id)+"']").value;saveMode.disabled=true;try{await updateDoc(doc(db,"orders",id),{invoiceMode:mode});const rec=adminOrderRecords.find(x=>x.id===id);if(rec)rec.invoiceMode=mode;$("ordersLoadStatus").textContent="Invoice setting saved.";}catch(err){alert("Could not save: "+err.message);}finally{saveMode.disabled=false;}return;}
     const issue=e.target.closest("[data-issue-invoice]");if(issue){const id=issue.dataset.issueInvoice;issue.disabled=true;try{await issueOrderInvoice(id);renderOrderDetails(id);printOrderInvoice(id);}catch(err){alert("Invoice error: "+err.message);}finally{issue.disabled=false;}return;}
-    const notify=e.target.closest("[data-send-status-whatsapp]");if(notify){const rec=adminOrderRecords.find(x=>x.id===notify.dataset.sendStatusWhatsapp);if(!rec)return;const phone=String(rec.phone||"").replace(/\D/g,"");if(phone.length<10){alert("Customer mobile number is not valid.");return;}const msg="Hello "+(rec.name||"Customer")+", your Akash Wholesale order #"+rec.id.slice(0,8)+" is now: "+(rec.status||"Pending")+". Order total: ₹"+money(rec.total)+". Thank you.";window.open("https://wa.me/"+(phone.length===10?"91"+phone:phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");return;}
+    const notify=e.target.closest("[data-send-status-whatsapp]");if(notify){const rec=adminOrderRecords.find(x=>x.id===notify.dataset.sendStatusWhatsapp);if(!rec)return;const phone=String(rec.phone||"").replace(/\D/g,"");if(phone.length<10){alert("Customer mobile number is not valid.");return;}const msg="Hello "+(rec.name||"Customer")+", your Ancivo order #"+rec.id.slice(0,8)+" is now: "+(rec.status||"Pending")+". Order total: ₹"+money(rec.total)+". Thank you.";window.open("https://wa.me/"+(phone.length===10?"91"+phone:phone)+"?text="+encodeURIComponent(msg),"_blank","noopener");return;}
     const action=e.target.closest("[data-payment-action]");
     if(!action)return;
     const orderId=action.dataset.orderId,decision=action.dataset.paymentAction;
