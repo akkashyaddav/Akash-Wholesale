@@ -2793,7 +2793,8 @@ const firebaseConfig = {
       appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";
       Object.keys(cart).forEach(id=>delete cart[id]);renderCart();
       alert(chosenPayment==="COD"?"Your COD order has been saved. WhatsApp will open; tap Send to share the order.":"Payment verified and order saved. WhatsApp will open; tap Send to share the order.");
-      const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);\n      if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.location.replace(whatsappUrl);}catch(navError){whatsappWindow.location.href=whatsappUrl;}}else{window.location.href=whatsappUrl;}
+      const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+      if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.location.replace(whatsappUrl);}catch(navError){whatsappWindow.location.href=whatsappUrl;}}else{window.location.href=whatsappUrl;}
       loadMyOrders();
     };
     button.disabled=true;
