@@ -2285,6 +2285,7 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!imp
 <input id="customerState" type="text" autocomplete="address-level1" placeholder="State *">
 <input id="customerPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="PIN Code *">
 </div>
+<input id="customerLoginMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Mobile number *">
 <input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
 <input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
 <input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
@@ -3674,12 +3675,14 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
       if(password!==confirmPassword){setCustomerAuthMessage("Password and confirm password do not match.");return null;}
       return {email,password,name,mobile,address};
     }
-    return {email,password};
+    const mobile=$("customerLoginMobile").value.replace(/[^0-9]/g,"");
+    if(mobile.length!==10 || !"6789".includes(mobile.charAt(0))){setCustomerAuthMessage("Enter the same 10-digit mobile number used when creating your account.");return null;}
+    return {email,password,mobile};
   }
   ($("customerLogin")||{}).onclick=async()=>{
     const credentials=customerCredentials();if(!credentials)return;
     $("customerLogin").disabled=true;setCustomerAuthMessage("Signing in...");
-    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);const tracked=await recordCustomerSignIn(result.user,false);if(!tracked)setCustomerAuthMessage("Signed in successfully, but activity tracking is waiting for Firestore Rules setup.");}
+    try{const result=await signInWithEmailAndPassword(auth,credentials.email,credentials.password);const profile=await getDoc(doc(db,"customerProfiles",result.user.uid));const savedMobile=String(profile.exists()?profile.data().mobile||"": "").replace(/[^0-9]/g,"");if(savedMobile&&savedMobile!==credentials.mobile){await signOut(auth);setCustomerAuthMessage("Mobile number does not match this account. Please check it and try again.");return;}const tracked=await recordCustomerSignIn(result.user,false);if(!tracked)setCustomerAuthMessage("Signed in successfully, but activity tracking is waiting for Firestore Rules setup.");}
     catch(err){const messages={"auth/invalid-credential":"Email or password is incorrect.","auth/user-not-found":"No account found. Please create an account first.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/network-request-failed":"Network error. Check your internet connection."};setCustomerAuthMessage(messages[err.code]||("Sign in failed: "+(err.code||err.message)));}
     finally{$("customerLogin").disabled=false;}
   };
