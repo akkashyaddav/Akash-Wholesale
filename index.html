@@ -2233,10 +2233,10 @@ body[data-active-page="profile"]>header .head{
 }
 #appHeaderTitle{font-size:21px!important;line-height:1.2!important;margin:0!important;font-weight:850!important;letter-spacing:-.3px!important}
 #appHeaderTag{font-size:10px!important;line-height:1.3!important;margin-top:4px!important;letter-spacing:.45px!important}
-/* The Travels page uses the same global banner; remove its oversized duplicate green sub-banner. */
-body[data-active-page="orders"] #myOrdersPanel .go-topbar{display:none!important}
+/* Keep the Ancivo Travels brand title visible above the travel hero. */
+body[data-active-page="orders"] #myOrdersPanel .go-topbar{display:flex!important}
 body[data-active-page="orders"] #myOrdersPanel .go-topbar:before,
-body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!important;content:none!important}
+body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!important}
 @media(max-width:650px){
   body[data-active-page="home"]>header,
   body[data-active-page="category"]>header,
