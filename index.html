@@ -2863,6 +2863,67 @@ body[data-active-page="orders"] .mobile-bottom-nav #bottomOrders{color:#65e69a!i
 #myOrdersPanel.ancivo-go-page .go-status{border-color:#203b2a!important}
 
 </style>
+
+<style id="ancivo-nav-and-wholesale-edge-fix">
+/* Keep the five main destinations visible on every customer-facing section. */
+body[data-active-page="orders"],
+body[data-active-page="scan"]{padding-bottom:104px!important}
+body[data-active-page="orders"] .ancivo-dock-wrap,
+body[data-active-page="scan"] .ancivo-dock-wrap,
+body[data-active-page="orders"] .dock-wrapper,
+body[data-active-page="scan"] .dock-wrapper{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body[data-active-page="orders"] .mobile-bottom-nav,
+body[data-active-page="scan"] .mobile-bottom-nav{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+}
+body[data-active-page="orders"] .ancivo-dock-wrap{z-index:99999!important}
+body[data-active-page="scan"] .ancivo-dock-wrap{z-index:99999!important}
+
+/* Wholesale: full-width, edge-to-edge layout; remove the outer frame. */
+body[data-active-page="scan"] main{
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+}
+body[data-active-page="scan"] #scanPanel.wholesale-page,
+#scanPanel.wholesale-page.active{
+ display:block!important;visibility:visible!important;
+ width:100vw!important;max-width:none!important;margin:0!important;
+ padding:0 0 112px!important;border:0!important;border-radius:0!important;
+ outline:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#scanPanel.wholesale-page .wh-page{
+ width:100%!important;max-width:none!important;margin:0!important;
+ padding:14px 0 28px!important;
+}
+#scanPanel.wholesale-page .wh-welcome,
+#scanPanel.wholesale-page .wh-search-row,
+#scanPanel.wholesale-page .wh-section-head,
+#scanPanel.wholesale-page .wh-category-grid,
+#scanPanel.wholesale-page .wh-benefits,
+#scanPanel.wholesale-page .wh-catalog-head,
+#scanPanel.wholesale-page .wh-products-grid,
+#scanPanel.wholesale-page .wholesale-help{
+ margin-left:0!important;margin-right:0!important;
+}
+#scanPanel.wholesale-page .wh-welcome{
+ border-left:0!important;border-right:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+#scanPanel.wholesale-page .wh-search-row{border-radius:0!important}
+#scanPanel.wholesale-page .wh-category-grid,
+#scanPanel.wholesale-page .wh-products-grid{width:100%!important}
+#scanPanel.wholesale-page .wh-category-tile{
+ border-left:0!important;border-right:0!important;border-radius:0!important;
+}
+@media(max-width:650px){
+ body[data-active-page="scan"] #scanPanel.wholesale-page,
+ #scanPanel.wholesale-page.active{width:100vw!important;margin:0!important}
+ #scanPanel.wholesale-page .wh-page{padding:10px 0 24px!important}
+ #scanPanel.wholesale-page .wh-welcome{padding:19px 14px!important}
+ #scanPanel.wholesale-page .wh-search-row{margin-left:0!important;margin-right:0!important}
+}
+</style>
 </head><body><h1>AKASH WHOLESALE</h1><h2>Sales Invoice</h2>
       <p><b>Invoice:</b> ${safe(o.invoiceNumber)} &nbsp; <b>Order:</b> #${safe(orderId.slice(0,8))}</p>
       <p><b>Customer:</b> ${safe(o.name||"—")}<br><b>Mobile:</b> ${safe(o.phone||"—")}<br><b>Email:</b> ${safe(o.customerEmail||"—")}<br><b>Address:</b> ${safe(o.deliveryAddress||"—")}</p>
