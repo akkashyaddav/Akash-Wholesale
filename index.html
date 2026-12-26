@@ -2773,6 +2773,9 @@ const firebaseConfig = {
     const chosenPayment=document.querySelector('input[name="paymentMethod"]:checked')?.value||"";
     if(chosenPayment!=="COD"&&chosenPayment!=="Razorpay")return alert("Please select Cash on Delivery or Razorpay.");
     const button=$("sendOrder"),originalLabel=button.textContent;
+    /* Reserve the WhatsApp tab during the real tap, before Firestore/Razorpay awaits; browsers block popups opened after async work. */
+    let whatsappWindow=null;
+    try{whatsappWindow=window.open("about:blank","_blank");if(whatsappWindow){whatsappWindow.document.title="Opening WhatsApp...";whatsappWindow.document.body.innerHTML="<p style=\"font:16px Arial;padding:24px\">Your order is being processed. WhatsApp will open here...</p>";}}catch(popupError){console.warn("WhatsApp tab could not be pre-opened; same-tab fallback will be used.",popupError);}
     const orderData={
       customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
       deliveryAddress:delivery.address,
@@ -2790,7 +2793,7 @@ const firebaseConfig = {
       appliedCoupon=null;$("couponApplyCode").value="";$("couponApplyStatus").textContent="";
       Object.keys(cart).forEach(id=>delete cart[id]);renderCart();
       alert(chosenPayment==="COD"?"Your COD order has been saved. WhatsApp will open; tap Send to share the order.":"Payment verified and order saved. WhatsApp will open; tap Send to share the order.");
-      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+      const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);\n      if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.location.replace(whatsappUrl);}catch(navError){whatsappWindow.location.href=whatsappUrl;}}else{window.location.href=whatsappUrl;}
       loadMyOrders();
     };
     button.disabled=true;
@@ -2820,14 +2823,14 @@ const firebaseConfig = {
             }catch(err){console.error("Payment verification/order save failed:",err);alert("Payment was made but order confirmation failed. Contact WhatsApp support with Payment ID: "+payment.razorpay_payment_id+". Error: "+(err.message||err));}
             finally{button.disabled=false;button.textContent=originalLabel;}
           },
-          modal:{ondismiss:function(){button.disabled=false;button.textContent=originalLabel;}},
+          modal:{ondismiss:function(){if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.close();}catch(closeError){}}button.disabled=false;button.textContent=originalLabel;}},
           notes:{customer_uid:currentUser.uid,store:currentStore}
         };
         const checkout=new Razorpay(options);
         checkout.on("payment.failed",function(response){button.disabled=false;button.textContent=originalLabel;alert("Payment failed: "+(response.error?.description||"Please try again."));});
         checkout.open();
       }
-    }catch(err){console.error("Order/payment failed:",err);alert("Could not continue: "+(err.message||err));button.disabled=false;button.textContent=originalLabel;}
+    }catch(err){if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.close();}catch(closeError){}}console.error("Order/payment failed:",err);alert("Could not continue: "+(err.message||err));button.disabled=false;button.textContent=originalLabel;}
     finally{if(chosenPayment==="COD"){button.disabled=false;button.textContent=originalLabel;}}
   };
   $("topSearch")?.addEventListener("input",renderProducts);$("topSearch")?.addEventListener("keydown",e=>{if(e.key==="Enter"){renderProducts();$("products")?.scrollIntoView({behavior:"smooth",block:"start"});}});
