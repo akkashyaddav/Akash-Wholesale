@@ -3150,7 +3150,8 @@ body[data-active-page="orders"] .mobile-bottom-nav{border:0!important;outline:0!
     if(dashboardMode){loadDashboard();return;}
     if(stockMode){loadStockRows();return;}
     if(couponsMode){loadCoupons();return;}if(returnsMode){loadReturnRequests();return;}
-    $("adminHeading").textContent="Product Management";\n     const list=products;
+    $("adminHeading").textContent="Product Management";
+     const list=products;
     $("adminHeading").textContent="Product Management";
     document.querySelectorAll("[data-product-store]").forEach(x=>x.classList.toggle("active",x.dataset.productStore===productStoreView));
     $("adminProducts").innerHTML=list.length?list.map(p=>{const v=p.visibility||"both",wp=p.wholesalePrice??p.price??"—",rp=p.retailPrice??p.price??"—";return "<div class='adminrow'><div><b>"+safe(p.name)+"</b><div class='muted'>"+(v==="both"?"Both Stores":v==="wholesale"?"Wholesale Only":"Retail Only")+" • W: ₹"+money(wp==="—"?0:wp)+" • R: ₹"+money(rp==="—"?0:rp)+" • Stock: "+(p.stock??"Not set")+"</div></div><button data-edit='"+safe(p.id)+"'>Edit</button><button class='danger' data-del='"+safe(p.id)+"'>Delete</button></div>"}).join(""):"No products in this section yet.";
