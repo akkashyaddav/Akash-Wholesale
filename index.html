@@ -1757,6 +1757,62 @@ body[data-active-page="orders"] #myOrdersPanel.ancivo-go-page{display:block!impo
 @media(min-width:700px){#myOrdersPanel.ancivo-go-page .go-hero,#myOrdersPanel.ancivo-go-page .go-booking-card{max-width:980px!important;margin-left:auto!important;margin-right:auto!important}#myOrdersPanel.ancivo-go-page .go-service-grid,#myOrdersPanel.ancivo-go-page .go-trip-tools,#myOrdersPanel.ancivo-go-page .go-essentials,#myOrdersPanel.ancivo-go-page .go-destination-grid{max-width:980px!important;margin-left:auto!important;margin-right:auto!important}#myOrdersPanel.ancivo-go-page .go-service-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 @media(max-width:380px){#myOrdersPanel.ancivo-go-page .go-booking-services{gap:5px!important}#myOrdersPanel.ancivo-go-page .go-booking-services button{font-size:10px!important}#myOrdersPanel.ancivo-go-page .go-service-grid{gap:7px!important}#myOrdersPanel.ancivo-go-page .go-service-tile{min-height:91px!important}}
 </style>
+
+<style id="ancivo-final-dock-and-wholesale-fix">
+/* Keep the five-tab dock visible on every app page, including Go and Wholesale. */
+.ancivo-dock-wrap.dock-wrapper,
+.ancivo-dock-wrap,
+body[data-active-page="scan"] .ancivo-dock-wrap,
+body[data-active-page="orders"] .ancivo-dock-wrap,
+body[data-active-page="jobs"] .ancivo-dock-wrap,
+body[data-active-page="profile"] .ancivo-dock-wrap,
+body[data-active-page="cart"] .ancivo-dock-wrap,
+body[data-active-page="category"] .ancivo-dock-wrap{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;z-index:99999!important;
+}
+.ancivo-dock-wrap .ancivo-dock-nav,
+.ancivo-dock-wrap .mobile-bottom-nav{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+}
+body[data-active-page="scan"] .dock-wrapper,
+body[data-active-page="scan"] .ancivo-dock-wrap,
+body[data-active-page="orders"] .dock-wrapper,
+body[data-active-page="orders"] .ancivo-dock-wrap{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+/* Wholesale uses the same graphite-black and brushed-metal palette as Ancivo Pay. */
+#scanPanel.wholesale-page,
+#scanPanel.ancivo-pay-premium{
+  background:radial-gradient(ellipse at 85% 2%,#34383e 0,#17191d 34%,#0a0b0d 76%)!important;
+  color:#f5f6f7!important;border:0!important;border-radius:0!important;
+}
+#scanPanel .wholesale-hub{
+  background:radial-gradient(circle at 85% 10%,#555b6340,transparent 42%),linear-gradient(145deg,#22262b,#0b0d10)!important;
+  border:1px solid #45484d!important;border-radius:18px!important;color:#f5f6f7!important;
+}
+#scanPanel .wholesale-hub .wholesale-mark{
+  background:linear-gradient(145deg,#aeb4bb,#555b63)!important;color:#17191d!important;
+  box-shadow:0 8px 22px #0008!important;
+}
+#scanPanel .wholesale-hub .wholesale-points div{
+  background:linear-gradient(145deg,#22252a,#111316)!important;border:1px solid #454a50!important;
+}
+#scanPanel .wholesale-hub .wholesale-points b{color:#e1e4e7!important}
+#scanPanel .wholesale-hub .wholesale-points small,
+#scanPanel .wholesale-hub p{color:#b9bec4!important}
+#scanPanel .wholesale-hub .wholesale-cta{
+  background:linear-gradient(145deg,#777d84,#30353b)!important;color:#fff!important;
+}
+#scanPanel.wholesale-page .wh-category-tile.active,
+#scanPanel.wholesale-page .wh-active-filter{
+  background:linear-gradient(145deg,#4b5159,#24282d)!important;border-color:#8b929a!important;color:#fff!important;
+}
+@media(max-width:600px){
+  .ancivo-dock-wrap.dock-wrapper{bottom:max(8px,env(safe-area-inset-bottom))!important}
+  body[data-active-page="scan"],body[data-active-page="orders"]{padding-bottom:105px!important}
+}
+</style>
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
