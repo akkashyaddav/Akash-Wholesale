@@ -1190,6 +1190,38 @@ body[data-active-page="scan"] #scanPanel [style*="#a855f7"],
 body[data-active-page="scan"] #scanPanel [style*="#8b5cf6"],
 body[data-active-page="scan"] #scanPanel [style*="purple"]{color:var(--page-brand)!important;border-color:var(--page-brand)!important}
 
+
+
+/* Final polish: consistent outline-only selected dock tab and brand headers */
+.mobile-bottom-nav .dock-item.active,
+.mobile-bottom-nav .dock-item.is-active{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body[data-active-page="home"] #bottomHome.active,
+body[data-active-page="home"] #bottomHome.is-active,
+body[data-active-page="category"] #bottomHome.active,
+body[data-active-page="category"] #bottomHome.is-active{border:1.5px solid #a855f7!important;color:#e6ceff!important}
+body[data-active-page="orders"] #bottomOrders.active,
+body[data-active-page="orders"] #bottomOrders.is-active{border:1.5px solid #18c875!important;color:#baf5d2!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+body[data-active-page="scan"] #bottomScan.active,
+body[data-active-page="scan"] #bottomScan.is-active{border:1.5px solid #a52d50!important;color:#f4bfd0!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+body[data-active-page="jobs"] #bottomJobs.active,
+body[data-active-page="jobs"] #bottomJobs.is-active{border:1.5px solid #278cff!important;color:#c5e1ff!important}
+body[data-active-page="profile"] #bottomSupport.active,
+body[data-active-page="profile"] #bottomSupport.is-active{border:1.5px solid #14b8a6!important;color:#b9f5ec!important}
+
+/* Ancivo Travels follows the same brand header structure as Mart and Wholesale */
+#myOrdersPanel .go-topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:12px 0 14px!important;margin:0 0 16px!important;border:0!important;border-bottom:1px solid #286b47!important;border-radius:0!important;background:linear-gradient(180deg,#102b1d88 0%,#102b1d00 100%)!important}
+#myOrdersPanel .go-brand{display:flex!important;align-items:flex-start!important;gap:0!important}
+#myOrdersPanel .go-brand-mark{display:none!important}
+#myOrdersPanel .go-brand h2{margin:0!important;color:#f4fff7!important;font-size:22px!important;font-weight:850!important;letter-spacing:-.35px!important}
+#myOrdersPanel .go-brand h2 b{color:#f4fff7!important;font-weight:850!important}
+#myOrdersPanel .go-brand small{display:block!important;margin-top:5px!important;color:#b6d8c2!important;font-size:10px!important;letter-spacing:1.15px!important}
+#myOrdersPanel .go-topbar:after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:7px;pointer-events:none;background:linear-gradient(90deg,#18c87500,#18c87520 18%,#18c87520 82%,#18c87500);filter:blur(5px)}
+#myOrdersPanel .go-topbar{position:relative!important}
+#myOrdersPanel .go-topbar .go-icon-btn{display:none!important}
+
 </style>
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <style>
@@ -2221,7 +2253,7 @@ main > #scanPanel.wholesale-page .wh-page{
     <div class="wholesale-help"><span>Need help with a bulk order?</span><button type="button" id="wholesaleSupportButton">Contact Support →</button></div>
   </div>
 </section><section id="myOrdersPanel" class="panel tab-screen app-page orders-page ancivo-go-page">
- <div class="go-topbar"><div class="go-brand"><span class="go-brand-mark">➤</span><div><h2>Ancivo <b>Go</b></h2><small>TRAVEL · BOOK · EXPLORE</small></div></div><button type="button" class="go-icon-btn" data-go-action="notifications" aria-label="Notifications">♧</button><button type="button" class="go-icon-btn" data-go-action="support" aria-label="Travel support">☰</button></div>
+ <div class="go-topbar"><div class="go-brand"><div><h2>Ancivo <b>Travels</b></h2><small>TRAVEL · BOOK · EXPLORE</small></div></div></div>
  <div class="go-hero"><div class="go-hero-copy"><span>TRAVEL SMART, GO EASY</span><h3>Book Your<br>Next Journey</h3><p>Flights · Trains · Buses · Hotels<br>All in one place</p><button type="button" data-go-action="explore">Explore Now <span>→</span></button></div><div class="go-hero-art" aria-hidden="true">✈</div><div class="go-hero-destination" aria-hidden="true">✦</div></div>
  <div class="go-booking-card"><div class="go-section-heading"><div><small>PLAN YOUR NEXT TRIP</small><h3>Where to?</h3></div><span class="go-live-tag">TRAVEL</span></div>
  <div class="go-booking-services" aria-label="Choose travel service">
@@ -2414,7 +2446,7 @@ const firebaseConfig = {
     if(activeId){const button=$(activeId);if(button){button.classList.add("active","is-active");}}
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
-    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Go","Orders & Delivery"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
+    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Travels","Travel · Book · Explore"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
     const headerInfo=headerNames[tab]||headerNames.home;
     const headerTitle=$("appHeaderTitle"),headerTag=$("appHeaderTag");
     if(headerTitle)headerTitle.textContent=headerInfo[0];
