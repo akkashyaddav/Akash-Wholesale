@@ -2815,7 +2815,7 @@ const firebaseConfig = {
         button.textContent="Opening Razorpay...";
         const options={
           key:created.keyId,amount:created.amount||Math.round(total*100),currency:created.currency||"INR",
-          name:"Akash Wholesale",description:"Akash Wholesale order",order_id:created.orderId,
+          name:"Ancivo Mart",description:"Ancivo Mart order",order_id:created.orderId,
           prefill:{name:name,email:currentUser.email||"",contact:phone},theme:{color:"#087cff"},
           handler:async function(payment){
             try{
