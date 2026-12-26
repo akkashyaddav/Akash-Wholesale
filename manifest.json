@@ -1,15 +1,18 @@
 {
   "id": "/Akash-Wholesale/",
-  "name": "Akash Wholesale",
-  "short_name": "Akash",
+  "name": "Ancivo",
+  "short_name": "Ancivo",
   "start_url": "/Akash-Wholesale/",
   "scope": "/Akash-Wholesale/",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "portrait",
   "background_color": "#05070b",
   "theme_color": "#05070b",
-  "description": "Akash Wholesale mobile app",
+  "description": "Ancivo — Shopping, Wholesale, Travel, Jobs and Payments",
   "categories": [
     "shopping",
     "business"
