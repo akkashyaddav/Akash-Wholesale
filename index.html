@@ -1812,6 +1812,82 @@ body[data-active-page="orders"] .ancivo-dock-wrap{
   .ancivo-dock-wrap.dock-wrapper{bottom:max(8px,env(safe-area-inset-bottom))!important}
   body[data-active-page="scan"],body[data-active-page="orders"]{padding-bottom:105px!important}
 }
+
+/* 2026-12-26: Wholesale maroon-metallic theme + Go layout/nav clipping fix */
+#scanPanel.wholesale-page{
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow-x:clip!important;
+  background:radial-gradient(ellipse at 82% 0%,#51202b 0%,#241116 34%,#08090b 78%)!important;
+  color:#f7f1f2!important
+}
+#scanPanel.wholesale-page .wh-page{width:100%!important;max-width:1180px!important;margin:0 auto!important;padding:18px 18px 36px!important;color:#f7f1f2!important;min-width:0!important}
+#scanPanel.wholesale-page .wh-welcome{
+  background:radial-gradient(ellipse at 86% 38%,#743344 0%,transparent 43%),linear-gradient(135deg,#421a26,#1b1015 72%,#09090b)!important;
+  border:1px solid #895064!important;border-radius:18px!important;box-shadow:0 12px 28px #0009!important
+}
+#scanPanel.wholesale-page .wh-kicker,#scanPanel.wholesale-page .wh-count,
+#scanPanel.wholesale-page .wh-section-head small{color:#d6a9b7!important}
+#scanPanel.wholesale-page .wh-welcome h2{color:#fff!important}
+#scanPanel.wholesale-page .wh-welcome h2 em{color:#e7a9bb!important}
+#scanPanel.wholesale-page .wh-welcome p,#scanPanel.wholesale-page .wh-trust{color:#e0cbd1!important}
+#scanPanel.wholesale-page .wh-hero-art{background:linear-gradient(145deg,#8a5363,#3b2029)!important;border:1px solid #a97888!important;color:#fff!important;box-shadow:0 8px 24px #0009!important}
+#scanPanel.wholesale-page .wh-search-row{background:linear-gradient(180deg,#25171d,#120d11)!important;border:1px solid #69404d!important;border-radius:14px!important}
+#scanPanel.wholesale-page .wh-search-row>span{color:#e6bdc8!important}
+#scanPanel.wholesale-page .wh-search-row input{color:#fff!important}
+#scanPanel.wholesale-page .wh-search-row button,
+#scanPanel.wholesale-page .wh-products-grid .primary,
+#scanPanel.wholesale-page .wh-products-grid button.primary,
+#scanPanel.wholesale-page .wholesale-help button{
+  background:linear-gradient(145deg,#98566a,#552a39)!important;border:1px solid #b27b8c!important;color:#fff!important
+}
+#scanPanel.wholesale-page .wh-section-head h3{color:#fff!important}
+#scanPanel.wholesale-page .wh-category-tile{background:linear-gradient(145deg,#2a1a20,#120d11)!important;border:1px solid #593541!important;color:#f8edf0!important;border-radius:14px!important}
+#scanPanel.wholesale-page .wh-category-tile.active{background:linear-gradient(145deg,#71364a,#351a25)!important;border-color:#c08a9b!important;box-shadow:0 0 0 1px #d9a9b722!important}
+#scanPanel.wholesale-page .wh-offer-strip{background:linear-gradient(100deg,#492331,#1a1015)!important;border:1px solid #754354!important}
+#scanPanel.wholesale-page .wh-offer-icon{background:linear-gradient(145deg,#9b5b70,#512b39)!important;color:#fff!important}
+#scanPanel.wholesale-page .wh-offer-strip b{color:#fff!important}
+#scanPanel.wholesale-page .wh-offer-strip small,#scanPanel.wholesale-page .wh-offer-arrow{color:#d8bac3!important}
+#scanPanel.wholesale-page .wh-products-head select{background:#140f12!important;border-color:#62404b!important;color:#f8edf0!important}
+#scanPanel.wholesale-page .wh-products-grid .card{background:linear-gradient(160deg,#24171d,#0e0b0d)!important;border:1px solid #51313c!important;box-shadow:0 8px 20px #0008!important}
+#scanPanel.wholesale-page .wh-products-grid .card img{background:#171014!important}
+#scanPanel.wholesale-page .wh-products-grid .name{color:#fff!important}
+#scanPanel.wholesale-page .wh-products-grid .price{color:#e7a9bb!important}
+#scanPanel.wholesale-page .wh-active-filter{background:#2a1920!important;border-color:#754354!important;color:#fff!important}
+#scanPanel.wholesale-page .wh-active-filter button{background:#633044!important;color:#fff!important}
+#scanPanel.wholesale-page .wholesale-help{background:linear-gradient(145deg,#2d1a21,#120d10)!important;border:1px solid #69404d!important;color:#f3e7eb!important}
+#scanPanel.wholesale-page .wh-page *{min-width:0}
+#myOrdersPanel.ancivo-go-page,
+#myOrdersPanel.ancivo-go-page.active,
+#myOrdersPanel.ancivo-go-page.tab-screen.active{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;left:auto!important;right:auto!important;transform:none!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:14px 0 calc(118px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;overflow-x:clip!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important
+}
+#myOrdersPanel.ancivo-go-page *{box-sizing:border-box!important;min-width:0}
+#myOrdersPanel.ancivo-go-page .go-topbar,
+#myOrdersPanel.ancivo-go-page .go-hero,
+#myOrdersPanel.ancivo-go-page .go-booking-card,
+#myOrdersPanel.ancivo-go-page .go-promo,
+#myOrdersPanel.ancivo-go-page .go-status{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+#myOrdersPanel.ancivo-go-page .go-service-grid,
+#myOrdersPanel.ancivo-go-page .go-trip-tools,
+#myOrdersPanel.ancivo-go-page .go-essentials,
+#myOrdersPanel.ancivo-go-page .go-destination-grid{width:100%!important;max-width:100%!important;min-width:0!important}
+#myOrdersPanel.ancivo-go-page img,
+#myOrdersPanel.ancivo-go-page svg{max-width:100%;height:auto}
+.mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important}
+.mobile-bottom-nav>button{display:flex!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+body[data-active-page="orders"] .mobile-bottom-nav,
+body[data-active-page="scan"] .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:650px){
+  #scanPanel.wholesale-page .wh-page{padding:13px 13px 32px!important}
+  #scanPanel.wholesale-page .wh-welcome{padding:19px 16px!important}
+  #myOrdersPanel.ancivo-go-page{padding:12px 13px calc(118px + env(safe-area-inset-bottom))!important}
+}
+
 </style>
 </head>
 <body class="auth-initializing">
