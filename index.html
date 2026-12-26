@@ -2254,16 +2254,18 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!imp
   #appHeaderTag{font-size:9px!important;margin-top:3px!important}
 }
 </style>
+.ancivo-splash{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#102b4c 0,#05070b 52%,#020409 100%);transition:opacity .55s ease,visibility .55s ease}.ancivo-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}.splash-logo-wrap{position:relative;width:104px;height:104px;display:grid;place-items:center;animation:splashLogoIn .85s cubic-bezier(.2,.8,.2,1) both}.splash-logo{width:100%;height:100%;border-radius:25px;filter:drop-shadow(0 12px 28px #087cff45)}.splash-dot{position:absolute;top:-13px;left:50%;width:13px;height:13px;border-radius:50%;background:#9b7bff;box-shadow:0 0 18px #9b7bff99;transform:translate(-50%,-24px) scale(.35);opacity:0;animation:splashDotSettle .85s .55s cubic-bezier(.2,.8,.2,1) forwards}.splash-wordmark{margin-top:23px;color:#f4f8ff;font-size:25px;font-weight:900;letter-spacing:5px;opacity:0;animation:splashTextIn .55s .72s ease forwards}.splash-caption{margin-top:5px;color:#8fa8c8;font-size:11px;letter-spacing:1.2px;opacity:0;animation:splashTextIn .5s .9s ease forwards}.splash-loader{width:58px;height:3px;margin-top:27px;border-radius:9px;background:#1d2c43;overflow:hidden;opacity:0;animation:splashTextIn .35s 1s ease forwards}.splash-loader span{display:block;width:35%;height:100%;border-radius:9px;background:linear-gradient(90deg,#087cff,#9b7bff);animation:splashLoad 1.15s ease-in-out infinite}@keyframes splashLogoIn{0%{opacity:0;transform:translateY(17px) scale(.82)}70%{opacity:1;transform:translateY(-3px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes splashDotSettle{0%{opacity:0;transform:translate(-50%,-24px) scale(.35)}55%{opacity:1;transform:translate(-50%,3px) scale(1.18)}78%{transform:translate(-50%,-2px) scale(.92)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes splashTextIn{to{opacity:1}}@keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}.auth-brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:14px}@media(prefers-reduced-motion:reduce){.ancivo-splash *{animation:none!important}.ancivo-splash{transition:none!important}}
 </head>
 <body class="auth-initializing">
+<div id="ancivoSplash" class="ancivo-splash"><div class="splash-logo-wrap"><img src="./icons/icon.svg" alt="Ancivo" class="splash-logo"><span class="splash-dot"></span></div><div class="splash-wordmark">ANCIVO</div><div class="splash-caption">Your world, all in one app</div><div class="splash-loader"><span></span></div></div>
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
   <div class="auth-gate-card">
-    <div class="auth-brand-mark">AW</div>
-    <span class="page-kicker">WELCOME TO AKASH WHOLESALE</span>
+    <div class="auth-brand-mark"><img src="./icons/icon.svg" alt="Ancivo logo"></div>
+    <span class="page-kicker">WELCOME TO ANCIVO</span>
     <h2>Welcome back</h2>
-    <p class="muted auth-intro">Your everyday wholesale shopping, all in one place. Sign in to continue or create your account in a minute.</p>
+    <p class="muted auth-intro">One app for shopping, travel, jobs and more. Sign in to continue or create your account.</p>
     <div class="auth-benefits" aria-label="Store benefits"><span><b>✓</b> Easy ordering</span><span><b>✓</b> Order updates</span><span><b>✓</b> Secure sign-in</span></div>
     <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
@@ -3557,6 +3559,7 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
 .mobile-bottom-nav button:focus-visible{outline-offset:1px}
 
 </style>
+<script>(function(){const el=document.getElementById("ancivoSplash");if(!el)return;const done=()=>{el.classList.add("is-leaving");document.body.classList.remove("auth-initializing");setTimeout(()=>el.remove(),600)};window.addEventListener("load",()=>setTimeout(done,1900),{once:true});setTimeout(done,4200)})();</script>
 </body></html>`);
     w.document.close();w.focus();w.print();
   }
