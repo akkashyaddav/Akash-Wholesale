@@ -2788,7 +2788,7 @@ const firebaseConfig = {
       customerUid:currentUser.uid,customerEmail:currentUser.email||"",name,shop,phone,
       deliveryAddress:delivery.address,
       store:currentStore,
-      items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:p?.purchaseCost===null||p?.purchaseCost===undefined?null:Number(p.purchaseCost)}}),
+      items:entries.map(([id,q])=>{const p=products.find(x=>x.id===id);return {productId:id,name:p?.name||"",category:p?.category||"",image:p?.image||"",quantity:q,unit:p?.unit||"",unitPrice:priceForQty(p,currentStore,q),unitCost:p?.purchaseCost===null||p?.purchaseCost===undefined||String(p.purchaseCost).trim()===""||!Number.isFinite(Number(p.purchaseCost))||Number(p.purchaseCost)<0?null:Number(p.purchaseCost)}}),
       subtotal,discount,couponCode:appliedCoupon?.code||"",total,paymentMethod:chosenPayment,
       paymentStatus:chosenPayment==="COD"?"cash_on_delivery":"pending",
       status:"Pending",notes:$("buyerNote").value.trim(),createdAt:serverTimestamp(),
