@@ -2260,6 +2260,22 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!imp
 </head>
 <body class="auth-initializing">
 <div id="ancivoSplash" class="ancivo-splash"><div class="splash-logo-wrap"><img src="./icons/icon.svg" alt="Ancivo" class="splash-logo"><span class="splash-dot"></span></div><div class="splash-wordmark">ANCIVO</div><div class="splash-caption">Your world, all in one app</div><div class="splash-loader"><span></span></div></div>
+<script>
+(function(){
+  var splash=document.getElementById("ancivoSplash");
+  if(!splash)return;
+  var finished=false;
+  function finishSplash(){
+    if(finished)return;
+    finished=true;
+    splash.classList.add("is-leaving");
+    document.body.classList.remove("auth-initializing");
+    window.setTimeout(function(){if(splash.isConnected)splash.remove();},650);
+  }
+  window.addEventListener("load",function(){window.setTimeout(finishSplash,900);},{once:true});
+  window.setTimeout(finishSplash,4800);
+})();
+</script>
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
 <main>
 <section id="authGate" class="auth-gate" aria-label="Customer login" hidden>
