@@ -2410,7 +2410,7 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!imp
     <div class="wholesale-help"><span>Need help with a bulk order?</span><button type="button" id="wholesaleSupportButton">Contact Support →</button></div>
   </div>
 </section><section id="myOrdersPanel" class="panel tab-screen app-page orders-page ancivo-go-page">
- <div class="go-topbar"><div class="go-brand"><div><h2>Ancivo <b>Travels</b></h2><small>TRAVEL · BOOK · EXPLORE</small></div></div></div>
+ <div class="go-topbar"><div class="go-brand"><div><h2>Ancivo <b>Travel</b></h2><small>TRAVEL · BOOK · EXPLORE</small></div></div></div>
  <div class="go-hero"><div class="go-hero-copy"><span>TRAVEL SMART, GO EASY</span><h3>Book Your<br>Next Journey</h3><p>Flights · Trains · Buses · Hotels<br>All in one place</p><button type="button" data-go-action="explore">Explore Now <span>→</span></button></div><div class="go-hero-art" aria-hidden="true">✈</div><div class="go-hero-destination" aria-hidden="true">✦</div></div>
  <div class="go-booking-card"><div class="go-section-heading"><div><small>PLAN YOUR NEXT TRIP</small><h3>Where to?</h3></div><span class="go-live-tag">TRAVEL</span></div>
  <div class="go-booking-services" aria-label="Choose travel service">
@@ -2603,7 +2603,7 @@ const firebaseConfig = {
     if(activeId){const button=$(activeId);if(button){button.classList.add("active","is-active");}}
     if(options.history!==false){try{history.pushState({awTab:tab},"",location.pathname+location.search+location.hash);}catch(e){}}
     document.body.dataset.activePage=tab;
-    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Travels","Travel · Book · Explore"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
+    const headerNames={home:["Ancivo Mart","Premium Products"],category:["Ancivo Categories","Browse Categories"],scan:["Ancivo Wholesale","Bulk Shopping & Business Supplies"],cart:["Ancivo Cart","Your Shopping Cart"],orders:["Ancivo Travel","Travel · Book · Explore"],profile:["My Profile","Your Account"],jobs:["Ancivo Jobs","Careers & Opportunities"],adminLogin:["Ancivo Admin","Owner Login"],admin:["Ancivo Admin","Store Dashboard"]};
     const headerInfo=headerNames[tab]||headerNames.home;
     const headerTitle=$("appHeaderTitle"),headerTag=$("appHeaderTag");
     if(headerTitle)headerTitle.textContent=headerInfo[0];
