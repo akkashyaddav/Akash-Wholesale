@@ -2923,6 +2923,67 @@ body[data-active-page="orders"] #myOrdersPanel.ancivo-go-page,
 body[data-active-page="orders"] .mobile-bottom-nav{border:0!important;outline:0!important;box-shadow:none!important}
 </style>
 
+
+<style id="ancivo-wholesale-pay-theme-and-persistent-dock">
+/* Keep the five-tab dock visible on Ancivo Go and Wholesale. */
+body[data-active-page="orders"],
+body[data-active-page="scan"]{padding-bottom:112px!important}
+body[data-active-page="orders"] .ancivo-dock-wrap,
+body[data-active-page="orders"] .dock-wrapper,
+body[data-active-page="scan"] .ancivo-dock-wrap,
+body[data-active-page="scan"] .dock-wrapper{display:block!important;visibility:visible!important;opacity:1!important}
+body[data-active-page="orders"] .mobile-bottom-nav,
+body[data-active-page="scan"] .mobile-bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important}
+body[data-active-page="orders"] main{padding-bottom:20px!important}
+body[data-active-page="orders"] #myOrdersPanel.ancivo-go-page{padding-bottom:125px!important;min-height:100dvh!important}
+
+/* Wholesale uses the same charcoal / graphite visual language as the former UPI Pay page. */
+#scanPanel.wholesale-page{
+ width:calc(100% + 36px)!important;max-width:none!important;margin:0 -18px!important;
+ padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:radial-gradient(ellipse at 82% 0%,#34383e 0,#17191d 35%,#08090b 78%)!important;
+ color:#f5f6f7!important;overflow:visible!important
+}
+#scanPanel.wholesale-page .wh-page{max-width:1180px;margin:0 auto;padding:18px 18px 34px;color:#f2f3f5!important}
+#scanPanel.wholesale-page .wh-welcome{
+ min-height:175px;padding:24px 22px;border:1px solid #424950;border-radius:17px;
+ background:radial-gradient(ellipse at 85% 35%,#41464d 0,transparent 42%),linear-gradient(135deg,#292d32,#111417 72%,#090b0d);
+ box-shadow:0 12px 28px #0008
+}
+#scanPanel.wholesale-page .wh-kicker{color:#c2c8cf!important}
+#scanPanel.wholesale-page .wh-welcome h2{color:#fff!important}
+#scanPanel.wholesale-page .wh-welcome h2 em{color:#d8dde2!important}
+#scanPanel.wholesale-page .wh-welcome p,#scanPanel.wholesale-page .wh-trust{color:#c1c6cc!important}
+#scanPanel.wholesale-page .wh-hero-art{background:linear-gradient(145deg,#555b63,#22262b)!important;border:1px solid #777e86!important;color:#fff!important;box-shadow:0 8px 24px #0009}
+#scanPanel.wholesale-page .wh-search-row{background:linear-gradient(180deg,#202329,#121417)!important;border:1px solid #3b4148!important;border-radius:14px}
+#scanPanel.wholesale-page .wh-search-row>span{color:#d2d6db!important}
+#scanPanel.wholesale-page .wh-search-row input{color:#fff!important}
+#scanPanel.wholesale-page .wh-search-row button{background:linear-gradient(145deg,#555b63,#22262b)!important;border:1px solid #626a73!important;color:#fff!important}
+#scanPanel.wholesale-page .wh-section-head h3{color:#f5f6f7!important}
+#scanPanel.wholesale-page .wh-count,#scanPanel.wholesale-page .wh-section-head small{color:#aeb4bc!important}
+#scanPanel.wholesale-page .wh-category-tile{background:linear-gradient(145deg,#24282d,#111417)!important;border:1px solid #343a41!important;color:#f2f4f6!important;border-radius:14px}
+#scanPanel.wholesale-page .wh-category-tile.active{background:linear-gradient(145deg,#4b5159,#24282d)!important;border-color:#8b929a!important;box-shadow:0 0 0 1px #ffffff16!important}
+#scanPanel.wholesale-page .wh-offer-strip{background:linear-gradient(100deg,#24282d,#111417)!important;border:1px solid #363d44!important}
+#scanPanel.wholesale-page .wh-offer-icon{background:linear-gradient(145deg,#555b63,#22262b)!important;color:#fff!important}
+#scanPanel.wholesale-page .wh-offer-strip b{color:#f5f6f7!important}
+#scanPanel.wholesale-page .wh-offer-strip small,#scanPanel.wholesale-page .wh-offer-arrow{color:#b9c0c7!important}
+#scanPanel.wholesale-page .wh-products-head select{background:#111519!important;border-color:#414850!important;color:#f5f6f7!important}
+#scanPanel.wholesale-page .wh-products-grid .card{background:linear-gradient(160deg,#1a1e23,#0d1013)!important;border:1px solid #343a41!important;box-shadow:0 8px 20px #0007!important}
+#scanPanel.wholesale-page .wh-products-grid .card img{background:#171b1f!important}
+#scanPanel.wholesale-page .wh-products-grid .name{color:#f5f6f7!important}
+#scanPanel.wholesale-page .wh-products-grid .price{color:#e0e4e8!important}
+#scanPanel.wholesale-page .wh-products-grid .primary,
+#scanPanel.wholesale-page .wh-products-grid button.primary{background:linear-gradient(145deg,#555b63,#22262b)!important;color:#fff!important;border:1px solid #626a73!important}
+#scanPanel.wholesale-page .wh-active-filter{background:#20252a!important;border-color:#555d65!important;color:#f0f2f4!important}
+#scanPanel.wholesale-page .wh-active-filter button{background:#41474e!important;color:#fff!important}
+#scanPanel.wholesale-page .wholesale-help{background:linear-gradient(145deg,#202329,#111417)!important;border:1px solid #363d44!important;color:#e4e7ea!important}
+#scanPanel.wholesale-page .wholesale-help button{background:linear-gradient(145deg,#555b63,#22262b)!important;color:#fff!important;border:1px solid #626a73!important}
+@media(max-width:650px){
+ #scanPanel.wholesale-page{width:calc(100% + 26px)!important;margin-left:-13px!important;margin-right:-13px!important}
+ #scanPanel.wholesale-page .wh-page{padding:14px 13px 30px}
+ #scanPanel.wholesale-page .wh-welcome{border-radius:16px;padding:19px 16px}
+}
+</style>
 </body></html>`);
     w.document.close();w.focus();w.print();
   }
