@@ -2118,6 +2118,98 @@ main > #scanPanel.wholesale-page .wh-page{
 }
 
 </style>
+
+<style id="ancivo-five-page-shared-header-fix">
+/* One consistent brand-header geometry across all five main pages */
+body[data-active-page="home"]>header,
+body[data-active-page="category"]>header,
+body[data-active-page="scan"]>header,
+body[data-active-page="jobs"]>header,
+body[data-active-page="profile"]>header{
+  padding:13px 16px 12px!important;
+  border-bottom:1px solid var(--page-brand-line)!important;
+  box-shadow:0 5px 18px #0003!important;
+}
+body[data-active-page="home"]>header{
+  background:linear-gradient(180deg,#241735 0%,#120d1d 100%)!important;
+  border-bottom-color:#68418e!important;
+}
+body[data-active-page="category"]>header{
+  background:linear-gradient(180deg,#241735 0%,#120d1d 100%)!important;
+  border-bottom-color:#68418e!important;
+}
+body[data-active-page="scan"]>header{
+  background:linear-gradient(180deg,#29121c 0%,#120a0e 100%)!important;
+  border-bottom-color:#773047!important;
+}
+body[data-active-page="jobs"]>header{
+  background:linear-gradient(180deg,#10233b 0%,#090f1a 100%)!important;
+  border-bottom-color:#285b91!important;
+}
+body[data-active-page="profile"]>header{
+  background:linear-gradient(180deg,#102b2a 0%,#090f10 100%)!important;
+  border-bottom-color:#286b66!important;
+}
+body[data-active-page="home"]>header .head h1,
+body[data-active-page="category"]>header .head h1,
+body[data-active-page="scan"]>header .head h1,
+body[data-active-page="jobs"]>header .head h1,
+body[data-active-page="profile"]>header .head h1{
+  font-size:21px!important;line-height:1.12!important;font-weight:850!important;letter-spacing:-.4px!important;margin:0!important;
+}
+body[data-active-page="home"]>header .tag,
+body[data-active-page="category"]>header .tag,
+body[data-active-page="scan"]>header .tag,
+body[data-active-page="jobs"]>header .tag,
+body[data-active-page="profile"]>header .tag{
+  display:block!important;font-size:11px!important;line-height:1.2!important;margin-top:4px!important;letter-spacing:.02em!important;
+}
+body[data-active-page="home"]>header .tag,
+body[data-active-page="category"]>header .tag{color:#d9c3f5!important}
+body[data-active-page="scan"]>header .tag{color:#e7b7c7!important}
+body[data-active-page="jobs"]>header .tag{color:#bddcff!important}
+body[data-active-page="profile"]>header .tag{color:#b9f5ec!important}
+
+/* Jobs identity is blue, never green; tint its title panel consistently too */
+body[data-active-page="jobs"] #jobsPanel .jobs-intro{
+  background:linear-gradient(135deg,#10233b 0%,#17365a 58%,#0c192b 100%)!important;
+  border:1px solid #285b91!important;
+  box-shadow:0 8px 24px #07182b55!important;
+}
+body[data-active-page="jobs"] #jobsPanel .jobs-intro h2{color:#fff!important}
+body[data-active-page="jobs"] #jobsPanel .jobs-intro p{color:#c5e1ff!important}
+
+/* Travels uses the same title/subtitle spacing and underline position as the shared header */
+body[data-active-page="orders"] #myOrdersPanel .go-topbar{
+  box-sizing:border-box!important;min-height:0!important;
+  padding:13px 16px 12px!important;margin:0 0 14px!important;
+  border:0!important;border-bottom:1px solid #286b47!important;border-radius:0!important;
+  background:linear-gradient(180deg,#102b1d 0%,#090f0b 100%)!important;
+  box-shadow:0 5px 18px #0003!important;
+}
+body[data-active-page="orders"] #myOrdersPanel .go-brand{align-items:flex-start!important;gap:0!important}
+body[data-active-page="orders"] #myOrdersPanel .go-brand h2{
+  font-size:21px!important;line-height:1.12!important;font-weight:850!important;
+  letter-spacing:-.4px!important;margin:0!important;color:#fff!important;
+}
+body[data-active-page="orders"] #myOrdersPanel .go-brand h2 b{color:#fff!important}
+body[data-active-page="orders"] #myOrdersPanel .go-brand small{
+  display:block!important;font-size:11px!important;line-height:1.2!important;
+  margin-top:4px!important;letter-spacing:.02em!important;color:#b6d8c2!important;
+}
+body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:none!important}
+body[data-active-page="orders"] #myOrdersPanel .go-brand-mark,
+body[data-active-page="orders"] #myOrdersPanel .go-icon-btn{display:none!important}
+@media(max-width:650px){
+ body[data-active-page="home"]>header,
+ body[data-active-page="category"]>header,
+ body[data-active-page="scan"]>header,
+ body[data-active-page="jobs"]>header,
+ body[data-active-page="profile"]>header{padding:12px 13px 11px!important}
+ body[data-active-page="orders"] #myOrdersPanel .go-topbar{padding:12px 13px 11px!important}
+}
+</style>
+
 </head>
 <body class="auth-initializing">
 <header><div class="head"><div><h1 id="appHeaderTitle">Ancivo Mart</h1><div class="tag" id="appHeaderTag">Premium Products</div></div><div class="header-actions"><button type="button" class="header-icon header-cart" id="headerCartButton" aria-label="Open cart" title="Cart">🛒<span id="headerCartCount" class="header-cart-count">0</span></button><button type="button" class="header-icon header-avatar" id="headerProfileButton" aria-label="My Profile"><img id="headerProfilePhoto" alt="" class="header-profile-photo hidden"><span id="headerProfileFallback">◉</span></button><button type="button" class="header-icon hidden" id="headerMyQrButton" aria-label="My QR" title="My QR">▦</button></div><button type="button" id="installAppButton" class="install-app-button hidden" aria-label="Install Akash Wholesale app">↓ Install App</button></div></header>
