@@ -3242,6 +3242,37 @@ body[data-active-page="orders"] #myOrdersPanel.ancivo-go-page{padding-bottom:125
  #scanPanel.wholesale-page .wh-page{padding:14px 13px 30px}
  #scanPanel.wholesale-page .wh-welcome{border-radius:16px;padding:19px 16px}
 }
+
+
+/* Section identity colors: header underline and selected bottom tab */
+header{position:sticky;isolation:isolate}
+header::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:#a855f7;z-index:2;transition:background-color .18s ease}
+body[data-active-page="home"] header::after,
+body[data-active-page="category"] header::after{background:#a855f7}
+body[data-active-page="orders"] header::after{background:#16a34a}
+body[data-active-page="scan"] header::after{background:#861f41}
+body[data-active-page="jobs"] header::after{background:#8b5cf6}
+body[data-active-page="profile"] header::after{background:#087cff}
+body[data-active-page="cart"] header::after{background:#a855f7}
+body[data-active-page="admin"],
+body[data-active-page="adminLogin"] header::after{background:#087cff}
+
+/* The Go label stays neutral; only the active tab outline uses the section color. */
+#bottomOrders .dock-label{color:inherit!important}
+#bottomOrders.active,
+#bottomOrders.is-active{color:#16a34a!important;background:#102719!important;outline:1px solid #16a34a!important;box-shadow:0 0 0 2px #16a34a22,0 5px 16px #16a34a20}
+#bottomHome.active,
+#bottomHome.is-active{color:#c084fc!important;background:#241735!important;outline:1px solid #a855f7!important;box-shadow:0 0 0 2px #a855f722,0 5px 16px #a855f720}
+#bottomScan.active,
+#bottomScan.is-active{color:#f0a0b8!important;background:#301421!important;outline:1px solid #861f41!important;box-shadow:0 0 0 2px #861f4122,0 5px 16px #861f4120}
+#bottomScan.active .pay-orb,
+#bottomScan.is-active .pay-orb{border-color:#a83b61!important;box-shadow:0 0 0 2px #861f4130!important}
+#bottomJobs.active,
+#bottomJobs.is-active{color:#b9a0ff!important;background:#21183a!important;outline:1px solid #8b5cf6!important;box-shadow:0 0 0 2px #8b5cf622,0 5px 16px #8b5cf620}
+#bottomSupport.active,
+#bottomSupport.is-active{color:#8fc4ff!important;background:#102b4c!important;outline:1px solid #087cff!important;box-shadow:0 0 0 2px #087cff22,0 5px 16px #087cff20}
+.mobile-bottom-nav button:focus-visible{outline-offset:1px}
+
 </style>
 </body></html>`);
     w.document.close();w.focus();w.print();
