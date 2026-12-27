@@ -37,7 +37,9 @@ function normalizeIndianMobile(value) {
 }
 
 function opaqueId(value) {
-  return crypto.createHash("sha256").update(value).digest("hex");
+  // Phone numbers have a small search space; use a keyed HMAC rather than a
+  // plain hash so leaked Firestore document IDs cannot be reversed by guessing.
+  return crypto.createHmac("sha256", OTP_HASH_SECRET.value()).update(value).digest("hex");
 }
 
 function otpDigest(phone, challengeId, code) {
