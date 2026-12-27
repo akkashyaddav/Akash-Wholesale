@@ -171,20 +171,18 @@ exports.verifyWhatsAppLoginOtp = onCall({
   const expectedPhoneHash = opaqueId(phone);
   let verifiedUid = null;
 
-  await db.runTransaction(async (tx) => {
+  const outcome = await db.runTransaction(async (tx) => {
     const snap = await tx.get(challengeRef);
-    if (!snap.exists) throw new HttpsError("deadline-exceeded", "OTP expired. Request a new code.");
+    if (!snap.exists) return { error: "expired" };
     const data = snap.data();
     if (data.consumed || !data.expiresAt || data.expiresAt.toMillis() <= Date.now()) {
       tx.delete(challengeRef);
-      throw new HttpsError("deadline-exceeded", "OTP expired. Request a new code.");
+      return { error: "expired" };
     }
-    if (data.phoneHash !== expectedPhoneHash) {
-      throw new HttpsError("permission-denied", "This OTP does not match the mobile number.");
-    }
+    if (data.phoneHash !== expectedPhoneHash) return { error: "phone" };
     if (Number(data.attempts || 0) >= MAX_VERIFY_ATTEMPTS) {
       tx.delete(challengeRef);
-      throw new HttpsError("resource-exhausted", "Too many incorrect attempts. Request a new OTP.");
+      return { error: "locked" };
     }
 
     const supplied = otpDigest(phone, challengeId, code);
@@ -193,11 +191,17 @@ exports.verifyWhatsAppLoginOtp = onCall({
     const matches = expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
     if (!matches) {
       tx.update(challengeRef, { attempts: FieldValue.increment(1) });
-      throw new HttpsError("permission-denied", "Incorrect OTP. Please check and try again.");
+      return { error: "incorrect" };
     }
-    verifiedUid = data.uid;
     tx.delete(challengeRef);
+    return { uid: data.uid };
   });
+
+  if (outcome.error === "expired") throw new HttpsError("deadline-exceeded", "OTP expired. Request a new code.");
+  if (outcome.error === "phone") throw new HttpsError("permission-denied", "This OTP does not match the mobile number.");
+  if (outcome.error === "locked") throw new HttpsError("resource-exhausted", "Too many incorrect attempts. Request a new OTP.");
+  if (outcome.error === "incorrect") throw new HttpsError("permission-denied", "Incorrect OTP. Please check and try again.");
+  verifiedUid = outcome.uid;
 
   if (!verifiedUid) throw new HttpsError("internal", "Could not verify this login.");
   const token = await getAuth().createCustomToken(verifiedUid);
