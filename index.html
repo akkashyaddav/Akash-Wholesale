@@ -2287,7 +2287,7 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
     <div class="auth-benefits" aria-label="Store benefits"><span><b>✓</b> Easy ordering</span><span><b>✓</b> Order updates</span><span><b>✓</b> Secure sign-in</span></div>
     <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
-<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
+<p class="muted">Sign in with a WhatsApp OTP, or create an account to start shopping. Email sign-in remains available as a fallback.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p></div>
 <div id="customerSignIn">
 <div class="tools" style="margin-bottom:12px">
@@ -2295,6 +2295,21 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
 <button type="button" class="light" id="customerModeRegister">Create Account</button>
 </div>
 <div class="formgrid">
+<div id="customerOtpLogin" class="formgrid">
+<input id="customerOtpMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number *">
+<button type="button" class="primary" id="customerSendOtp">Send WhatsApp OTP</button>
+<div id="customerOtpVerifyArea" class="formgrid hidden">
+<input id="customerOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP *">
+<button type="button" class="primary" id="customerVerifyOtp">Verify OTP & Sign In</button>
+</div>
+<button type="button" class="light" id="customerUseEmailLogin">Use Email & Password instead</button>
+</div>
+<div id="emailPasswordLoginFields" class="formgrid hidden">
+<input id="customerLoginMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Mobile number *">
+<input id="customerFallbackEmail" type="email" autocomplete="email" placeholder="Email address *">
+<input id="customerFallbackPassword" type="password" autocomplete="current-password" placeholder="Password *">
+<button type="button" class="primary" id="customerLogin">Sign In with Email</button>
+</div>
 <div id="customerRegisterFields" class="formgrid hidden">
 <input id="customerName" type="text" autocomplete="name" placeholder="Full name *">
 <input id="customerMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Mobile number *" maxlength="10">
@@ -2302,14 +2317,11 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
 <input id="customerCity" type="text" autocomplete="address-level2" placeholder="City *">
 <input id="customerState" type="text" autocomplete="address-level1" placeholder="State *">
 <input id="customerPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="PIN Code *">
-</div>
-<input id="customerLoginMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Mobile number *">
 <input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
-<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
+<input id="customerPassword" type="password" autocomplete="new-password" placeholder="Password *">
 <input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
-
-<button type="button" class="primary" id="customerLogin">Sign In</button>
 <button type="button" class="primary hidden" id="customerRegister">Create Account</button>
+</div>
 </div>
 <p id="customerAuthMessage" class="muted" role="status"></p></div>
 </section>
@@ -2542,8 +2554,12 @@ const firebaseConfig = {
 
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, serverTimestamp, getDoc, getDocs, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, signInWithCustomToken, createUserWithEmailAndPassword, onAuthStateChanged, signOut, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
   const $=id=>document.getElementById(id), app=initializeApp(firebaseConfig), db=getFirestore(app), auth=getAuth(app);
+  const functions=getFunctions(app,"asia-south1");
+  const sendWhatsAppLoginOtp=httpsCallable(functions,"sendWhatsAppLoginOtp");
+  const verifyWhatsAppLoginOtp=httpsCallable(functions,"verifyWhatsAppLoginOtp");
   $("authGate").appendChild($("customerAuthPanel"));
   // Keep owner login and dashboard as top-level pages, not children of the hidden Profile screen.
   $("profilePanel").after($("loginPanel"),$("adminPanel"));
@@ -2572,7 +2588,7 @@ const firebaseConfig = {
     $("adminJobListings").innerHTML=publishedJobs.length?publishedJobs.map(j=>'<div class="job-admin-row"><div><b>'+safe(j.title||"Untitled")+'</b><div class="muted">'+(j.category==="ancivo"?"Ancivo Careers":"Other Jobs")+' · '+safe(j.company||"")+' · '+safe(j.location||"")+'</div></div><button type="button" class="danger" data-delete-job="'+safe(j.id)+'">Delete</button></div>').join(""):"No jobs published yet.";
     $("adminJobListings").querySelectorAll("[data-delete-job]").forEach(b=>b.onclick=async()=>{if(!isAdmin||!confirm("Delete this job posting?"))return;try{await deleteDoc(doc(db,"jobs",b.dataset.deleteJob));$("jobAdminStatus").textContent="Job deleted.";}catch(err){$("jobAdminStatus").textContent="Delete failed: "+(err.message||"Check Firestore rules.");}});
   }
-  $("jobsPanel")?.addEventListener("click",e=>{const b=e.target.closest("[data-apply-job]");if(!b)return;const j=publishedJobs.find(x=>x.id===b.dataset.applyJob);if(!j)return;const msg="Hello, I want to apply for the job: "+(j.title||"")+" at "+(j.company||"")+". Please share the application process.";const target=String(j.contact||WHATSAPP_NUMBER).replace(/\\D/g,"");window.open("https://wa.me/"+target+"?text="+encodeURIComponent(msg),"_blank","noopener");});
+  $("jobsPanel")?.addEventListener("click",e=>{const b=e.target.closest("[data-apply-job]");if(!b)return;const j=publishedJobs.find(x=>x.id===b.dataset.applyJob);if(!j)return;const msg="Hello, I want to apply for the job: "+(j.title||"")+" at "+(j.company||"")+". Please share the application process.";const target=String(j.contact||WHATSAPP_NUMBER).replace(/\D/g,"");window.open("https://wa.me/"+target+"?text="+encodeURIComponent(msg),"_blank","noopener");});
   $("jobForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin){$("jobAdminStatus").textContent="Owner access required.";return;}const btn=$("publishJobBtn");btn.disabled=true;btn.textContent="Publishing...";$("jobAdminStatus").textContent="";try{await addDoc(collection(db,"jobs"),{category:$("jobCategory").value,title:$("jobTitle").value.trim(),company:$("jobCompany").value.trim(),type:$("jobType").value,salary:$("jobSalary").value.trim(),location:$("jobLocation").value.trim(),qualification:$("jobQualification").value.trim(),experience:$("jobExperience").value.trim(),contact:$("jobContact").value.trim(),description:$("jobDescription").value.trim(),active:true,createdAt:serverTimestamp(),createdBy:currentUser?.uid||""});$("jobForm").reset();$("jobAdminStatus").textContent="Job successfully published.";}catch(err){console.error("Job publish failed:",err);$("jobAdminStatus").textContent="Publish failed: "+(err.message||"Check Firestore rules.");}finally{btn.disabled=false;btn.textContent="Publish Job";}});
 
   const priceFor=(p,store)=>Number(store==="wholesale"?(p.wholesalePrice??p.price??p.retailPrice??0):(p.retailPrice??p.price??p.wholesalePrice??0));
@@ -2660,7 +2676,7 @@ const firebaseConfig = {
   $("payBalanceAction")?.addEventListener("click",()=>{const s=$("payQuickStatus");if(s)s.textContent="For security, bank balance is not fetched inside Ancivo. Open your bank's UPI app, choose Check Balance and enter your UPI PIN only in that app.";});
   $("paySendAction")?.addEventListener("click",()=>{document.querySelector('input[name="ancivoPayMethod"][value="upi"]')?.click();const s=$("payQuickStatus");if(s)s.textContent="Enter the recipient's verified UPI ID and amount below. You will continue in your UPI app."; $("ancivoPayForm")?.scrollIntoView({behavior:"smooth",block:"start"});$("ancivoPayUpi")?.focus({preventScroll:true});});
   const ancivoPayContinueButton=$("ancivoPayContinue");
-  if(ancivoPayContinueButton)ancivoPayContinueButton.onclick=()=>{const method=document.querySelector('input[name="ancivoPayMethod"]:checked')?.value||"mobile",upi=$("ancivoPayUpi")?.value.trim()||"",mobile=$("ancivoPayMobile")?.value.trim()||"",amount=Number($("ancivoPayAmount")?.value);if(!Number.isFinite(amount)||amount<=0){const status=$("ancivoPayStatus");if(status)status.textContent="कृपया सही राशि भरें।";return;}if(!upi){const status=$("ancivoPayStatus");if(status)status.textContent=method==="mobile"&&/^\\d{10}$/.test(mobile)?"इस मोबाइल नंबर का UPI ऐप में सत्यापन करें और प्राप्तकर्ता का UPI ID भरें। हर ऐप में मोबाइल नंबर से सीधे भुगतान उपलब्ध नहीं है।":"भुगतान के लिए प्राप्तकर्ता का UPI ID भरें।";return;}location.href="upi://pay?pa="+encodeURIComponent(upi)+"&am="+encodeURIComponent(amount.toFixed(2))+"&cu=INR";};
+  if(ancivoPayContinueButton)ancivoPayContinueButton.onclick=()=>{const method=document.querySelector('input[name="ancivoPayMethod"]:checked')?.value||"mobile",upi=$("ancivoPayUpi")?.value.trim()||"",mobile=$("ancivoPayMobile")?.value.trim()||"",amount=Number($("ancivoPayAmount")?.value);if(!Number.isFinite(amount)||amount<=0){const status=$("ancivoPayStatus");if(status)status.textContent="कृपया सही राशि भरें।";return;}if(!upi){const status=$("ancivoPayStatus");if(status)status.textContent=method==="mobile"&&/^\d{10}$/.test(mobile)?"इस मोबाइल नंबर का UPI ऐप में सत्यापन करें और प्राप्तकर्ता का UPI ID भरें। हर ऐप में मोबाइल नंबर से सीधे भुगतान उपलब्ध नहीं है।":"भुगतान के लिए प्राप्तकर्ता का UPI ID भरें।";return;}location.href="upi://pay?pa="+encodeURIComponent(upi)+"&am="+encodeURIComponent(amount.toFixed(2))+"&cu=INR";};
   ($("bottomOrders")||{}).onclick=()=>{switchTab("orders");const go=$("myOrdersPanel");if(go){go.classList.add("active");go.classList.remove("hidden");go.style.display="block";}};
   
   ($("bottomSupport")||{}).onclick=openProfile;
@@ -2877,7 +2893,8 @@ const firebaseConfig = {
     if(!user || user.email==="akkashyaddav@gmail.com") return;
     const profileRef=doc(db,"customerProfiles",user.uid);
     const existing=await getDoc(profileRef);
-    const profileData={uid:user.uid,email:user.email||"",lastSignInAt:serverTimestamp(),signInCount:increment(1)};
+    const profileData={uid:user.uid,lastSignInAt:serverTimestamp(),signInCount:increment(1)};
+    if(user.email) profileData.email=user.email;
     if(isNewAccount || !existing.exists()) profileData.createdAt=serverTimestamp();
     try{await setDoc(profileRef,profileData,{merge:true});return true;}
     catch(err){console.error("Customer activity tracking failed:",err);return false;}
@@ -3666,25 +3683,72 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
   $("customerSearch")?.addEventListener("input",renderCustomerRecords);
   ($("refreshCustomers")||{}).onclick=loadCustomerRecords;
   let customerAuthMode="signin";
+  let customerOtpChallengeId="";
+  let customerEmailFallbackOpen=false;
   function setCustomerAuthMode(mode){
     customerAuthMode=mode;
     const creating=mode==="register";
     $("customerRegisterFields").classList.toggle("hidden",!creating);
     $("customerConfirmPassword").classList.toggle("hidden",!creating);
-    $("customerLogin").classList.toggle("hidden",creating);
+    $("customerOtpLogin").classList.toggle("hidden",creating);
+    $("emailPasswordLoginFields").classList.toggle("hidden",creating||!customerEmailFallbackOpen);
     $("customerRegister").classList.toggle("hidden",!creating);
     $("customerModeSignIn").classList.toggle("primary",!creating);
     $("customerModeSignIn").classList.toggle("light",creating);
     $("customerModeRegister").classList.toggle("primary",creating);
     $("customerModeRegister").classList.toggle("light",!creating);
-    $("customerPassword").autocomplete=creating?"new-password":"current-password";
+    $("customerPassword").autocomplete="new-password";
     setCustomerAuthMessage("");
   }
+  $("customerUseEmailLogin").onclick=()=>{
+    customerEmailFallbackOpen=!customerEmailFallbackOpen;
+    $("emailPasswordLoginFields").classList.toggle("hidden",!customerEmailFallbackOpen);
+    $("customerUseEmailLogin").textContent=customerEmailFallbackOpen?"Use WhatsApp OTP instead":"Use Email & Password instead";
+    setCustomerAuthMessage("");
+  };
+  $("customerSendOtp").onclick=async()=>{
+    const mobile=$("customerOtpMobile").value.replace(/\D/g,"");
+    if(!/^[6-9]\d{9}$/.test(mobile)){setCustomerAuthMessage("Enter a valid 10-digit Indian mobile number.");return;}
+    const button=$("customerSendOtp");button.disabled=true;setCustomerAuthMessage("Sending WhatsApp OTP...");
+    try{
+      const result=await sendWhatsAppLoginOtp({mobile});
+      customerOtpChallengeId=result.data.challengeId||"";
+      if(!customerOtpChallengeId){
+        $("customerOtpVerifyArea").classList.add("hidden");
+        setCustomerAuthMessage("If an account exists for this number, an OTP has been sent. If you do not receive it, check the number or create an account.");
+        return;
+      }
+      $("customerOtpVerifyArea").classList.remove("hidden");
+      $("customerOtpCode").value="";
+      $("customerOtpCode").focus();
+      setCustomerAuthMessage("If this number is registered, an OTP will arrive on WhatsApp. The code is valid for 5 minutes.");
+    }catch(err){
+      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/unavailable":"OTP service is temporarily unavailable.","functions/unauthenticated":"Please refresh the page and try again.","functions/resource-exhausted":"Please wait before requesting another OTP."};
+      setCustomerAuthMessage(messages[err.code]||("Could not send OTP: "+(err.message||err.code||"Please try again.")));
+    }finally{button.disabled=false;}
+  };
+  $("customerVerifyOtp").onclick=async()=>{
+    const mobile=$("customerOtpMobile").value.replace(/\D/g,"");
+    const otp=$("customerOtpCode").value.replace(/\D/g,"");
+    if(!customerOtpChallengeId){setCustomerAuthMessage("First request an OTP on WhatsApp.");return;}
+    if(!/^\d{6}$/.test(otp)){setCustomerAuthMessage("Enter the 6-digit OTP.");return;}
+    const button=$("customerVerifyOtp");button.disabled=true;setCustomerAuthMessage("Verifying OTP...");
+    try{
+      const result=await verifyWhatsAppLoginOtp({mobile,challengeId:customerOtpChallengeId,otp});
+      await signInWithCustomToken(auth,result.data.customToken);
+      customerOtpChallengeId="";
+      await recordCustomerSignIn(auth.currentUser,false);
+      setCustomerAuthMessage("Login successful.");
+    }catch(err){
+      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/invalid-argument":"The OTP details are invalid. Request a new OTP.","functions/permission-denied":"OTP is incorrect or expired. Request a new OTP and try again.","functions/deadline-exceeded":"OTP expired. Request a new OTP.","functions/resource-exhausted":"Too many attempts. Please request a new OTP later."};
+      setCustomerAuthMessage(messages[err.code]||("OTP verification failed: "+(err.message||err.code||"Please try again.")));
+    }finally{button.disabled=false;}
+  };
   ($("customerModeSignIn")||{}).onclick=()=>setCustomerAuthMode("signin");
   ($("customerModeRegister")||{}).onclick=()=>setCustomerAuthMode("register");
   function customerCredentials(){
-    const email=$("customerEmail").value.trim().toLowerCase();
-    const password=$("customerPassword").value;
+    const email=(customerAuthMode==="register"?$("customerEmail").value:$("customerFallbackEmail").value).trim().toLowerCase();
+    const password=customerAuthMode==="register"?$("customerPassword").value:$("customerFallbackPassword").value;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
     if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
     if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}

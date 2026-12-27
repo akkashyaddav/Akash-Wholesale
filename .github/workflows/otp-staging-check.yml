@@ -1,0 +1,24 @@
+name: OTP staging checks
+
+on:
+  push:
+    branches:
+      - feature/meta-whatsapp-otp
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate backend JavaScript syntax
+        run: node --check functions/index.js
+      - name: Validate Functions package metadata
+        run: node -e "JSON.parse(require('node:fs').readFileSync('functions/package.json', 'utf8'))"
