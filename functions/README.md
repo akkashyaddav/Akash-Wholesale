@@ -35,3 +35,11 @@ Set these in the Firebase project before deployment. Never put their values in G
 - `verifyWhatsAppLoginOtp({ mobile, challengeId, otp })` returns `customToken` on success.
 
 The website integration exists on the staging branch only. Do not merge to the default branch or deploy this backend to production until the template and sender credentials are verified. The project may incur Cloud Functions, Firestore, Secret Manager, and network charges.
+
+## Security checks still required before deployment
+
+- No Firestore rules file is present in this repository branch. Review the rules currently deployed in Firebase Console and explicitly deny client access to `waOtpChallenges` and `waOtpRateLimits`; do not replace existing production rules blindly.
+- App Check is not enforced in this scaffold (`enforceAppCheck: false`). Before public launch, configure Firebase App Check for the website and enforce it on both callable functions, or add an equivalent abuse-control layer.
+- The current send throttle is per phone number. Add broader abuse monitoring/throttling before production if traffic or abuse warrants it.
+- The functions use Meta Graph API `v27.0`, which is the latest version listed by Meta at the time this staging work was checked. Re-check Meta's version changelog before deployment.
+- This repository branch cannot verify Meta Business Manager template approval, sender status, Firebase secrets, billing, or deployed Firestore rules. Those must be checked in the respective account consoles.
