@@ -2287,7 +2287,7 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
     <div class="auth-benefits" aria-label="Store benefits"><span><b>✓</b> Easy ordering</span><span><b>✓</b> Order updates</span><span><b>✓</b> Secure sign-in</span></div>
     <section id="customerAuthPanel" class="panel">
 <h2>Customer Login</h2>
-<p class="muted">Create an account or sign in with your email address and password to place an order.</p>
+<p class="muted">Sign in with a WhatsApp OTP, or create an account to start shopping. Email sign-in remains available as a fallback.</p>
 <div id="customerSignedIn" class="hidden"><p id="customerIdentity" class="hint"></p></div>
 <div id="customerSignIn">
 <div class="tools" style="margin-bottom:12px">
@@ -2893,7 +2893,8 @@ const firebaseConfig = {
     if(!user || user.email==="akkashyaddav@gmail.com") return;
     const profileRef=doc(db,"customerProfiles",user.uid);
     const existing=await getDoc(profileRef);
-    const profileData={uid:user.uid,email:user.email||"",lastSignInAt:serverTimestamp(),signInCount:increment(1)};
+    const profileData={uid:user.uid,lastSignInAt:serverTimestamp(),signInCount:increment(1)};
+    if(user.email) profileData.email=user.email;
     if(isNewAccount || !existing.exists()) profileData.createdAt=serverTimestamp();
     try{await setDoc(profileRef,profileData,{merge:true});return true;}
     catch(err){console.error("Customer activity tracking failed:",err);return false;}
