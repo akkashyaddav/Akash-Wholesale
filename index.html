@@ -2306,8 +2306,8 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
 </div>
 <div id="emailPasswordLoginFields" class="formgrid hidden">
 <input id="customerLoginMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Mobile number *">
-<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
-<input id="customerPassword" type="password" autocomplete="current-password" placeholder="Password *">
+<input id="customerFallbackEmail" type="email" autocomplete="email" placeholder="Email address *">
+<input id="customerFallbackPassword" type="password" autocomplete="current-password" placeholder="Password *">
 <button type="button" class="primary" id="customerLogin">Sign In with Email</button>
 </div>
 <div id="customerRegisterFields" class="formgrid hidden">
@@ -2317,6 +2317,8 @@ body[data-active-page="orders"] #myOrdersPanel .go-topbar:after{display:block!im
 <input id="customerCity" type="text" autocomplete="address-level2" placeholder="City *">
 <input id="customerState" type="text" autocomplete="address-level1" placeholder="State *">
 <input id="customerPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="PIN Code *">
+<input id="customerEmail" type="email" autocomplete="email" placeholder="Email address *">
+<input id="customerPassword" type="password" autocomplete="new-password" placeholder="Password *">
 <input id="customerConfirmPassword" class="hidden" type="password" autocomplete="new-password" placeholder="Confirm password *">
 <button type="button" class="primary hidden" id="customerRegister">Create Account</button>
 </div>
@@ -3739,8 +3741,8 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
   ($("customerModeSignIn")||{}).onclick=()=>setCustomerAuthMode("signin");
   ($("customerModeRegister")||{}).onclick=()=>setCustomerAuthMode("register");
   function customerCredentials(){
-    const email=$("customerEmail").value.trim().toLowerCase();
-    const password=$("customerPassword").value;
+    const email=(customerAuthMode==="register"?$("customerEmail").value:$("customerFallbackEmail").value).trim().toLowerCase();
+    const password=customerAuthMode==="register"?$("customerPassword").value:$("customerFallbackPassword").value;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerAuthMessage("Enter a valid email address.");return null;}
     if(password.length<6){setCustomerAuthMessage("Password must be at least 6 characters.");return null;}
     if(email==="akkashyaddav@gmail.com"){setCustomerAuthMessage("Please use the Admin Login for the administrator account.");return null;}
