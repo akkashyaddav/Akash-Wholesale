@@ -43,3 +43,10 @@ The website integration exists on the staging branch only. Do not merge to the d
 - The current send throttle is per phone number. Add broader abuse monitoring/throttling before production if traffic or abuse warrants it.
 - The functions use Meta Graph API `v27.0`, which is the latest version listed by Meta at the time this staging work was checked. Re-check Meta's version changelog before deployment.
 - This repository branch cannot verify Meta Business Manager template approval, sender status, Firebase secrets, billing, or deployed Firestore rules. Those must be checked in the respective account consoles.
+
+## Firestore retention and cost controls
+
+- `waOtpChallenges` documents contain only the UID, a phone hash, an HMAC OTP hash, attempt count, and timestamps. Successful, expired-on-verification, and failed-send challenges are deleted by the function.
+- Configure a Firestore TTL policy on the `expiresAt` field for the `waOtpChallenges` collection so abandoned challenges are eventually cleaned up. TTL deletion is asynchronous and is not the OTP expiry check; the function enforces expiry itself.
+- `waOtpRateLimits` keeps one small rate-limit document per hashed phone number. Review its retention policy and expected Firestore usage before public launch.
+- Firebase Functions, Firestore reads/writes, Secret Manager, and WhatsApp authentication messages may incur charges. Do not deploy until the owner has reviewed and approved the estimated costs.
