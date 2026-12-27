@@ -110,8 +110,9 @@ exports.sendWhatsAppLoginOtp = onCall({
   const phone = normalizeIndianMobile(request.data && request.data.mobile);
   const customer = await findExistingCustomer(phone);
 
-  // Avoid revealing whether a phone number has an account.
-  if (!customer) return { ok: true, message: "If an account exists for this number, an OTP will be sent." };
+  // Avoid revealing whether a phone number has an account. Return an opaque
+  // challenge ID either way; for unknown numbers no challenge document is created.
+  if (!customer) return { ok: true, challengeId: crypto.randomUUID(), expiresInSeconds: OTP_TTL_MS / 1000 };
 
   const phoneKey = opaqueId(phone);
   const rateRef = db.collection("waOtpRateLimits").doc(phoneKey);
