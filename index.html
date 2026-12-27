@@ -3721,7 +3721,7 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
       $("customerOtpVerifyArea").classList.remove("hidden");
       $("customerOtpCode").value="";
       $("customerOtpCode").focus();
-      setCustomerAuthMessage("OTP sent on WhatsApp. It is valid for 5 minutes.");
+      setCustomerAuthMessage("If this number is registered, an OTP will arrive on WhatsApp. The code is valid for 5 minutes.");
     }catch(err){
       const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/unavailable":"OTP service is temporarily unavailable.","functions/unauthenticated":"Please refresh the page and try again.","functions/resource-exhausted":"Please wait before requesting another OTP."};
       setCustomerAuthMessage(messages[err.code]||("Could not send OTP: "+(err.message||err.code||"Please try again.")));
