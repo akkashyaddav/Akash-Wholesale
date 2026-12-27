@@ -1,6 +1,6 @@
 # WhatsApp OTP backend (staging branch)
 
-This is a staging-only Cloud Functions backend for existing Akash Wholesale customer accounts. It does not change the live GitHub Pages website or customer sign-in UI.
+This is a staging-only WhatsApp OTP login integration for existing Akash Wholesale customer accounts. The OTP UI is wired on the `feature/meta-whatsapp-otp` branch only; the live GitHub Pages website and its default branch are unchanged.
 
 ## What it does
 
@@ -26,12 +26,12 @@ Set these in the Firebase project before deployment. Never put their values in G
 2. Confirm the Cloud API sender number is active and can send messages.
 3. Configure the five secrets using Firebase Secret Manager.
 4. Review Firestore security rules and ensure clients cannot read or write `waOtpChallenges` or `waOtpRateLimits`.
-5. Deploy Functions to a staging/test project first and run tests using an existing test customer number.
-6. Only then wire the website UI to call these functions and exchange the returned token with `signInWithCustomToken`.
+5. Deploy Functions to a staging/test Firebase project first and run tests using an existing test customer number.
+6. The staging website UI is already wired to call these functions and exchange the returned token with `signInWithCustomToken`; test it only after the backend is deployed to the matching test project.
 
 ## Callable functions
 
 - `sendWhatsAppLoginOtp({ mobile: "10-digit-number" })` returns `challengeId` and expiry when an existing customer is found.
 - `verifyWhatsAppLoginOtp({ mobile, challengeId, otp })` returns `customToken` on success.
 
-The website integration is intentionally not enabled yet. Do not deploy this backend to production until the template and sender credentials are verified. The project may incur Cloud Functions, Firestore, Secret Manager, and network charges.
+The website integration exists on the staging branch only. Do not merge to the default branch or deploy this backend to production until the template and sender credentials are verified. The project may incur Cloud Functions, Firestore, Secret Manager, and network charges.
