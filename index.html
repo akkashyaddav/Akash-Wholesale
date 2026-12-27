@@ -3712,13 +3712,18 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
     const button=$("customerSendOtp");button.disabled=true;setCustomerAuthMessage("Sending WhatsApp OTP...");
     try{
       const result=await sendWhatsAppLoginOtp({mobile});
-      customerOtpChallengeId=result.data.challengeId;
+      customerOtpChallengeId=result.data.challengeId||"";
+      if(!customerOtpChallengeId){
+        $("customerOtpVerifyArea").classList.add("hidden");
+        setCustomerAuthMessage("If an account exists for this number, an OTP has been sent. If you do not receive it, check the number or create an account.");
+        return;
+      }
       $("customerOtpVerifyArea").classList.remove("hidden");
       $("customerOtpCode").value="";
       $("customerOtpCode").focus();
       setCustomerAuthMessage("OTP sent on WhatsApp. It is valid for 5 minutes.");
     }catch(err){
-      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/unavailable":"OTP service is temporarily unavailable.","functions/unauthenticated":"Please refresh the page and try again."};
+      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/unavailable":"OTP service is temporarily unavailable.","functions/unauthenticated":"Please refresh the page and try again.","functions/resource-exhausted":"Please wait before requesting another OTP."};
       setCustomerAuthMessage(messages[err.code]||("Could not send OTP: "+(err.message||err.code||"Please try again.")));
     }finally{button.disabled=false;}
   };
@@ -3735,7 +3740,7 @@ body[data-active-page="adminLogin"] header::after{background:#087cff}
       await recordCustomerSignIn(auth.currentUser,false);
       setCustomerAuthMessage("Login successful.");
     }catch(err){
-      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/invalid-argument":"The OTP details are invalid. Request a new OTP.","functions/permission-denied":"OTP is incorrect or expired. Request a new OTP and try again."};
+      const messages={"functions/not-found":"OTP service is not deployed yet. Please use Email & Password for now.","functions/invalid-argument":"The OTP details are invalid. Request a new OTP.","functions/permission-denied":"OTP is incorrect or expired. Request a new OTP and try again.","functions/deadline-exceeded":"OTP expired. Request a new OTP.","functions/resource-exhausted":"Too many attempts. Please request a new OTP later."};
       setCustomerAuthMessage(messages[err.code]||("OTP verification failed: "+(err.message||err.code||"Please try again.")));
     }finally{button.disabled=false;}
   };
