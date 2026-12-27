@@ -73,12 +73,18 @@ async function sendMetaOtp(phone, code) {
       template: {
         name: WA_TEMPLATE_NAME.value(),
         language: { code: WA_TEMPLATE_LANGUAGE.value() },
-        components: [{
-          type: "button",
-          sub_type: "copy_code",
-          index: "0",
-          parameters: [{ type: "payload", payload: code }]
-        }]
+        components: [
+          {
+            type: "body",
+            parameters: [{ type: "text", text: code }]
+          },
+          {
+            type: "button",
+            sub_type: "url",
+            index: "0",
+            parameters: [{ type: "text", text: code }]
+          }
+        ]
       }
     })
   });
